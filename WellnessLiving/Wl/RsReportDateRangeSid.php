@@ -65,21 +65,29 @@ abstract class RsReportDateRangeSid
 
   /**
    * Range with last 30 days, not including current day.
+   *
+   * @title Last 30 days
    */
   const PREVIOUS_MONTH = 3;
 
   /**
    * Range with last 90 days, not including current day.
+   *
+   * @title Last 90 days
    */
   const PREVIOUS_QUARTER = 2;
 
   /**
    * Range with last 7 days, not including current day.
+   *
+   * @title Last 7 days
    */
   const PREVIOUS_WEEK = 4;
 
   /**
    * Range with last 365 days, not including current day.
+   *
+   * @title Last 365 days
    */
   const PREVIOUS_YEAR = 1;
 

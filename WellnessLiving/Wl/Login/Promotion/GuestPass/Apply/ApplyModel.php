@@ -4,6 +4,7 @@ namespace WellnessLiving\Wl\Login\Promotion\GuestPass\Apply;
 
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Mode\ModeSid;
 
 /**
  * Endpoint designed to pay for a visit with guest pass options attached to specific promotion.
@@ -36,6 +37,16 @@ class ApplyModel extends WlModelAbstract
    * @var array[]
    */
   public $a_login_promotion = [];
+
+  /**
+   * The source of the visit change.
+   * One of the {@link ModeSid} constants.
+   * If you're unsure about the value to use, keep the default value `null`: the source is detected automatically.
+   *
+   * @post post
+   * @var int|null
+   */
+  public $id_mode = null;
 
   /**
    * Business key.

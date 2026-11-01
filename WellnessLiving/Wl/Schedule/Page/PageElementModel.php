@@ -335,6 +335,17 @@ class PageElementModel extends WlModelAbstract
   public $is_paid;
 
   /**
+   * Whether the booking was made as a Phone Call.
+   *
+   * This is the type of the service at the time of booking. It stays `true` after the service is switched to another type,
+   * so it can differ from `id_virtual_provider`. `false` otherwise (in-person, virtual, class visits).
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_phone_call = false;
+
+  /**
    * <tt>true</tt> - service is virtual; <tt>false</tt> - otherwise.
    *
    * @get result
@@ -428,6 +439,19 @@ class PageElementModel extends WlModelAbstract
    * @var string
    */
   public $text_location;
+
+  /**
+   * Phone number the staff calls for this Phone Call booking.
+   *
+   * The number in the international E.164 format, for example `+15550101001`.
+   * `null` if the booking is not a Phone Call or has no number, or if the current user may not see the number.
+   * The number is shown like the phone of the client: to the client, to the user who booked and to staff with
+   * the privilege to see contact details of clients.
+   *
+   * @get result
+   * @var string|null
+   */
+  public $text_phone = null;
 
   /**
    * Room where session takes place.

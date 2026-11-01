@@ -216,6 +216,15 @@ class FinishModel extends WlModelAbstract
    * Specify this for appointment bookings only.
    * 
    *   </dd>
+   * 
+   *   <dt>string `text_phone`</dt>
+   *   <dd>
+   *     The number to call the client at, for a Phone Call appointment. Any format is accepted.
+   * Ignored if the service is not a Phone Call.
+   * Required if the user who books is not staff and neither this user nor the client has a valid cell phone
+   * in the profile. Staff members may leave it empty.
+   * Empty string if not provided.
+   *   </dd>
    * </dl>
    * @post get
    * @var array

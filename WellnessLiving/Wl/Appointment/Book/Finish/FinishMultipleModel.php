@@ -168,6 +168,17 @@ class FinishMultipleModel extends WlModelAbstract
    * Specify this for separate asset bookings only and for cases when the asset category only has the layout.
    *       </dd>
    * 
+   *       <dt>int `i_provider_parent`</dt>
+   *       <dd>
+   *         Set it if the entry is an appointment add-on of another appointment. It is the index of the entry of the
+   * appointment in this list, counted from `0`. The appointment must be before the add-on in the list and must
+   * not be an add-on itself. The add-ons of an appointment follow it in the list, in the order of the add-ons
+   * of the appointment, and have the same client and the same staff member, and the start time of every
+   * add-on is the end of the entry before it. The add-ons do not work for a recurring booking, an asset, the
+   * back-to-back booking and the wait list.
+   * Specify this for appointment add-ons only.
+   *       </dd>
+   * 
    *       <dt>int `id_gender_staff`</dt>
    *       <dd>
    *         The gender of the staff member conducting the appointment. One of the {@link AGenderSid} constants.
@@ -250,6 +261,15 @@ class FinishMultipleModel extends WlModelAbstract
    * 
    *       <dt>string `k_timezone`</dt>
    *       <dd>The time zone key. This will be 'null' if the time zone used matches the time zone of the location.</dd>
+   * 
+   *       <dt>string `text_phone`</dt>
+   *       <dd>
+   *         The number to call the client at, for a Phone Call appointment. Any format is accepted.
+   * Ignored if the service is not a Phone Call.
+   * Required if the user who books is not staff and neither this user nor the client has a valid cell phone
+   * in the profile. Staff members may leave it empty.
+   * Empty string if not provided.
+   *       </dd>
    * 
    *       <dt>string `uid`</dt>
    *       <dd>

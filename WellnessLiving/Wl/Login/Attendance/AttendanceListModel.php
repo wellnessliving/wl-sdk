@@ -474,6 +474,16 @@ class AttendanceListModel extends WlModelAbstract
    *   <dt>string `text_note`</dt>
    *   <dd>Any notes tied to the client.</dd>
    * 
+   *   <dt>string|null `text_phone`</dt>
+   *   <dd>
+   *     The phone number the staff calls for a Phone Call booking, in the international E.164 format,
+   * for example `+15550101001`.
+   * `null` if the visit is not a Phone Call or has no number, or if the current user may not see the number.
+   * The number is shown like the phone of the client: to the client, to
+   * the user who booked, to a WellnessLiving admin and to staff with the {@link WlPrivilegeSid::PROFILE_DETAIL}
+   * privilege. A caller with a token or a guest application and no such user gets `null`.
+   *   </dd>
+   * 
    *   <dt>string `text_promotion_return`</dt>
    *   <dd>Title of purchase option usages of that was returned to user.</dd>
    * 
@@ -975,6 +985,16 @@ class AttendanceListModel extends WlModelAbstract
    *   <dt>string `text_note`</dt>
    *   <dd>Any notes tied to the client.</dd>
    * 
+   *   <dt>string|null `text_phone`</dt>
+   *   <dd>
+   *     The phone number the staff calls for a Phone Call booking, in the international E.164 format,
+   * for example `+15550101001`.
+   * `null` if the visit is not a Phone Call or has no number, or if the current user may not see the number.
+   * The number is shown like the phone of the client: to the client, to
+   * the user who booked, to a WellnessLiving admin and to staff with the {@link WlPrivilegeSid::PROFILE_DETAIL}
+   * privilege. A caller with a token or a guest application and no such user gets `null`.
+   *   </dd>
+   * 
    *   <dt>string `text_promotion_return`</dt>
    *   <dd>Title of purchase option usages of that was returned to user.</dd>
    * 
@@ -1475,6 +1495,16 @@ class AttendanceListModel extends WlModelAbstract
    * 
    *   <dt>string `text_note`</dt>
    *   <dd>Any notes tied to the client.</dd>
+   * 
+   *   <dt>string|null `text_phone`</dt>
+   *   <dd>
+   *     The phone number the staff calls for a Phone Call booking, in the international E.164 format,
+   * for example `+15550101001`.
+   * `null` if the visit is not a Phone Call or has no number, or if the current user may not see the number.
+   * The number is shown like the phone of the client: to the client, to
+   * the user who booked, to a WellnessLiving admin and to staff with the {@link WlPrivilegeSid::PROFILE_DETAIL}
+   * privilege. A caller with a token or a guest application and no such user gets `null`.
+   *   </dd>
    * 
    *   <dt>string `text_promotion_return`</dt>
    *   <dd>Title of purchase option usages of that was returned to user.</dd>

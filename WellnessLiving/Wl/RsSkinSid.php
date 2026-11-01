@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl;
 /**
  * A list of skin types.
  *
- * Last used ID: 21.
+ * Last used ID: 23.
  */
 abstract class RsSkinSid
 {
@@ -38,6 +38,11 @@ abstract class RsSkinSid
    * Event enrollment wizard widget.
    */
   const ENROLLMENT = 8;
+
+  /**
+   * Event widget built by microservice widget team.
+   */
+  const EVENT_FOREIGN = 23;
 
   /**
    * Fitbuilder widget.

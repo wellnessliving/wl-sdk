@@ -234,6 +234,17 @@ class AttendanceInfoModel extends WlModelAbstract
   public $id_service;
 
   /**
+   * Whether the booking was made as a Phone Call.
+   *
+   * This is the type of the service at the time of booking. It stays `true` after the service is switched to another type,
+   * so it can differ from `id_virtual_provider` of the service. `false` otherwise (in-person, virtual, class visits).
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_phone_call = false;
+
+  /**
    * Whether this service be carried out in Zoom.
    * <tt>true</tt> - If the service can be carried out in Zoom.
    * <tt>false</tt> - otherwise.
@@ -316,6 +327,21 @@ class AttendanceInfoModel extends WlModelAbstract
    * @var string
    */
   public $text_location;
+
+  /**
+   * Phone number the staff calls for this Phone Call booking.
+   *
+   * The number in the international E.164 format, for example `+15550101001`.
+   * `null` if the booking is not a Phone Call or has no number, or if the current user may not see the number.
+   * The number is shown like the phone of the client: to the client, to the user who booked and to staff with
+   * the privilege to see contact details of clients.
+   * A caller with a token and no user allowed by this rule gets `null`; {@link AttendanceInfoModel::$is_phone_call}
+   * is returned anyway.
+   *
+   * @get result
+   * @var string|null
+   */
+  public $text_phone = null;
 
   /**
    * Time when service starts in format <tt>8:00AM</tt>.

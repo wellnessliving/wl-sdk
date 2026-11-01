@@ -130,6 +130,27 @@ class PurchaseReceiptModel extends WlModelAbstract
   public $a_pay_method = [];
 
   /**
+   * Information about the payor (money owner) of the purchase. Empty when the money owner is the client.
+   *
+   * <dl>
+   *   <dt>string `text_address`</dt>
+   *   <dd>The payor's address.</dd>
+   * 
+   *   <dt>string `text_mail`</dt>
+   *   <dd>The payor's email address.</dd>
+   * 
+   *   <dt>string `text_name`</dt>
+   *   <dd>The payor's name.</dd>
+   * 
+   *   <dt>string `text_phone`</dt>
+   *   <dd>The payor's phone number.</dd>
+   * </dl>
+   * @get result
+   * @var array
+   */
+  public $a_payor = [];
+
+  /**
    * Complete information about price information for the purchase.
    *
    * <dl>
@@ -181,6 +202,22 @@ class PurchaseReceiptModel extends WlModelAbstract
    * 
    *       <dt>string `text_url`</dt>
    *       <dd>he URL of the image.</dd>
+   *     </dl>
+   *   </dd>
+   * 
+   *   <dt>array[] `a_ticket_list`</dt>
+   *   <dd>
+   *     The tickets of the purchase item. Only available if the purchase item is a ticket. Every element has the
+   * following keys:
+   *     <dl>
+   *       <dt>string `text_number`</dt>
+   *       <dd>The number of the ticket.</dd>
+   * 
+   *       <dt>string `text_title`</dt>
+   *       <dd>The title of the event the ticket is for.</dd>
+   * 
+   *       <dt>string `url_print`</dt>
+   *       <dd>The URL of the page to print the ticket. The page works without a login.</dd>
    *     </dl>
    *   </dd>
    * 
@@ -240,7 +277,17 @@ class PurchaseReceiptModel extends WlModelAbstract
    *   <dd>The description of the purchase item.</dd>
    * 
    *   <dt>string `url_print`</dt>
-   *   <dd>The URL to print. Only available if the purchase item is a coupon (gift card).</dd>
+   *   <dd>
+   *     The URL to print. Only available if the purchase item is a coupon (gift card) or a ticket. For a ticket it
+   * is the page to print all the tickets of the purchase item, one ticket on a page. It is empty if the
+   * purchase item has no tickets.
+   *   </dd>
+   * 
+   *   <dt>string `url_ticket_view`</dt>
+   *   <dd>
+   *     The URL of the page with the tickets of the order. The page works without a login. Only available if the
+   * purchase item is a ticket. Empty if the purchase item has no tickets.
+   *   </dd>
    * </dl>
    * @get result
    * @var array[]
@@ -305,6 +352,16 @@ class PurchaseReceiptModel extends WlModelAbstract
    * @var string
    */
   public $text_receipt;
+
+  /**
+   * The key of the payor (money owner) of the purchase. Primary key in  table.
+   *
+   * Empty when the money owner is the client (the normal case).
+   *
+   * @get result
+   * @var string
+   */
+  public $uid_payor = '';
 
   /**
    * The URL for printing on a normal printer.

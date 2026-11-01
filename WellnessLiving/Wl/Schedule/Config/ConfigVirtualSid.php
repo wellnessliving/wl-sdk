@@ -7,7 +7,7 @@ use WellnessLiving\Wl\Virtual\VirtualProviderSid;
 /**
  * List of possible values to filter classes by virtual/non-virtual in Schedule.
  *
- * Last used ID: 3.
+ * Last used ID: 4.
  */
 class ConfigVirtualSid
 {
@@ -22,6 +22,13 @@ class ConfigVirtualSid
    * In-person Service.
    */
   const NON_VIRTUAL = 2;
+
+  /**
+   * Phone call appointment.
+   *
+   * Corresponds to {@link VirtualProviderSid::PHONE_CALL}, taken from the booking and not from the service.
+   */
+  const PHONE_CALL = 4;
 
   /**
    * Virtual Service (zoom integration and FitLIVE).

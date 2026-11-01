@@ -7,7 +7,7 @@ use WellnessLiving\Wl\RsRewardScoreSid;
 /**
  * Manages identifiers of user activity.
  *
- * Last ID: 63.
+ * Last ID: 64.
  */
 abstract class WlLoginActivityTypeSid
 {
@@ -30,6 +30,11 @@ abstract class WlLoginActivityTypeSid
    * Client cancels an appointment.
    */
   const APPOINTMENT_CANCEL = 28;
+
+  /**
+   * The phone number of a Phone Call appointment was set or changed.
+   */
+  const APPOINTMENT_PHONE_CHANGE = 64;
 
   /**
    * Client attends an appointment.

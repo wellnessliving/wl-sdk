@@ -95,6 +95,15 @@ class PaymentMultipleModel extends WlModelAbstract
    *       <dt>string `dl_client_prorate`</dt>
    *       <dd>Client prorate date. Used when the purchased promotion is prorated.</dd>
    * 
+   *       <dt>int `i_provider_parent`</dt>
+   *       <dd>
+   *         Set it if the entry is an appointment add-on of another appointment. It is the index of the entry of the
+   * appointment in this list, counted from `0`. The appointment must be before the add-on in the list and must
+   * not be an add-on itself. The price of the add-on is Extra cost of the add-on for the appointment, which is
+   * taken from the settings of the add-ons and is never read from the request.
+   * Specify this for appointment add-ons only.
+   *       </dd>
+   * 
    *       <dt>string `k_resource`</dt>
    *       <dd>The key of the asset booking.
    * This is only used for asset bookings.</dd>
@@ -197,6 +206,15 @@ class PaymentMultipleModel extends WlModelAbstract
    * 
    *       <dt>string `dl_client_prorate`</dt>
    *       <dd>Client prorate date. Used when the purchased promotion is prorated.</dd>
+   * 
+   *       <dt>int `i_provider_parent`</dt>
+   *       <dd>
+   *         Set it if the entry is an appointment add-on of another appointment. It is the index of the entry of the
+   * appointment in this list, counted from `0`. The appointment must be before the add-on in the list and must
+   * not be an add-on itself. The price of the add-on is Extra cost of the add-on for the appointment, which is
+   * taken from the settings of the add-ons and is never read from the request.
+   * Specify this for appointment add-ons only.
+   *       </dd>
    * 
    *       <dt>string `k_resource`</dt>
    *       <dd>The key of the asset booking.

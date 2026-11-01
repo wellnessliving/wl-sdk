@@ -608,6 +608,28 @@ class PaymentModel extends WlModelAbstract
    * @var string
    */
   public $uid = '0';
+
+  /**
+   * The key of the payor (optional). Primary key in  table.
+   *
+   * When non-empty, the payor becomes the money owner of the sale and is charged instead of the client. The client
+   * ({@link PaymentModel::$uid}) stays the holder of the purchased items.
+   *
+   * Empty string (the default) means the client's default payer is charged, which is the normal behaviour.
+   *
+   * Only staff ({@link PaymentModel::$is_staff} `true`, {@link PaymentModel::$is_guest} `false`) may set this field.
+   * A non-staff caller receives `payor-staff`.
+   *
+   * Other error codes returned when the payor is not valid:
+   * - `payor-disabled` - the payor feature is not available;
+   * - `payor-invalid` - the payor is not a valid payer for the client;
+   * - `payor-installment` - the sale has a payment plan;
+   * - `payor-holder` - a scheduled-payment item is held by someone other than the client.
+   *
+   * @post post
+   * @var string
+   */
+  public $uid_payor = '';
 }
 
 ?>

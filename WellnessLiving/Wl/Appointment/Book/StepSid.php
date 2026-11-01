@@ -5,10 +5,15 @@ namespace WellnessLiving\Wl\Appointment\Book;
 /**
  * List of steps to be passed by the client to book a service.
  *
- * Last used id: 22.
+ * Last used id: 23.
  */
 class StepSid
 {
+  /**
+   * Step with the selecting of add-ons of the appointment.
+   */
+  const ADDON = 23;
+
   /**
    * Step with the selecting of asset.
    */

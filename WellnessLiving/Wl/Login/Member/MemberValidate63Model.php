@@ -50,7 +50,10 @@ class MemberValidate63Model extends WlModelAbstract
   public $a_empty_fields_registration = [];
 
   /**
-   * List of profile fields that are required but empty for this user.
+   * List of profile fields that are required at any client entry point but empty for this user.
+   *
+   * A field appears here when it is required at any of: client edits profile, sign-up, booking, purchase,
+   * guest, or relationship.
    *
    * <dl>
    *   <dt>int `id_field_general`</dt>

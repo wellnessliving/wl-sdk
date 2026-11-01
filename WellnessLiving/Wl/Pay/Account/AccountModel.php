@@ -36,6 +36,9 @@ class AccountModel extends WlModelAbstract
    *     ID of custom payment method. <tt>null</tt> if this is a user account based on system payment method. 
    *   </dd>
    * 
+   *   <dt>string `m_pending`</dt>
+   *   <dd>Total amount of pending ACH payments for this account. `'0.00'` when there are no pending payments.</dd>
+   * 
    *   <dt>string `m_rest`</dt>
    *   <dd>Account balance.</dd>
    * 

@@ -223,6 +223,13 @@ class ScheduleListModel extends WlModelAbstract
    * For classes always <tt>null</tt>.
    *   </dd>
    * 
+   *   <dt>bool `is_phone_call`</dt>
+   *   <dd>
+   *     For appointments: <tt>true</tt> if the appointment was booked as a Phone Call; <tt>false</tt> otherwise.
+   * This is the type of the service at the time of booking, so it stays <tt>true</tt> after the service is switched to another type.
+   * For classes and events always <tt>false</tt>.
+   *   </dd>
+   * 
    *   <dt>bool `is_repeat`</dt>
    *   <dd>
    *     For appointments: <tt>true</tt> if appointment is recurring; <tt>false</tt> otherwise.

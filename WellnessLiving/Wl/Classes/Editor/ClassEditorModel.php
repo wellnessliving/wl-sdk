@@ -695,8 +695,17 @@ class ClassEditorModel extends WlModelAbstract
    *   <dt>string `url_product_manage`</dt>
    *   <dd>List of products.</dd>
    * 
+   *   <dt>string `url_remove`</dt>
+   *   <dd>Removal of the class. Empty string for a new class, or when the class may not be removed.</dd>
+   * 
    *   <dt>string `url_resource_manage`</dt>
    *   <dd>List of Book-a-Spot assets.</dd>
+   * 
+   *   <dt>string `url_schedule`</dt>
+   *   <dd>
+   *     Schedule of the class, where its sessions are added. Empty string for a new class, or when the staff member
+   * may not schedule it.
+   *   </dd>
    * 
    *   <dt>string `url_ticket_card`</dt>
    *   <dd>Store settings that require a card at sign-up.</dd>
@@ -708,6 +717,95 @@ class ClassEditorModel extends WlModelAbstract
    * @var string[]
    */
   public $a_url = [];
+
+  /**
+   * Direct booking URLs of the event, one per Book Now Tab it is shown in.
+   *
+   * Empty for a new event and for a ticketed event, which has a booking URL per instance instead
+   * ({@link ClassEditorModel::$a_url_ticket}). Every element: 
+   *
+   * <dl>
+   *   <dt>string `url_book`</dt>
+   *   <dd>URL to book the event.</dd>
+   * </dl>
+   * @get result
+   * @var array[]
+   */
+  public $a_url_book = [];
+
+  /**
+   * Direct detail and checkout URLs of the event, one per instance of the event that has not ended.
+   *
+   * Empty for a new event, for an event outside a block, for an event sold only with purchase options and for an
+   * event with no such instances. Every element: 
+   *
+   * <dl>
+   *   <dt>string `html_end_local`</dt>
+   *   <dd>End date of the instance, ready to be shown.</dd>
+   * 
+   *   <dt>string `html_start_local`</dt>
+   *   <dd>Start date of the instance, ready to be shown.</dd>
+   * 
+   *   <dt>string `url_catalog`</dt>
+   *   <dd>URL of the page of the instance in the store.</dd>
+   * 
+   *   <dt>string `url_checkout`</dt>
+   *   <dd>URL of the checkout of the instance.</dd>
+   * </dl>
+   * @get result
+   * @var array[]
+   */
+  public $a_url_catalog = [];
+
+  /**
+   * Direct scanner URLs of a ticketed event, one per instance in {@link ClassEditorModel::$a_url_catalog}.
+   *
+   * Empty for an event that is not ticketed. Every element: 
+   *
+   * <dl>
+   *   <dt>string `html_end_local`</dt>
+   *   <dd>End date of the instance, ready to be shown.</dd>
+   * 
+   *   <dt>string `html_start_local`</dt>
+   *   <dd>Start date of the instance, ready to be shown.</dd>
+   * 
+   *   <dt>string `url_scan`</dt>
+   *   <dd>URL of the page of the ticket scanner for the instance.</dd>
+   * </dl>
+   * @get result
+   * @var array[]
+   */
+  public $a_url_scan = [];
+
+  /**
+   * Direct booking URLs of a ticketed event, one per instance in {@link ClassEditorModel::$a_url_catalog} and per
+   * Book Now Tab the event is shown in.
+   *
+   * Empty for an event that is not ticketed. Every element: 
+   *
+   * <dl>
+   *   <dt>string `html_end_local`</dt>
+   *   <dd>End date of the instance, ready to be shown.</dd>
+   * 
+   *   <dt>string `html_start_local`</dt>
+   *   <dd>Start date of the instance, ready to be shown.</dd>
+   * 
+   *   <dt>string `url_book`</dt>
+   *   <dd>URL to buy tickets for the instance.</dd>
+   * </dl>
+   * @get result
+   * @var array[]
+   */
+  public $a_url_ticket = [];
+
+  /**
+   * `true` if the class has a schedule, so it may not be removed until the schedule is cancelled; `false` otherwise
+   * and for a new class.
+   *
+   * @get result
+   * @var bool
+   */
+  public $has_schedule = false;
 
   /**
    * Markup of the Business policies block of the form.

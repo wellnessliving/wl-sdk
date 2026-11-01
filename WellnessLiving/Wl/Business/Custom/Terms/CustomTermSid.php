@@ -53,7 +53,7 @@ class CustomTermSid
    * Purchase Option.
    *
    * @description What clients buy to book your services
-   * @title Purchase option
+   * @title Purchase Option
    */
   const PURCHASE_OPTION = 7;
 

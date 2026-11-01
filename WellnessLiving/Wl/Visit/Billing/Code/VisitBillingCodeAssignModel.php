@@ -12,8 +12,8 @@ use WellnessLiving\WlModelRequest;
  * only. The codes are stored against the visit, so its receipt and invoice keep showing what was applied even if a
  * code is changed or removed from the billing code list later. Every added and every removed code is logged.
  *
- * @method WlModelRequest get() Returns the billing codes applied to a visit and the history of their changes.  A staff member who can not assign billing codes gets the custom codes only, without the diagnostic codes and without the history. The answer carries the version of the codes, which must be posted back to change them, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$s_version}.
- * @method WlModelRequest post() Applies billing codes to a visit.  The given list replaces the codes of the visit as a whole. A code the visit has already keeps the type and the description it was applied with. A new code is looked up in the billing code list of the business first, then among the ICD-10-CM diagnostic codes if the business has turned them on. A code found nowhere is a temporary code for this visit only: it requires the access to create temporary codes, and it is not added to the billing code list. Every added and every removed code is logged with the reason and, if a signature is required, the signature.  The version of the codes the list is made from is posted together with the list: if another staff member has changed the codes in the meantime, the post is rejected with the error `code-version-outdated` instead of overwriting that change, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$s_version}.
+ * @method WlModelRequest get() Returns the billing codes applied to a visit and the history of their changes.  A staff member who can not assign billing codes gets the custom codes only, without the diagnostic codes and without the history. The answer carries the version of the codes, which must be posted back to change them, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$s_code_version}.
+ * @method WlModelRequest post() Applies billing codes to a visit.  The given list replaces the codes of the visit as a whole. A code the visit has already keeps the type and the description it was applied with. A new code is looked up in the billing code list of the business first, then among the ICD-10-CM diagnostic codes if the business has turned them on. A code found nowhere is a temporary code for this visit only: it requires the access to create temporary codes, and it is not added to the billing code list. Every added and every removed code is logged with the reason and, if a signature is required, the signature.  The version of the codes the list is made from is posted together with the list: if another staff member has changed the codes in the meantime, the post is rejected with the error `code-version-outdated` instead of overwriting that change, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$s_code_version}.
  */
 class VisitBillingCodeAssignModel extends WlModelAbstract
 {
@@ -195,7 +195,7 @@ class VisitBillingCodeAssignModel extends WlModelAbstract
    * @post post,result
    * @var string
    */
-  public $s_version = '';
+  public $s_code_version = '';
 
   /**
    * Reason of the change, for example when the codes are changed after the receipt has been sent to the client.

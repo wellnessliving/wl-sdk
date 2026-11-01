@@ -158,7 +158,13 @@ class EditModel extends WlModelAbstract
 
   /**
    * The values and structure of all fields. Array keys are field IDs (`k_field`).
-   * Array values are the field values. The array has the following structure:
+   * Array values are the field values.
+   *
+   * By default, only fields matching the current entry point (register source) are returned.
+   * Set {@link EditModel::$is_field_all} to `true` to return every active, non-removed field
+   * regardless of entry-point filtering, with the `id_level_*` values included.
+   *
+   * The array has the following structure:
    *
    * <dl>
    *   <dt>int `id_field_general`</dt>
@@ -275,6 +281,18 @@ class EditModel extends WlModelAbstract
    * @var bool
    */
   public $is_exception_throw = false;
+
+  /**
+   * `true` to return all active, non-removed profile fields of the business regardless of entry-point filtering
+   * (register source, level `DONT_ASK`, booking-and-purchase, and family-relation applies-to filters are skipped).
+   * The `id_level_*` values are still included in each field element of {@link EditModel::$a_structure}.
+   *
+   * `false` (default) to apply the normal entry-point filtering based on {@link EditModel::$id_register_source}.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_field_all = false;
 
   /**
    * Indicates whether to display the full profile edit form or the short version.
