@@ -13,6 +13,7 @@ use WellnessLiving\Wl\Coupon\Edit\DurationTypeSid;
 use WellnessLiving\Wl\Promotion\Guest\Pass\GuestPassResetTypeSid;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
 use WellnessLiving\Wl\Service\ServiceSid;
+use WellnessLiving\Wl\WlDurationTypeSid;
 use WellnessLiving\Wl\WlProgramSid;
 use WellnessLiving\Wl\WlSaleSid;
 
@@ -142,8 +143,13 @@ class ElementModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
-   *   <dt>string `dl_expire`</dt>
-   *   <dd>Date of expiration of coupon, local date in MySQL format.</dd>
+   *   <dt>string|null `dl_expire`</dt>
+   *   <dd>
+   *     Expiration date, local date in MySQL format. Example: `2027-02-01`.
+   * For a coupon: the expiration date of the coupon, `null` if the coupon has no expiration date.
+   * For a purchase option: the fixed expiration date. Set only when the duration type is a fixed date
+   * (`sid_duration_type` is `date`, see {@link WlDurationTypeSid::DATE}), `null` otherwise.
+   *   </dd>
    * 
    *   <dt>string `dl_now`</dt>
    *   <dd>Current date, local date in MySQL format.</dd>
@@ -416,8 +422,13 @@ class ElementModel extends WlModelAbstract
    *         </dl>
    *       </dd>
    * 
-   *       <dt>string `dl_expire`</dt>
-   *       <dd>Date of expiration of coupon, local date in MySQL format.</dd>
+   *       <dt>string|null `dl_expire`</dt>
+   *       <dd>
+   *         Expiration date, local date in MySQL format. Example: `2027-02-01`.
+   * For a coupon: the expiration date of the coupon, `null` if the coupon has no expiration date.
+   * For a purchase option: the fixed expiration date. Set only when the duration type is a fixed date
+   * (`sid_duration_type` is `date`, see {@link WlDurationTypeSid::DATE}), `null` otherwise.
+   *       </dd>
    * 
    *       <dt>string `dl_now`</dt>
    *       <dd>Current date, local date in MySQL format.</dd>

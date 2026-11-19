@@ -47,15 +47,68 @@ class CartModel extends WlModelAbstract
    * 
    *   <dt>array `a_config`</dt>
    *   <dd>
-   *     Additional configuration. Used only for `id_sale` = {@link WlSaleSid::TUITION}.
+   *     Additional configuration. Used only for `id_sale` = {@link WlSaleSid::TUITION}
+   * and `id_sale` = {@link WlSaleSid::TICKET}.
    *     <dl>
    *       <dt>array `a_event_list`</dt>
    *       <dd>
    *         List of tuition events.
    * Each entry has the next structure:
    *         <dl>
+   *           <dt>string[] `a_checkout_tax`</dt>
+   *           <dd>
+   *             Output only. The taxes charged right now for this event, keyed by tax key.  `a_tax` is the tax of the full event price.
+   *           </dd>
+   * 
+   *           <dt>array `a_discount`</dt>
+   *           <dd>
+   *             Output only. Discounts applied to the event price:
+   *             <dl>
+   *               <dt>string `m_discount`</dt>
+   *               <dd>Discount amount of the full event price.</dd>
+   * 
+   *               <dt>string `m_discount_checkout`</dt>
+   *               <dd>
+   *                 The part of this discount that is taken from `m_checkout_subtotal`. A percentage discount takes
+   * its percent of `m_checkout_subtotal` (it is not stacked with the other discounts), a flat
+   * discount is taken in full.
+   *               </dd>
+   *             </dl>
+   *           </dd>
+   * 
+   *           <dt>array<string, string> `a_tax`</dt>
+   *           <dd>
+   *             Output only. The taxes of the full event price. Keys are tax keys.
+   * 
+   *           </dd>
+   * 
    *           <dt>string `k_class`</dt>
    *           <dd>Key of the event class. </dd>
+   * 
+   *           <dt>string `m_checkout`</dt>
+   *           <dd>
+   *             Output only. The amount that will be charged for this event when the tuition is purchased, including
+   * tax: `m_checkout_subtotal` minus `m_discount_checkout` plus `m_checkout_tax`. It is the prorated part
+   * of the event when the first payment is prorated.
+   *           </dd>
+   * 
+   *           <dt>string `m_checkout_subtotal`</dt>
+   *           <dd>
+   *             Output only. The price of the event that is charged when the tuition is purchased, before discount
+   * and before tax: the prorated price when the first payment is prorated, the full price when it is not.
+   *           </dd>
+   * 
+   *           <dt>string `m_checkout_tax`</dt>
+   *           <dd>Output only. The sum of `a_checkout_tax`.</dd>
+   * 
+   *           <dt>string `m_discount`</dt>
+   *           <dd>Output only. The discount of the full event price.</dd>
+   * 
+   *           <dt>string `m_discount_checkout`</dt>
+   *           <dd>
+   *             Output only. The sum of `m_discount_checkout` of `a_discount`: the discount taken from
+   * `m_checkout_subtotal`.
+   *           </dd>
    * 
    *           <dt>string `uid`</dt>
    *           <dd>Key of the tuition participant. </dd>
@@ -73,12 +126,21 @@ class CartModel extends WlModelAbstract
    *         </dl>
    *       </dd>
    * 
+   *       <dt>string `k_class`</dt>
+   *       <dd>
+   *         Used only for `id_sale` = {@link WlSaleSid::TICKET}.
+   * Key of the event instance the ticket is purchased for. 
+   * Required for a ticket of an event with several instances. The class must belong to the event of the
+   * ticket, otherwise the user error `ticket-nx` or `ticket-class-settings-mismatch` is returned.
+   *       </dd>
+   * 
    *       <dt>string `m_checkout`</dt>
    *       <dd>The total amount that will be charged for the tuition item when during purchase.</dd>
    * 
    *       <dt>string `m_deferred`</dt>
    *       <dd>
-   *         The part of the tuition cost that is not charged during purchase.
+   *         The part of the tuition cost that is not charged during purchase. Always `0.00` for a tuition
+   *   billed as memberships: the days of the period that are gone are not billed at all.
    *   
    *       </dd>
    *     </dl>
@@ -219,9 +281,10 @@ class CartModel extends WlModelAbstract
    * The amount that has to be charged right now for the cart.
    *
    * Equals {@link CartModel::$m_total} for everything that is paid for in full at once. A tuition
-   * defers a part of its cost to an installment plan or to a membership schedule, and `m_total`
-   * covers the full cost regardless, so this is the amount to put into the payment form. It is
-   * `m_total` minus `a_config.m_deferred` of every tuition item in {@link CartModel::$a_item}.
+   * defers a part of its cost to an installment plan, and `m_total` covers the full cost
+   * regardless, so this is the amount to put into the payment form. A tuition billed as memberships
+   * defers nothing: its part of `m_total` is the prorated first payment. It is `m_total` minus
+   * `a_config.m_deferred` of every tuition item in {@link CartModel::$a_item}.
    *
    * @get result
    * @var string

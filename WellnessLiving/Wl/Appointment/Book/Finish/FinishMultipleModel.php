@@ -11,6 +11,7 @@ use WellnessLiving\Wl\Appointment\Book\Payment\PaymentModel;
 use WellnessLiving\Wl\Appointment\Book\Payment\PaymentMultipleModel;
 use WellnessLiving\Wl\Appointment\Book\Payment\PaymentPostModel;
 use WellnessLiving\Wl\Appointment\Book\Question\QuestionModel;
+use WellnessLiving\Wl\Appointment\Edit\EditRangeSid;
 use WellnessLiving\Wl\Appointment\WlAppointmentPaySid;
 use WellnessLiving\Wl\Classes\Tab\TabSid;
 use WellnessLiving\Wl\Mode\ModeSid;
@@ -61,6 +62,8 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dt>array[] `a_conflict`</dt>
    *       <dd>
    *         Information about booking conflicts. Keys are bookings dates/times in MySQL format in UTC. Values are arrays with next keys:
+   * 
+   * For a long recurring series, send the same information in `json_conflict` instead.
    *         <dl>
    *           <dt>string `dt_date_local`</dt>
    *           <dd>New appointment date/time in MySQL in locale timezone.</dd>
@@ -156,6 +159,26 @@ class FinishMultipleModel extends WlModelAbstract
    *         </dl>
    *       </dd>
    * 
+   *       <dt>int[] `a_week`</dt>
+   *       <dd>
+   *         New days of the week for a weekly `FORWARD` reschedule, constants of {@link ADateWeekSid}.
+   * Omitted or empty to keep the current weekdays. Ignored for other scopes.
+   *       </dd>
+   * 
+   *       <dt>string `dl_edit_from`</dt>
+   *       <dd>
+   *         The start of the date range of a recurring reschedule, in MySQL format in the location's time zone.
+   * Specify this only when `id_edit_range` is {@link EditRangeSid::RANGE}:
+   * only the visits of the recurring series on or after this date are rescheduled.
+   *       </dd>
+   * 
+   *       <dt>string `dl_edit_to`</dt>
+   *       <dd>
+   *         The end of the date range of a recurring reschedule, in MySQL format in the location's time zone.
+   * Specify this only when `id_edit_range` is {@link EditRangeSid::RANGE}:
+   * only the visits of the recurring series on or before this date are rescheduled.
+   *       </dd>
+   * 
    *       <dt>string `dt_date`</dt>
    *       <dd>The date/time for the booking in MySQL format in the location's time zone.</dd>
    * 
@@ -179,6 +202,17 @@ class FinishMultipleModel extends WlModelAbstract
    * Specify this for appointment add-ons only.
    *       </dd>
    * 
+   *       <dt>int `id_edit_range`</dt>
+   *       <dd>
+   *         The scope of a recurring reschedule. One of the {@link EditRangeSid} constants:
+   * `ONCE` (default) reschedules this visit only; `FORWARD` reschedules this visit and all the following
+   * visits of the recurring series (new weekly days are supplied in `a_week`); `RANGE`
+   * reschedules only the visits inside the `dl_edit_from` / `dl_edit_to` range.
+   * Applied in backend mode only, while rescheduling (the top-level `k_appointment` is set).
+   * A wider-than-`ONCE` scope requires exactly one provider. Its `dt_date` keeps the opened session's
+   * original local date; only the time changes. The repeat frequency and end remain unchanged.
+   *       </dd>
+   * 
    *       <dt>int `id_gender_staff`</dt>
    *       <dd>
    *         The gender of the staff member conducting the appointment. One of the {@link AGenderSid} constants.
@@ -195,6 +229,19 @@ class FinishMultipleModel extends WlModelAbstract
    * 
    *       <dt>bool `is_wait_list_unpaid`</dt>
    *       <dd>If `true`, appointment waits unpaid.</dd>
+   * 
+   *       <dt>string `json_conflict`</dt>
+   *       <dd>
+   *         The same information about booking conflicts as `a_conflict`, encoded as one JSON object: keys are
+   * booking dates/times in MySQL format in UTC, values are the objects with the keys described in
+   * `a_conflict`.
+   * When it is not empty, it replaces `a_conflict` of this provider. An empty string, an empty JSON object
+   * and an empty JSON array leave `a_conflict` in effect.
+   * A value that is not a JSON object or array is refused with the `json-invalid` error.
+   * The errors in the entries are reported for `a_conflict`, as for the entries of `a_conflict` itself.
+   * Use it for a long recurring series: every entry of `a_conflict` costs several POST variables, and the
+   * number of the POST variables of one request is limited.
+   *       </dd>
    * 
    *       <dt>string `k_login_prize`</dt>
    *       <dd>The user's prize.

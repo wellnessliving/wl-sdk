@@ -7,6 +7,7 @@ use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Login\Attendance\AddOptionSid;
 use WellnessLiving\Wl\Mode\ModeSid;
 use WellnessLiving\Wl\Visit\WlVisitSid;
+use WellnessLiving\Wl\WlProgramTypeSid;
 
 /**
  * Adds a client to an attendance list.
@@ -44,6 +45,7 @@ class AddModel extends WlModelAbstract
 
   /**
    * Any of the client memberships that can be used to pay for the session.
+   * The best purchase option goes first: the one that is chosen automatically when none is selected.
    * Every element is an array with the following keys:
    *
    * <dl>
@@ -51,6 +53,13 @@ class AddModel extends WlModelAbstract
    *   <dd>
    *     The login promotion key, available to pay for the session.
    * 
+   *   </dd>
+   * 
+   *   <dt>string `text_remain_duration`</dt>
+   *   <dd>
+   *     The time left on the login promotion in hours and minutes, for example `2 h 25 min`.
+   * An empty string if the program of the promotion is not of the type {@link WlProgramTypeSid::DURATION},
+   * or if the promotion has no limit of time.
    *   </dd>
    * 
    *   <dt>string `text_title`</dt>

@@ -20,7 +20,7 @@ use WellnessLiving\Wl\Mode\ModeSid;
  *  For this API an action is {@link LeadCaptcha::CID}.
  *
  * @method WlModelRequest get() Gets information necessary to display "Lead capture" widget.  Returns the list of profile fields configured for the widget, skin styling data, captcha URL if required, and whether a free promotion can be applied when a new lead is created.
- * @method WlModelRequest post() Saves new user via "Lead capture".  Creates a new user account from the submitted lead capture form data, optionally signs in the new user, and associates the lead with a lead source. Returns an error code in `text_sign_in_error` if sign-in was requested but could not be completed.
+ * @method WlModelRequest post() Saves new user via "Lead capture".  Creates a new user account from the submitted lead capture form data, optionally signs in the new user, and associates the lead with a lead source. Returns an error code in `text_sign_in_error` if sign-in was requested but could not be completed.  When the lead is added from the backend ({@link \Wl\Lead\LeadApi::$is_backend}), the staff member needs the privilege to add leads ({@link \Wl\Privilege\PrivilegeSid::LEAD_ADD}).
  */
 class LeadModel extends WlModelAbstract
 {
@@ -51,6 +51,18 @@ class LeadModel extends WlModelAbstract
    * A list of profile fields in the business. Every element has the following keys:
    *
    * <dl>
+   *   <dt>array `a_data`</dt>
+   *   <dd>
+   *     The additional data of the field. Its keys depend on the field type.
+   *     <dl>
+   *       <dt>int `i_size`</dt>
+   *       <dd>
+   *         The number of rows of the input of a text field. Always set for text fields:
+   * `1` when the text field has no number of rows set.
+   *       </dd>
+   *     </dl>
+   *   </dd>
+   * 
    *   <dt>array[] `a_item`</dt>
    *   <dd>
    *     A list of possible options for an HTML select field. This value is only used if this field is an HTML select.

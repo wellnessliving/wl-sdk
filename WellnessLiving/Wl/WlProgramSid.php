@@ -7,7 +7,7 @@ namespace WellnessLiving\Wl;
  *
  * Usually type includes type and category.
  *
- * Last used ID: 25.
+ * Last used ID: 26.
  *
  * @see WlProgramCategorySid
  * @see WlProgramTypeSid
@@ -25,6 +25,11 @@ abstract class WlProgramSid
    * and after renew.
    */
   const ACCOUNT_PASS = 20;
+
+  /**
+   * Class Duration Pass.
+   */
+  const CLASS_DURATION = 26;
 
   /**
    * Class Guest pass.

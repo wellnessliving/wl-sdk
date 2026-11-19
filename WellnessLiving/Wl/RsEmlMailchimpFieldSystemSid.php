@@ -20,7 +20,7 @@ abstract class RsEmlMailchimpFieldSystemSid
   /**
    * Birthday date.
    *
-   * Stored in <tt>passport_info.dt_birthday</tt>.
+   * The birthday of the client in the business ({@link \Wl\User\Info\UserInfo::$dt_birth}), see
    */
   const BIRTHDAY = 2;
 

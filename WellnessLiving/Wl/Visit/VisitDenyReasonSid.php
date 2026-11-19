@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Visit;
 /**
  * Reasons of failed book or check-in.
  *
- * Last used ID: 37
+ * Last used ID: 38
  */
 class VisitDenyReasonSid
 {
@@ -58,6 +58,13 @@ class VisitDenyReasonSid
    * @title Business Policy restricts Gym Visits
    */
   const ATTEND_GYM_DISABLE = 23;
+
+  /**
+   * The client already has a checked-in gym visit on the same local day, at any location of the business.
+   *
+   * @title Client has already checked in today
+   */
+  const ATTEND_ONCE = 38;
 
   /**
    * @title Self check-in not available for this service

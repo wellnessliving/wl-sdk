@@ -7,7 +7,7 @@ use WellnessLiving\Wl\RsMailPageSid;
 /**
  * List of available features in the system that can be shown in owner's header.
  *
- * Last used ID: 37.
+ * Last used ID: 39.
  */
 class FeatureSid
 {
@@ -120,6 +120,13 @@ class FeatureSid
   const PARTNER = 19;
 
   /**
+   * Passkeys of the staff members.
+   *
+   * @title Staff passkeys
+   */
+  const PASSKEY = 38;
+
+  /**
    * Presence landing page, where staff can get their custom website.
    *
    * @title Presence
@@ -170,6 +177,13 @@ class FeatureSid
    * Page to config custom client's app.
    */
   const SKIN_APP = 13;
+
+  /**
+   * Staff check-in kiosk of gym visits: the staff member stays signed in.
+   *
+   * @title Staff Check-In Kiosk
+   */
+  const STAFF_RECEPTION = 39;
 
   /**
    * Link to the page of the support page.

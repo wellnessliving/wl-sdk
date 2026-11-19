@@ -10,6 +10,7 @@ use WellnessLiving\Core\a\AFlagSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Resource\ResourceCategoryEnum;
+use WellnessLiving\Wl\Visit\WlVisitSid;
 use WellnessLiving\Wl\WlScheduleTimeSid;
 
 /**
@@ -248,6 +249,45 @@ class EventListModel extends WlModelAbstract
    * 
    *       <dt>string `text_title`</dt>
    *       <dd>Name of the tag.</dd>
+   *     </dl>
+   *   </dd>
+   * 
+   *   <dt>array[] `a_session_user`</dt>
+   *   <dd>
+   *     Future sessions of this event that {@link EventListModel::$uid} holds, booked or on the wait list, ordered by
+   *  date.
+   * 
+   * Only the own visits of the user (the user is the attendee) are listed, never the visits of the related
+   *  profiles of the user. Empty when {@link EventListModel::$uid} is not passed.
+   * 
+   * Sessions that can no longer be booked (the event is closed, the limit of the wait list is reached) are listed
+   *  too.
+   * 
+   * Every session is a separate entry, also when {@link \Wl\Event\EventListItemEntity::$a_schedule} merges several
+   *  schedules into one item.
+   *
+   * This list may hold more entries than {@link \Wl\Event\EventListItemEntity::$i_session_future}: that count is capped at
+   *  250 sessions, and it skips the dates that a schedule no longer produces (for example a holiday added after
+   *  the booking). So compare the count of this list with {@link \Wl\Event\EventListItemEntity::$i_session_future} by `>=`,
+   *  not by `==`.
+   *     <dl>
+   *       <dt>string `dtu_date`</dt>
+   *       <dd>
+   *         Date and time of the session in UTC, in `MySQL` format (for example `2026-11-05 13:00:00`).
+   * 
+   * 
+   *       </dd>
+   * 
+   *       <dt>bool `is_user_wait`</dt>
+   *       <dd>
+   *         `true` if the user is on the wait list of the session ({@link WlVisitSid::WAIT}).
+   * `false` if the user holds an active visit of the session ({@link WlVisitSid::ATTEND}, {@link WlVisitSid::BOOK} or
+   *  {@link WlVisitSid::PENDING}).
+   *       </dd>
+   * 
+   *       <dt>string `k_class_period`</dt>
+   *       <dd>Key of the class period of the session.
+   * </dd>
    *     </dl>
    *   </dd>
    * 

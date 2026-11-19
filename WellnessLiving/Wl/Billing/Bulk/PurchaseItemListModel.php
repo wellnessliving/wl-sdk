@@ -155,7 +155,10 @@ class PurchaseItemListModel extends WlModelAbstract
    *       <dd>The product option key. </dd>
    * 
    *       <dt>string `m_price`</dt>
-   *       <dd>The regular price of the option.</dd>
+   *       <dd>
+   *         The price of the option: the discount price when the discount of the option is enabled, the regular
+   * price otherwise.
+   *       </dd>
    * 
    *       <dt>string `text_title`</dt>
    *       <dd>The product option title.</dd>

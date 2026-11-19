@@ -8,6 +8,13 @@ namespace WellnessLiving\Thoth\PayProcessor\StripeCom;
 class StripePaymentMethodTypeSid
 {
   /**
+   * Canadian pre-authorized debit (PAD) from a bank account.
+   *
+   * @link https://docs.stripe.com/payments/acss-debit
+   */
+  const ACSS_DEBIT = 4;
+
+  /**
    * Credit card.
    */
   const CARD = 1;

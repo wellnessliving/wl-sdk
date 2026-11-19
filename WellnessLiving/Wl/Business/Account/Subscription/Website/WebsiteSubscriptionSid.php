@@ -3,7 +3,7 @@
 namespace WellnessLiving\Wl\Business\Account\Subscription\Website;
 
 /**
- * Last used ID: 11.
+ * Last used ID: 12.
  */
 abstract class WebsiteSubscriptionSid
 {
@@ -82,6 +82,13 @@ abstract class WebsiteSubscriptionSid
    * @title Premium (Business Max)
    */
   const PREMIUM_MAX = 7;
+
+  /**
+   * @price-month 0.00
+   * @rate 5
+   * @title Presence Trial
+   */
+  const PRESENCE_TRIAL = 12;
 
   /**
    * @price-alarm 99.00

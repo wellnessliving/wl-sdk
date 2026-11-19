@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Marketing\Automation;
 /**
  * List of triggers for automations.
  *
- * Last used ID: 24.
+ * Last used ID: 25.
  */
 class TriggerSid
 {
@@ -68,6 +68,11 @@ class TriggerSid
    * Triggers after a client fill out a Lead Capture Form on the website of a business.
    */
   const LEAD_CAPTURE = 3;
+
+  /**
+   * Triggers when a client or a lead has stayed in a lead stage for a set time without any activity of their own.
+   */
+  const LEAD_STAGE_NO_ACTIVITY = 25;
 
   /**
    * Triggers when an existing lead moves to a different stage.

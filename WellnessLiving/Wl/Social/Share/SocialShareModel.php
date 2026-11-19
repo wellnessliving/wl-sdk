@@ -16,7 +16,6 @@ use WellnessLiving\WlModelRequest;
  *     $o_api->a_key = [$k_purchase_a, $k_purchase_b];
  *     $o_api->id_share_destination = \ASocialSid::FACEBOOK;
  *     $o_api->k_business = $k_business;
- *     $o_api->uid = $uid;
  *     $o_api->post();
  *
  *     $url_link = ''; // Example: Wl_Profile_Activity_ElementModel.url_link
@@ -81,8 +80,12 @@ class SocialShareModel extends WlModelAbstract
   /**
    * User key.
    *
+   * Deprecated, the share is always recorded for the current user.
+   * Optional, but if passed, it must match the current user, otherwise the request is rejected.
+   *
    * @post post
    * @var string
+   * @deprecated Do not pass, the current user is used.
    */
   public $uid;
 }

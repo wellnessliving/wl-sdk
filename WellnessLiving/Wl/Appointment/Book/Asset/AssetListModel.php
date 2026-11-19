@@ -179,6 +179,18 @@ class AssetListModel extends WlModelAbstract
    *   <dt>string `html_title`</dt>
    *   <dd>The resource name.</dd>
    * 
+   *   <dt>int `i_padding_after`</dt>
+   *   <dd>
+   *     Padding after each booking of the asset, in minutes. `0` if the asset has no padding after.
+   * The asset is blocked for this time after each booking. Whether to show it is up to the client.
+   *   </dd>
+   * 
+   *   <dt>int `i_padding_before`</dt>
+   *   <dd>
+   *     Padding before each booking of the asset, in minutes. `0` if the asset has no padding before.
+   * The asset is blocked for this time before each booking. Whether to show it is up to the client.
+   *   </dd>
+   * 
    *   <dt>int|null `id_deny_reason`</dt>
    *   <dd>
    *     The ID of the reason why the client cannot book this asset.

@@ -17,6 +17,7 @@ use WellnessLiving\Wl\Visit\PassProspectSid;
 use WellnessLiving\Wl\Visit\WlVisitSid;
 use WellnessLiving\Wl\WlPrivilegeSid;
 use WellnessLiving\Wl\WlProgramSid;
+use WellnessLiving\Wl\WlProgramTypeSid;
 
 /**
  * An endpoint that displays attendance list data.
@@ -472,8 +473,25 @@ class AttendanceListByTokenModel extends WlModelAbstract
    *   <dt>string `text_lastname`</dt>
    *   <dd>The client last name.</dd>
    * 
+   *   <dt>string `text_left`</dt>
+   *   <dd>
+   *     The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`.
+   * An empty string if the Purchase Option is not of type {@link WlProgramTypeSid::DURATION}, or if it has no
+   * time limit.
+   *   </dd>
+   * 
    *   <dt>string `text_note`</dt>
    *   <dd>Any notes tied to the client.</dd>
+   * 
+   *   <dt>string|null `text_phone`</dt>
+   *   <dd>
+   *     The phone number the staff calls for a Phone Call booking, in the international E.164 format,
+   * for example `+15550101001`.
+   * `null` if the visit is not a Phone Call or has no number.
+   * The number is returned wherever the visit is returned, like the meeting link of a virtual appointment,
+   * also to a caller with a token or a guest application and without the {@link WlPrivilegeSid::PROFILE_DETAIL}
+   * privilege.
+   *   </dd>
    * 
    *   <dt>string `text_promotion_return`</dt>
    *   <dd>Title of purchase option usages of that was returned to user.</dd>
@@ -973,8 +991,25 @@ class AttendanceListByTokenModel extends WlModelAbstract
    *   <dt>string `text_lastname`</dt>
    *   <dd>The client last name.</dd>
    * 
+   *   <dt>string `text_left`</dt>
+   *   <dd>
+   *     The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`.
+   * An empty string if the Purchase Option is not of type {@link WlProgramTypeSid::DURATION}, or if it has no
+   * time limit.
+   *   </dd>
+   * 
    *   <dt>string `text_note`</dt>
    *   <dd>Any notes tied to the client.</dd>
+   * 
+   *   <dt>string|null `text_phone`</dt>
+   *   <dd>
+   *     The phone number the staff calls for a Phone Call booking, in the international E.164 format,
+   * for example `+15550101001`.
+   * `null` if the visit is not a Phone Call or has no number.
+   * The number is returned wherever the visit is returned, like the meeting link of a virtual appointment,
+   * also to a caller with a token or a guest application and without the {@link WlPrivilegeSid::PROFILE_DETAIL}
+   * privilege.
+   *   </dd>
    * 
    *   <dt>string `text_promotion_return`</dt>
    *   <dd>Title of purchase option usages of that was returned to user.</dd>
@@ -1474,8 +1509,25 @@ class AttendanceListByTokenModel extends WlModelAbstract
    *   <dt>string `text_lastname`</dt>
    *   <dd>The client last name.</dd>
    * 
+   *   <dt>string `text_left`</dt>
+   *   <dd>
+   *     The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`.
+   * An empty string if the Purchase Option is not of type {@link WlProgramTypeSid::DURATION}, or if it has no
+   * time limit.
+   *   </dd>
+   * 
    *   <dt>string `text_note`</dt>
    *   <dd>Any notes tied to the client.</dd>
+   * 
+   *   <dt>string|null `text_phone`</dt>
+   *   <dd>
+   *     The phone number the staff calls for a Phone Call booking, in the international E.164 format,
+   * for example `+15550101001`.
+   * `null` if the visit is not a Phone Call or has no number.
+   * The number is returned wherever the visit is returned, like the meeting link of a virtual appointment,
+   * also to a caller with a token or a guest application and without the {@link WlPrivilegeSid::PROFILE_DETAIL}
+   * privilege.
+   *   </dd>
    * 
    *   <dt>string `text_promotion_return`</dt>
    *   <dd>Title of purchase option usages of that was returned to user.</dd>

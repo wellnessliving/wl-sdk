@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Business\Franchise\Push;
 /**
  * A list of categories of push modules.
  *
- * Last used ID: 15
+ * Last used ID: 16
  */
 class FranchisePushCategorySid
 {
@@ -36,6 +36,13 @@ class FranchisePushCategorySid
    * @title Examples
    */
   const EXAMPLE = 3;
+
+  /**
+   * Leads.
+   *
+   * @title Leads
+   */
+  const LEAD = 16;
 
   /**
    * Look and Feel.

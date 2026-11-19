@@ -32,6 +32,9 @@ class EditViewModel extends WlModelAbstract
    *   <dt>bool `is_prorate_only`</dt>
    *   <dd>`true` to use only the prorated amount as the taxable amount.</dd>
    * 
+   *   <dt>string `k_class`</dt>
+   *   <dd>Class the ticket is bought for. Used for a ticket only. </dd>
+   * 
    *   <dt>string `m_prorate_custom`</dt>
    *   <dd>Custom prorated amount that overrides the automatically calculated one.</dd>
    * </dl>

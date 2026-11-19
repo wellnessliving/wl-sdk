@@ -4,6 +4,7 @@ namespace WellnessLiving\Wl\Ticket;
 
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Catalog\Cart\CartModel;
 
 /**
  * Returns all tickets and orders of one session of a ticketed event: the data of the check-in list.
@@ -73,10 +74,19 @@ class TicketListModel extends WlModelAbstract
    *   <dd>`true` if the buyer has an email address on file. `false` for a guest.</dd>
    * 
    *   <dt>bool `is_guest`</dt>
-   *   <dd>`true` if the order was bought by a guest, who has no profile. In this case `text_name` is empty.</dd>
+   *   <dd>
+   *     `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the name the
+   * guest gave with the order.
+   *   </dd>
    * 
    *   <dt>string `k_purchase`</dt>
    *   <dd>Number of the order: key of the purchase the tickets were bought with. Key of the purchase.</dd>
+   * 
+   *   <dt>string `m_discount`</dt>
+   *   <dd>
+   *     Discounts applied to the tickets of the order, with the currency {@link TicketListModel::$k_currency}.
+   * `0` if there are none. Decimal string.
+   *   </dd>
    * 
    *   <dt>string `m_refund`</dt>
    *   <dd>
@@ -86,8 +96,12 @@ class TicketListModel extends WlModelAbstract
    * 
    *   <dt>string `m_subtotal`</dt>
    *   <dd>
-   *     Amount of the tickets of the order after discounts and before taxes, with the currency
-   * {@link TicketListModel::$k_currency}. Decimal string.
+   *     Amount of the tickets of the order before discounts, with the currency
+   * {@link TicketListModel::$k_currency}. It is counted the same way as the subtotal of the cart
+   * ({@link CartModel::$m_subtotal}): it does not include the taxes in a locale where taxes are
+   * added to the prices, and includes them in a locale where taxes are included in the prices. Not net of
+   * refunds. Decimal string. Always `m_subtotal - m_discount + m_tax = m_total + m_refund` where taxes are added
+   * to the prices, and `m_subtotal - m_discount = m_total + m_refund` where taxes are included in the prices.
    *   </dd>
    * 
    *   <dt>string `m_surcharge`</dt>
@@ -100,19 +114,27 @@ class TicketListModel extends WlModelAbstract
    * 
    *   <dt>string `m_total`</dt>
    *   <dd>
-   *     Total paid for the tickets of the order, net of refunds, with the currency
+   *     Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the currency
    * {@link TicketListModel::$k_currency}. Decimal string.
    *   </dd>
    * 
    *   <dt>string `text_name`</dt>
-   *   <dd>Full name of the buyer. Empty for a guest.</dd>
+   *   <dd>Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave
+   * none.</dd>
    * 
    *   <dt>string|null `uid`</dt>
    *   <dd>Key of the buyer, for the link to the profile. `null` for a guest.</dd>
    * 
+   *   <dt>string `url_pdf`</dt>
+   *   <dd>
+   *     Link to the PDF file with the tickets of the order for the event of the list, not for its other instances.
+   * The browser opens the file, it does not save it. .
+   *   </dd>
+   * 
    *   <dt>string `url_viewer`</dt>
    *   <dd>
-   *     Link to the page with all tickets of the order, to view and print them. .
+   *     Link to the page with the tickets of the order for the event of the list, not for its other instances, to
+   * view and print them. .
    *   </dd>
    * </dl>
    * @get result
@@ -212,6 +234,11 @@ class TicketListModel extends WlModelAbstract
    * 
    *   <dt>string `text_type`</dt>
    *   <dd>Name of the ticket type.</dd>
+   * 
+   *   <dt>string `url_pdf`</dt>
+   *   <dd>
+   *     Link to the PDF file with this ticket only. The browser opens the file, it does not save it. 
+   *   </dd>
    * 
    *   <dt>string `url_viewer`</dt>
    *   <dd>
@@ -361,12 +388,20 @@ class TicketListModel extends WlModelAbstract
   public $text_title = '';
 
   /**
-   * Link to book the session directly. Empty: the link is not provided yet.
+   * Link to book the event of the session directly. Empty: the event is not shown on any tab.
    *
    * @get result
    * @var string
    */
   public $url_booking = '';
+
+  /**
+   * Link to the checkout page of the event of the session.
+   *
+   * @get result
+   * @var string
+   */
+  public $url_checkout = '';
 }
 
 ?>

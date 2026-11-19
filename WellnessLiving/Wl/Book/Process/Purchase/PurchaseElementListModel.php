@@ -10,7 +10,7 @@ use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
 /**
  * Displays a list of purchase items.
  *
- * @method WlModelRequest get() Returns the pricing breakdown for a list of purchase items, applying applicable discounts and taxes.  Validates the business, location, and user, then for each item in `a_purchase_item_request` computes the price, applicable discount code reduction, login-type discount, and taxes, and returns per-item cost, discount, price, tax, and subtotal amounts in `a_purchase_item_result`. For a tuition the amounts cover the full cost, and the split between what is charged right now and what is deferred is added to the same row.
+ * @method WlModelRequest get() Returns the pricing breakdown for a list of purchase items, applying applicable discounts and taxes.  Validates the business, location, and user, then for each item in `a_purchase_item_request` computes the price, applicable discount code reduction, login-type discount, and taxes, and returns per-item cost, discount, price, tax, and subtotal amounts in `a_purchase_item_result`. For a tuition the amounts cover the full cost (the prorated first payment for a tuition billed as memberships), and the split between what is charged right now and what is deferred is added to the same row.
  */
 class PurchaseElementListModel extends WlModelAbstract
 {
@@ -97,10 +97,26 @@ class PurchaseElementListModel extends WlModelAbstract
    * installment payment is still ahead. `null` when the amount is not calculated yet.
    *       </dd>
    * 
+   *       <dt>string[] `a_checkout_tax`</dt>
+   *       <dd>The taxes charged for this event right now, keyed by tax key. `a_tax` is the tax of the full price.</dd>
+   * 
+   *       <dt>string `m_checkout_subtotal`</dt>
+   *       <dd>The price charged for this event right now, before discount and tax.</dd>
+   * 
+   *       <dt>string `m_checkout_tax`</dt>
+   *       <dd>The tax charged for this event right now: the sum of `a_checkout_tax`.</dd>
+   * 
+   *       <dt>string `m_discount_checkout`</dt>
+   *       <dd>
+   *         The discount taken from `m_checkout_subtotal`, `m_discount` is the discount of the full price.
+   * Every row of `a_discount` has its part of it in `m_discount_checkout`.
+   *       </dd>
+   * 
    *       <dt>string `m_deferred`</dt>
    *       <dd>
    *         The part of the event cost that is not charged right now, including tax. Goes to the
-   * installment plan or to the membership schedule, depending on the tuition billing mode.
+   * installment plan. Always `0.00` for a tuition billed as memberships: the days of the period that
+   * are gone are not billed at all, and the amounts of the row are the prorated first payment.
    *       </dd>
    * 
    *       <dt>string `m_discount`</dt>
@@ -169,7 +185,7 @@ class PurchaseElementListModel extends WlModelAbstract
    *   <dd>
    *     The amount that has to be charged for the tuition right now, including tax. The other
    * amounts of this row cover the full cost, including whatever is deferred to an installment
-   * plan or to a membership schedule.
+   * plan. For a tuition billed as memberships they are the prorated first payment, as this one.
    * 
    *   </dd>
    * 

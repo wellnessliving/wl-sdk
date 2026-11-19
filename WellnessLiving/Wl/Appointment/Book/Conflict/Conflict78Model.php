@@ -7,6 +7,7 @@ use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Appointment\Book\Finish\FinishModel;
+use WellnessLiving\Wl\Appointment\Edit\EditRangeSid;
 
 /**
  * Appointment booking conflicts data for multiple users, with the add-ons of the appointment.
@@ -135,6 +136,33 @@ class Conflict78Model extends WlModelAbstract
   public $a_uid = [];
 
   /**
+   * New weekdays for a weekly forward reschedule, constants of {@link ADateWeekSid}.
+   * Empty to keep the current weekdays.
+   *
+   * @get get
+   * @var int[]
+   */
+  public $a_week = [];
+
+  /**
+   * First local date of the bounded reschedule range, in MySQL format.
+   * Required for {@link EditRangeSid::RANGE}; empty otherwise.
+   *
+   * @get get
+   * @var string
+   */
+  public $dl_edit_from = '';
+
+  /**
+   * Last local date of the bounded reschedule range, in MySQL format.
+   * Required for {@link EditRangeSid::RANGE}; empty otherwise.
+   *
+   * @get get
+   * @var string
+   */
+  public $dl_edit_to = '';
+
+  /**
    * Date/time of appointment. In location timezone.
    *
    * @get get
@@ -150,6 +178,19 @@ class Conflict78Model extends WlModelAbstract
    * @var int
    */
   public $i_duration = 0;
+
+  /**
+   * Scope of a staff reschedule of a recurring appointment.
+   *
+   * Omitted or {@link EditRangeSid::ONCE} keeps the existing single-session behavior.
+   * A wider scope keeps each session's calendar date and checks its new time in the destination location.
+   * Each returned `dt_date_global` is the key of that session's conflict solution on the write.
+   *
+   * @get get
+   * @var int
+   * @see EditRangeSid
+   */
+  public $id_edit_range = 1;
 
   /**
    * If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -230,7 +271,7 @@ class Conflict78Model extends WlModelAbstract
   public $uid = '0';
 
   /**
-   * Staff member user ID.
+   * Staff member user key.
    *
    * @get get
    * @var string

@@ -9,6 +9,8 @@ use WellnessLiving\WlModelRequest;
 /**
  * Endpoint to get list of business quizzes.
  *
+ * @deprecated Use {@link QuizList79Model} instead.
+ *
  * @method WlModelRequest get() Returns the list of business quizzes together with client registration and import status.  Loads the quiz list for the business filtered by active state and search phrase, then  marks which quizzes still require registration for the current login and which quizzes  were imported from an external system. Also stores the requested active-state filter as  the user's default quiz view.
  */
 class QuizListModel extends WlModelAbstract

@@ -732,6 +732,18 @@ class Info54Model extends WlModelAbstract
   public $show_relation = false;
 
   /**
+   * `true` to include in {@link InfoModel::$a_session_all} the sessions of a non-block event that overlap other
+   * bookings of the current client, when the business prevents overlapping class and event bookings.
+   * Such sessions have `is_select` set to `false`, and their booking is still refused.
+   *
+   * `false` to leave such sessions out of the list.
+   *
+   * @get get
+   * @var bool
+   */
+  public $show_session_overlap = false;
+
+  /**
    * Location phone number.
    *
    * @get result

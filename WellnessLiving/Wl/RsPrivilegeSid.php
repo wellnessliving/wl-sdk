@@ -488,6 +488,46 @@ abstract class RsPrivilegeSid
   const INVENTORY_UPDATE = 157;
 
   /**
+   * Add leads.
+   *
+   * Allows a staff member to add a lead from the App Drawer. Without this privilege the Add Lead button is hidden.
+   * Leads that come from lead capture widgets, the API and integrations are not affected.
+   */
+  const LEAD_ADD = 255;
+
+  /**
+   * Manage lead creation settings.
+   *
+   * Allows a staff member to change what happens when a staff member adds a lead, in Setup > Leads > Lead Creation.
+   * Without this privilege the page is view only.
+   */
+  const LEAD_CREATION_SETTINGS_MANAGE = 257;
+
+  /**
+   * Manage lead sources and fields.
+   *
+   * Allows a staff member to edit the list of lead sources and the fields shown when adding a lead, in
+   * Setup > Leads > Lead Sources and Lead Fields. Without this privilege these pages are view only.
+   */
+  const LEAD_SOURCE_MANAGE = 258;
+
+  /**
+   * Change lead stage.
+   *
+   * Allows a staff member to move leads and clients between lead stages. Without this privilege the stage is shown
+   * as read-only text. Automations still move leads on their own.
+   */
+  const LEAD_STAGE_CHANGE = 256;
+
+  /**
+   * Manage lead stages.
+   *
+   * Allows a staff member to add, edit, reorder and delete lead stages, in Setup > Leads > Lead Stages. Without this
+   * privilege the page is view only.
+   */
+  const LEAD_STAGE_MANAGE = 259;
+
+  /**
    * Manage my locations except General information.
    */
   const LOCATION_EDIT = 9;
@@ -739,6 +779,14 @@ abstract class RsPrivilegeSid
    * Override late cancel and no show fees.
    */
   const OVERRIDE_FEE = 164;
+
+  /**
+   * Override make-up passes.
+   *
+   * Allows a staff member to choose whether a make-up pass is issued when cancelling a visit for a client.
+   * Without this privilege the Make-up Passes policy of the business applies as it is set.
+   */
+  const OVERRIDE_MAKEUP_PASS = 254;
 
   /**
    * Manage partner program.

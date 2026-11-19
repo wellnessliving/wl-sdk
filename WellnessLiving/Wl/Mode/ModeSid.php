@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Mode;
 /**
  * The source of a visit.
  *
- * Last used ID: 33.
+ * Last used ID: 35.
  */
 class ModeSid
 {
@@ -127,6 +127,13 @@ class ModeSid
   const SPA_FRONTEND = 3;
 
   /**
+   * Staff member checked the client in at the staff check-in kiosk.
+   *
+   * @title Staff kiosk
+   */
+  const STAFF_KIOSK = 35;
+
+  /**
    * Created by system.
    */
   const SYSTEM = 10;
@@ -135,6 +142,11 @@ class ModeSid
    * Means that we did not define mode.
    */
   const UNDEFINED = 6;
+
+  /**
+   * Sale made automatically on wait list promotion.
+   */
+  const WAIT_LIST_PROMOTION = 34;
 
   /**
    * Client booked session from Attendance Web App.

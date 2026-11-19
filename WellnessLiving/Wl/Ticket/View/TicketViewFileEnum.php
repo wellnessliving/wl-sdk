@@ -18,6 +18,12 @@ class TicketViewFileEnum
    * The PDF file with the tickets: one page for every ticket.
    */
   const PDF = 2;
+
+  /**
+   * The same PDF file as {@link TicketViewFileEnum::PDF}, but the browser opens it instead of saving it, for a link
+   * that is opened in a new tab.
+   */
+  const PDF_VIEW = 3;
 }
 
 ?>

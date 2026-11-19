@@ -16,7 +16,7 @@ use WellnessLiving\Wl\Pay\Transaction\WlPayTransactionStatusSid;
  *
  * Pay attention that all <tt>\MailPrioritySid</tt> must start with backslash.
  *
- * Last used ID: 225.
+ * Last used ID: 232.
  */
 abstract class RsMailSid
 {
@@ -782,6 +782,12 @@ abstract class RsMailSid
   const LEAD_CAPTURE_AI = 197;
 
   /**
+   * Sent to a client when they have stayed in a lead stage for a set time without any activity of their own
+   * (used in automations).
+   */
+  const LEAD_STAGE_NO_ACTIVITY = 231;
+
+  /**
    * Sent to staff when a lead's stage is updated in the Lead Capture Form.
    */
   const LEAD_STAGE_UPDATED = 224;
@@ -911,6 +917,16 @@ abstract class RsMailSid
   const PASSPORT_LOGIN_MERGE = 205;
 
   /**
+   * Notification to a staff member that a passkey was added to their account.
+   */
+  const PASSPORT_PASSKEY_ADD = 226;
+
+  /**
+   * Notification to a staff member that a passkey was removed from their account.
+   */
+  const PASSPORT_PASSKEY_REMOVE = 227;
+
+  /**
    * <h2>Acceptance test</h2>
    *
    * <ul><li>Initial conditions: you'll need a user with an e-mail that you can receive e-mail to.</li>
@@ -939,6 +955,46 @@ abstract class RsMailSid
    * @link https://dev.1024.info/ru-default/studio/task/wl-11841
    */
   const PAY_AUTOMATIC_SUCCESS = 116;
+
+  /**
+   * Funds of a Stripe dispute must be moved by hand.
+   *
+   * Sent to Finance when the recovery of the amount from the studio (the transfer reversal) or the repayment to the
+   * studio after a won dispute failed.
+   *
+   * The class of the email is `Thoth\WlPay\Dispute\Finance\ It is a
+   * text here and not a `@see` link: SAL is released after the monolith, and a link to a class that does not exist yet
+   * fails the documentation check of this class. TODO WL-96921: replace the text with the links to this class and to
+   * its methods that load the data and the information of the email when SAL is on every production.
+   *
+   * @link https://wellnessliving.atlassian.net/browse/SAL-1343
+   */
+  const PAY_DISPUTE_FUNDS_FAIL = 228;
+
+  /**
+   * A client disputed a payment to the studio.
+   *
+   * Sent to the owners of the studio when a client's bank takes back a payment (a chargeback).
+   *
+   * The class of the email is `Thoth\WlPay\Dispute\Studio\ TODO WL-96921:
+   * replace the text with the links when SAL is on every production, as in {@link RsMailSid::PAY_DISPUTE_FUNDS_FAIL}.
+   *
+   * @link https://wellnessliving.atlassian.net/browse/SAL-1343
+   */
+  const PAY_DISPUTE_STUDIO = 229;
+
+  /**
+   * A chargeback that Smart Disputes does not take must be contested by Support.
+   *
+   * Sent to the group mailbox of Support when a client's bank takes back a payment and Stripe does not submit the
+   * evidence itself, with the response deadline. The mail to the studio says that Support contests such a dispute.
+   *
+   * The class of the email is `Thoth\WlPay\Dispute\Support\ TODO WL-96921:
+   * replace the text with the links when SAL is on every production, as in {@link RsMailSid::PAY_DISPUTE_FUNDS_FAIL}.
+   *
+   * @link https://wellnessliving.atlassian.net/browse/SAL-1343
+   */
+  const PAY_DISPUTE_SUPPORT = 230;
 
   /**
    * Transaction failed.
@@ -1170,6 +1226,11 @@ abstract class RsMailSid
    * Send to a staff member informing them of a reminder.
    */
   const QUIZ_NOTIFICATION_REMIND = 173;
+
+  /**
+   * Sent to a client after they submitted a form (used in automations: the trigger "Form submitted").
+   */
+  const QUIZ_RESPONSE_SUBMIT = 232;
 
   /**
    * Email to wellnessliving team when businesses perform actions which is exporting data

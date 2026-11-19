@@ -163,6 +163,8 @@ class EditModel extends WlModelAbstract
    * By default, only fields matching the current entry point (register source) are returned.
    * Set {@link EditModel::$is_field_all} to `true` to return every active, non-removed field
    * regardless of entry-point filtering, with the `id_level_*` values included.
+   * Set {@link EditModel::$is_level_all} to `true` to also return the fields hidden for the entry point while keeping
+   * the audience filter.
    *
    * The array has the following structure:
    *
@@ -293,6 +295,25 @@ class EditModel extends WlModelAbstract
    * @var bool
    */
   public $is_field_all = false;
+
+  /**
+   * `true` to also return the profile fields that are hidden for the entry point given by
+   * {@link EditModel::$id_register_source}: the fields with the level `DONT_ASK` for this entry point, and, for the
+   * booking-and-purchase entry point, the fields without the booking-and-purchase flag. Their `id_level_*` values
+   * are returned in each field element of {@link EditModel::$a_structure}.
+   *
+   * The audience (applies-to) filter still applies: it is based on the relations of the profile, or on
+   * {@link EditModel::$id_family_relation} for a new profile. The active, removed, visibility, SPA, vaccination and
+   * removed-login filters still apply too. `is_require` is still resolved from the level of the entry point.
+   *
+   * Has no effect when {@link EditModel::$is_field_all} is `true`.
+   *
+   * `false` (default) to apply the normal entry-point filtering.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_level_all = false;
 
   /**
    * Indicates whether to display the full profile edit form or the short version.

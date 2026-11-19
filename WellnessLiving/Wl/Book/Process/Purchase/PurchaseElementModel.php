@@ -62,10 +62,26 @@ class PurchaseElementModel extends WlModelAbstract
    * installment payment is still ahead. `null` when the amount is not calculated yet.
    *       </dd>
    * 
+   *       <dt>string[] `a_checkout_tax`</dt>
+   *       <dd>The taxes charged for this event right now, keyed by tax key. `a_tax` is the tax of the full price.</dd>
+   * 
+   *       <dt>string `m_checkout_subtotal`</dt>
+   *       <dd>The price charged for this event right now, before discount and tax.</dd>
+   * 
+   *       <dt>string `m_checkout_tax`</dt>
+   *       <dd>The tax charged for this event right now: the sum of `a_checkout_tax`.</dd>
+   * 
+   *       <dt>string `m_discount_checkout`</dt>
+   *       <dd>
+   *         The discount taken from `m_checkout_subtotal`, `m_discount` is the discount of the full price.
+   * Every row of `a_discount` has its part of it in `m_discount_checkout`.
+   *       </dd>
+   * 
    *       <dt>string `m_deferred`</dt>
    *       <dd>
    *         The part of the event cost that is not charged right now, including tax. Goes to the
-   * installment plan or to the membership schedule, depending on the tuition billing mode.
+   * installment plan. Always `0.00` for a tuition billed as memberships: the days of the period that
+   * are gone are not billed at all, and the amounts of the cart are the prorated first payment.
    *       </dd>
    * 
    *       <dt>string `m_discount`</dt>
@@ -242,9 +258,10 @@ class PurchaseElementModel extends WlModelAbstract
    * The amount that has to be charged right now for the given purchase options.
    *
    * Equals {@link PurchaseElementGroupModel::$m_cost} for everything that is paid for in full at
-   * once. A tuition defers a part of its cost to an installment plan or to a membership schedule,
-   * and `m_cost` covers the full cost regardless, so this is the amount to put into the payment
-   * form. It is `m_cost` minus `a_config.m_deferred` of every tuition item in
+   * once. A tuition defers a part of its cost to an installment plan, and `m_cost` covers the full
+   * cost regardless, so this is the amount to put into the payment form (a tuition billed as
+   * memberships defers nothing, its `m_cost` is the prorated first payment). It is `m_cost` minus
+   * `a_config.m_deferred` of every tuition item in
    * {@link PurchaseElementGroupModel::$a_purchase_item}.
    *
    * @get result
@@ -267,8 +284,8 @@ class PurchaseElementModel extends WlModelAbstract
   /**
    * The total cost of the given purchase options.
    *
-   * For a tuition this is the full cost, including whatever is deferred to an installment plan or
-   * to a membership schedule. 
+   * For a tuition this is the full cost, including whatever is deferred to an installment plan; for
+   * a tuition billed as memberships it is the prorated first payment. 
    *
    * @get result
    * @var string

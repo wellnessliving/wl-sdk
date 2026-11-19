@@ -11,6 +11,7 @@ use WellnessLiving\Wl\Insurance\Catalog\ProgramListModel;
 use WellnessLiving\Wl\Insurance\Enrollment\Field\EnrollmentFieldListModel;
 use WellnessLiving\Wl\Mode\ModeSid;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
+use WellnessLiving\Wl\Purchase\Receipt\PurchaseReceiptModel;
 use WellnessLiving\Wl\WlSaleSid;
 
 /**
@@ -21,7 +22,7 @@ use WellnessLiving\Wl\WlSaleSid;
  *
  * For this API an action is {@link BusinessPaymentCaptcha::CID}.
  *
- * @method WlModelRequest post() Allows to pay items for the client.  The checkout endpoint that finalizes a purchase in the client-facing store. Charges the client's selected payment method, applies any discounts and tips, and creates the purchase record. Returns the resulting purchase key so the frontend can redirect to the confirmation page.
+ * @method WlModelRequest post() Allows to pay items for the client.  The checkout endpoint that finalizes a purchase in the client-facing store. Charges the client's selected payment method, applies any discounts and tips, and creates the purchase record. Returns the resulting purchase key so the frontend can redirect to the confirmation page, and the temporary token of the receipt, which lets an anonymous user, who has no access to the purchase, view the receipt. For an anonymous user ({@link \Wl\Catalog\Payment\PaymentApi::$is_guest}) the session also remembers the purchase, so that user can ask for the emails of the purchase afterwards, and the receipt goes to the email of the order. <i>See {@link \Wl\Purchase\Mail\GuestMailSession}.</i>
  */
 class PaymentModel extends WlModelAbstract
 {
@@ -88,7 +89,7 @@ class PaymentModel extends WlModelAbstract
    *             </dl>
    *           </dd>
    * 
-   *           <dt>array `a_tax`</dt>
+   *           <dt>array<string, string> `a_tax`</dt>
    *           <dd>
    *             List of taxes to be applied to the event price.
    * Keys are tax keys. 
@@ -99,12 +100,16 @@ class PaymentModel extends WlModelAbstract
    *           <dt>string `k_class`</dt>
    *           <dd>Key of the event class. </dd>
    * 
-   *           <dt>string `m_checkout`</dt>
+   *           <dt>string `m_checkout_subtotal`</dt>
    *           <dd>
-   *             The amount charged for this event at checkout. Staff-only: ignored when sent by a client.
+   *             The price of the event charged at checkout, before discount and before tax. Staff-only: ignored
+   * when sent by a client. The discounts and the tax are taken from it, and the amount charged for the
+   * event is calculated. It can not exceed the price of the event.
    * When provided for all events in the list, per-event amounts are used as-is without
    * aggregate redistribution, allowing a non-uniform distribution across events (Mode 2).
    * If omitted for any event, falls back to item-level `m_checkout` redistribution.
+   * A value of `m_checkout` of an event is ignored: the amount of the event is changed through this
+   * field only.
    *           </dd>
    * 
    *           <dt>string `m_price`</dt>
@@ -346,7 +351,7 @@ class PaymentModel extends WlModelAbstract
    * 
    *   <dt>int `id_terms_action`</dt>
    *   <dd>
-   *     The decision on the terms and conditions of the ticket, used only for tickets.
+   *     The decision on the terms and conditions of the ticket, used only for tickets. One of {@link TermsActionSid} constants.
    * {@link TermsActionSid::AGREE} if the client agreed to them, {@link TermsActionSid::SKIP} if staff skipped them
    * to let the client agree later. Not set if there is no decision.
    *   </dd>
@@ -355,7 +360,12 @@ class PaymentModel extends WlModelAbstract
    *   <dd>The item key.</dd>
    * 
    *   <dt>string `k_login_prize`</dt>
-   *   <dd>The key of the login prize to apply a login prize discount.</dd>
+   *   <dd>
+   *     The key of the login prize to apply a login prize discount.
+   * When `i_quantity` is more than 1, the discount of the prize applies to one unit of the item only, as in
+   * A prize of a free item is the exception: it applies to
+   *   every unit.
+   *   </dd>
    * 
    *   <dt>string `k_shop_product_option`</dt>
    *   <dd>The product option key, required only for products.</dd>
@@ -600,6 +610,19 @@ class PaymentModel extends WlModelAbstract
    * @var string
    */
   public $text_receipt_note = '';
+
+  /**
+   * The temporary token that gives access to the receipt of the purchase without a login.
+   *
+   * It is returned together with {@link PaymentModel::$k_purchase}. Pass it as {@link PurchaseReceiptModel::$text_token}
+   * The
+   * token is valid for one hour. An empty string if the token could not be made: the payment does not fail then, and
+   * the error is a warning in the error log.
+   *
+   * @post result
+   * @var string
+   */
+  public $text_receipt_token = '';
 
   /**
    * The user's key (required).

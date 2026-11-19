@@ -157,6 +157,18 @@ class Resource54Model extends WlModelAbstract
    *       <dt>int `i_index`</dt>
    *       <dd>The asset number. Actual for assets with a quantity more than <tt>1</tt>.</dd>
    * 
+   *       <dt>int `i_padding_after`</dt>
+   *       <dd>
+   *         Padding after each booking of the asset, in minutes. `0` if the asset has no padding after.
+   * Classes are not padded; the value only tells the client about the asset setting.
+   *       </dd>
+   * 
+   *       <dt>int `i_padding_before`</dt>
+   *       <dd>
+   *         Padding before each booking of the asset, in minutes. `0` if the asset has no padding before.
+   * Classes are not padded; the value only tells the client about the asset setting.
+   *       </dd>
+   * 
    *       <dt>int `i_quantity`</dt>
    *       <dd>Total number of the asset spots.</dd>
    * 

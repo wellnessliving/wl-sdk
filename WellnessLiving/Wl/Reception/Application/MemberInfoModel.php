@@ -6,6 +6,7 @@ use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Login\Type\ShapeSid;
 use WellnessLiving\Wl\Member\Info\InfoModel;
+use WellnessLiving\Wl\Task\TaskStatusSid;
 
 /**
  * Returns information about user for self check in application.
@@ -17,6 +18,7 @@ class MemberInfoModel extends WlModelAbstract
   /**
    * Additional member data or `null` if any data can be shown.
    * Will be filled if {@link InfoModel::$is_full} flag is set.
+   * Besides the keys below, it has the keys of the member information: 
    *
    * <dl>
    *   <dt>array[] `a_icon`</dt>
@@ -157,6 +159,63 @@ class MemberInfoModel extends WlModelAbstract
    * 
    *   <dt>string `url_waiver`</dt>
    *   <dd>Link to user's waiver page.</dd>
+   * 
+   *   <dt>array<string, array> `a_task_list`</dt>
+   *   <dd>
+   *     The client's tasks in the business, ordered by due date, keyed by task key
+   *   .
+   * Filled only when {@link InfoModel::$is_backend} is `true` and {@link InfoModel::$k_business} is set.
+   * Empty when the business's account is below Standard and the current user is not an admin.
+   * Which tasks it holds depends on the privileges of the current staff member.
+   * Each task has the following structure:
+   *     <dl>
+   *       <dt>array<string, array> `a_staff`</dt>
+   *       <dd>
+   *         Staff assigned to the task, keyed by staff key
+   *   .
+   * Each staff member has the following structure:
+   *         <dl>
+   *           <dt>string|null `text_family`</dt>
+   *           <dd>Staff family name.
+   * `null` when the staff member has no record in the business.</dd>
+   * 
+   *           <dt>string|null `text_name`</dt>
+   *           <dd>Staff first name.
+   * `null` when the staff member has no record in the business.</dd>
+   * 
+   *           <dt>string `uid`</dt>
+   *           <dd>Staff user key. </dd>
+   *         </dl>
+   *       </dd>
+   * 
+   *       <dt>string `dt_add`</dt>
+   *       <dd>Date and time the task was added, in UTC.</dd>
+   * 
+   *       <dt>string `dt_due`</dt>
+   *       <dd>Due date and time in UTC.</dd>
+   * 
+   *       <dt>string `dtl_due`</dt>
+   *       <dd>Due date and time on the business's time zone.</dd>
+   * 
+   *       <dt>bool `hide_edit`</dt>
+   *       <dd>`true` unless the client whose tasks these are is an admin or has the privilege to edit tasks.</dd>
+   * 
+   *       <dt>int `id_task_status`</dt>
+   *       <dd>Task status. One of {@link TaskStatusSid} constants.</dd>
+   * 
+   *       <dt>string `k_task`</dt>
+   *       <dd>Task key. </dd>
+   * 
+   *       <dt>string `s_description`</dt>
+   *       <dd>Task description.</dd>
+   * 
+   *       <dt>string `s_title`</dt>
+   *       <dd>Task title.</dd>
+   * 
+   *       <dt>string `text_task_status`</dt>
+   *       <dd>Title of the task status.</dd>
+   *     </dl>
+   *   </dd>
    * </dl>
    * @get result
    * @var array|null
@@ -205,6 +264,7 @@ class MemberInfoModel extends WlModelAbstract
    *   <dt>array `a_info`</dt>
    *   <dd>
    *     Additional user's information.
+   * Besides the keys below, it has the keys of the member information:
    *     <dl>
    *       <dt>array[] `a_icon`</dt>
    *       <dd>
@@ -344,6 +404,63 @@ class MemberInfoModel extends WlModelAbstract
    * 
    *       <dt>string `url_waiver`</dt>
    *       <dd>Link to user's waiver page.</dd>
+   * 
+   *       <dt>array<string, array> `a_task_list`</dt>
+   *       <dd>
+   *         The client's tasks in the business, ordered by due date, keyed by task key
+   *   .
+   * Filled only when {@link InfoModel::$is_backend} is `true` and {@link InfoModel::$k_business} is set.
+   * Empty when the business's account is below Standard and the current user is not an admin.
+   * Which tasks it holds depends on the privileges of the current staff member.
+   * Each task has the following structure:
+   *         <dl>
+   *           <dt>array<string, array> `a_staff`</dt>
+   *           <dd>
+   *             Staff assigned to the task, keyed by staff key
+   *   .
+   * Each staff member has the following structure:
+   *             <dl>
+   *               <dt>string|null `text_family`</dt>
+   *               <dd>Staff family name.
+   * `null` when the staff member has no record in the business.</dd>
+   * 
+   *               <dt>string|null `text_name`</dt>
+   *               <dd>Staff first name.
+   * `null` when the staff member has no record in the business.</dd>
+   * 
+   *               <dt>string `uid`</dt>
+   *               <dd>Staff user key. </dd>
+   *             </dl>
+   *           </dd>
+   * 
+   *           <dt>string `dt_add`</dt>
+   *           <dd>Date and time the task was added, in UTC.</dd>
+   * 
+   *           <dt>string `dt_due`</dt>
+   *           <dd>Due date and time in UTC.</dd>
+   * 
+   *           <dt>string `dtl_due`</dt>
+   *           <dd>Due date and time on the business's time zone.</dd>
+   * 
+   *           <dt>bool `hide_edit`</dt>
+   *           <dd>`true` unless the client whose tasks these are is an admin or has the privilege to edit tasks.</dd>
+   * 
+   *           <dt>int `id_task_status`</dt>
+   *           <dd>Task status. One of {@link TaskStatusSid} constants.</dd>
+   * 
+   *           <dt>string `k_task`</dt>
+   *           <dd>Task key. </dd>
+   * 
+   *           <dt>string `s_description`</dt>
+   *           <dd>Task description.</dd>
+   * 
+   *           <dt>string `s_title`</dt>
+   *           <dd>Task title.</dd>
+   * 
+   *           <dt>string `text_task_status`</dt>
+   *           <dd>Title of the task status.</dd>
+   *         </dl>
+   *       </dd>
    *     </dl>
    *   </dd>
    * 

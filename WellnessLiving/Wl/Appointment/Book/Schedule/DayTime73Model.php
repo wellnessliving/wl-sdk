@@ -9,10 +9,26 @@ use WellnessLiving\WlModelRequest;
 /**
  * Retrieves a list of information about the booking schedule for available appointments.
  *
- * @method WlModelRequest get() Retrieves a list of available appointment booking schedule.  Returns available time slots for the specified service, location, staff member, and date range.  Each slot includes the start time, duration, available capacity, and staff information. Supports  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+ * @method WlModelRequest get() Retrieves a list of available appointment booking schedule.  Returns available time slots for the specified service, location, staff member, and date range.  Each slot includes the start time, duration, available capacity, and staff information. Supports  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.  On a client request (`uid` set, `is_staff` false), time slots that overlap the client's own bookings of the  same service are excluded, including the future occurrences of the client's never-ending recurring bookings.
  */
 class DayTime73Model extends WlModelAbstract
 {
+  /**
+   * The list of staff members to limit the availability to. Empty means no limit.
+   * Each element is the user key of a staff member. 
+   *
+   * When the list is set, only the times that a listed staff member can take are returned, and the suggested staff
+   * member of each time is taken from this list.
+   * The list is ignored when {@link DayTimeModel::$uid_staff} (or the legacy {@link DayTimeModel::$k_staff}) is set,
+   * and for asset bookings.
+   * Listed staff members who cannot take the booking (not configured for the service, without a work period at the
+   * location, inactive) are skipped. When none of the listed staff members remains, no availability is returned.
+   *
+   * @get get
+   * @var string[]
+   */
+  public $a_staff = [];
+
   /**
    * An array with a schedule of available appointment booking times.
    *
@@ -55,6 +71,7 @@ class DayTime73Model extends WlModelAbstract
    *   <dd>
    *     User key of the staff member the system would assign for this time if the client booked with any staff member.
    * Populated only when no specific staff member is requested and the booking is not back-to-back.
+   * When {@link DayTimeModel::$a_staff} is set, this is a staff member from that list.
    * 
    * `'0'` when not applicable or for asset bookings.
    *   </dd>

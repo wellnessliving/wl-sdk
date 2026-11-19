@@ -20,7 +20,10 @@ class TagListModel extends WlModelAbstract
    *
    * <dl>
    *   <dt>int `i_sort`</dt>
-   *   <dd>The sort order of the tag.</dd>
+   *   <dd>
+   *     The sort order of the tag, starts from zero. A tag sent without it (or with `null`) keeps the sort order
+   *   it has now, and a new tag sent without it goes to the end of the list.
+   *   </dd>
    * 
    *   <dt>string `k_tag`</dt>
    *   <dd>The tag key. </dd>

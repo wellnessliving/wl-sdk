@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * Sets the lead stage of a client.
  *
- * @method WlModelRequest post() Sets the lead stage of the client.  If the client is already in this stage, nothing is changed.
+ * @method WlModelRequest post() Sets the lead stage of the client.  If the client is already in this stage, nothing is changed.  The staff member needs the privilege to change the lead stage ({@link \Wl\Privilege\PrivilegeSid::LEAD_STAGE_CHANGE}). The privilege to manage client profiles does not give it.
  */
 class LeadStageUserModel extends WlModelAbstract
 {

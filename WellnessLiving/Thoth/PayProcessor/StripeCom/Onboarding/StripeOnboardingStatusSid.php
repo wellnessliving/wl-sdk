@@ -57,6 +57,8 @@ class StripeOnboardingStatusSid
    * Payments are allowed.
    *
    * Show `Verify Your ID` button on Onboarding page.
+   * For an account of Accounts v2 the Account Management form is shown instead of the button. Such an account gets
+   * this status only if Stripe asks the merchant for something right now or has disabled the account.
    */
   const INTEGRATED_ACTION_REQUIRED = 5;
 

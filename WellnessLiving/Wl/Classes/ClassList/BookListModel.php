@@ -58,11 +58,27 @@ class BookListModel extends WlModelAbstract
    *   <dt>string `k_class`</dt>
    *   <dd>The class key. </dd>
    * 
+   *   <dt>string|null `k_classes_category`</dt>
+   *   <dd>
+   *     The key of the category of the class or event, as {@link ListModel::$a_class} gives it: a class or event that
+   * has no category yet is given in the category "Uncategorized" of its business and kind, and `null` only while
+   * the business has no such category. A removed class or event that still has a session at the location is
+   * given as a class without a category, like its `is_event`. 
+   *   </dd>
+   * 
    *   <dt>string `k_enrollment_block`</dt>
    *   <dd>The enrollment block key. </dd>
    * 
    *   <dt>string `m_price_total`</dt>
    *   <dd>The total price for an event.</dd>
+   * 
+   *   <dt>string|null `text_category`</dt>
+   *   <dd>
+   *     The name of the category of the class or event in the language of the request, or in the nearest language
+   * that has a name. The translated name "Uncategorized" when `k_classes_category` is `null`. `null` if the
+   * category has no name in any language: a category always gets a name when it is created, so this is broken
+   * data.
+   *   </dd>
    * 
    *   <dt>string `text_description`</dt>
    *   <dd>The class description.</dd>

@@ -4,6 +4,7 @@ namespace WellnessLiving\Wl\Mail;
 
 use WellnessLiving\Core\Locale\Language\LocaleLanguageSid;
 use WellnessLiving\Core\a\ADurationSid;
+use WellnessLiving\Thoth\WlPay\Dispute\Finance\MailFailEnum;
 use WellnessLiving\Thoth\WlPay\PayExceptionSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
@@ -2688,6 +2689,13 @@ class SendMailModel extends WlModelAbstract
    * 
    *   </dd>
    * 
+   *   <dt>array|null `a_reason`</dt>
+   *   <dd>
+   *     The reason of a cancel that the system made by itself, the result of {@link \Wl\Classes\Cancel\CancelReason::toArray()}; it
+   * gives the variable `[CancelReason]`. Not given or `null` for a cancel by staff, which has no reason: then the
+   * variable is empty.
+   *   </dd>
+   * 
    *   <dt>string|null `dl_end`</dt>
    *   <dd>End date of range to cancel sessions. <tt>null</tt> when cancelation is ongoing.</dd>
    * 
@@ -3286,6 +3294,17 @@ class SendMailModel extends WlModelAbstract
    *   <dd>URL to view the conversation (for SMS).</dd>
    * </dl>
    * 
+   * lead-stage-no-activity (id_mail 231):
+   * <dl>
+   *   <dt>string `k_business`</dt>
+   *   <dd>Optional. Key of the business. </dd>
+   * 
+   *   <dt>string `k_lead_stage`</dt>
+   *   <dd>
+   *     Optional. Key of the lead stage the client is in.  It is used by the global variable of the lead stage.
+   *   </dd>
+   * </dl>
+   * 
    * lead-stage-updated (id_mail 224):
    * <dl>
    *   <dt>string `dtu_date`</dt>
@@ -3760,6 +3779,36 @@ class SendMailModel extends WlModelAbstract
    *   <dd>Old email address.</dd>
    * </dl>
    * 
+   * passport-passkey-add (id_mail 226):
+   * <dl>
+   *   <dt>string `dtu_event`</dt>
+   *   <dd>Date and time when the passkey was added, in UTC, in MySQL format.</dd>
+   * 
+   *   <dt>string `k_business`</dt>
+   *   <dd>Business key, where the passkey was added.</dd>
+   * 
+   *   <dt>string `text_device`</dt>
+   *   <dd>Name of the passkey at the moment when it was added.</dd>
+   * 
+   *   <dt>string `uid`</dt>
+   *   <dd>Key of the staff member, to whose account the passkey was added.</dd>
+   * </dl>
+   * 
+   * passport-passkey-remove (id_mail 227):
+   * <dl>
+   *   <dt>string `dtu_event`</dt>
+   *   <dd>Date and time when the passkey was removed, in UTC, in MySQL format.</dd>
+   * 
+   *   <dt>string `k_business`</dt>
+   *   <dd>Business key, where the passkey was registered.</dd>
+   * 
+   *   <dt>string `text_device`</dt>
+   *   <dd>Name of the passkey at the moment when it was removed.</dd>
+   * 
+   *   <dt>string `uid`</dt>
+   *   <dd>Key of the staff member, from whose account the passkey was removed.</dd>
+   * </dl>
+   * 
    * pay-account-invoice (id_mail 85):
    * <dl>
    *   <dt>bool `is_print`</dt>
@@ -3800,6 +3849,99 @@ class SendMailModel extends WlModelAbstract
    * this user. If not set, or the user does not exist, the e-mail is sent to the money owner of the user who
    * made the purchase. 
    *   </dd>
+   * </dl>
+   * 
+   * pay-dispute-funds-fail (id_mail 228):
+   * <dl>
+   *   <dt>string `s_dispute`</dt>
+   *   <dd>Identifier of the dispute at `stripe.com`.</dd>
+   * 
+   *   <dt>int `id_fail`</dt>
+   *   <dd>Step that failed, the value of one of {@link MailFailEnum} cases.</dd>
+   * 
+   *   <dt>string `s_mail`</dt>
+   *   <dd>Email address to send the mail to.</dd>
+   * 
+   *   <dt>string `text_amount`</dt>
+   *   <dd>The disputed amount with the currency.</dd>
+   * 
+   *   <dt>string `text_business_id`</dt>
+   *   <dd>Key of the business of the studio. It is text only: the mail is not tied to the business.</dd>
+   * 
+   *   <dt>string `text_business_name`</dt>
+   *   <dd>Name of the studio.</dd>
+   * 
+   *   <dt>bool `is_cross_border`</dt>
+   *   <dd>`true` if the merchant account of the studio is outside the country of the platform.</dd>
+   * 
+   *   <dt>string `text_error`</dt>
+   *   <dd>Text of the error. Empty if there is none.</dd>
+   * 
+   *   <dt>string `text_status`</dt>
+   *   <dd>Status of the dispute as `stripe.com` gives it.</dd>
+   * 
+   *   <dt>string `text_title`</dt>
+   *   <dd>What was not done and why.</dd>
+   * 
+   *   <dt>string `url_transaction`</dt>
+   *   <dd>Address of the page of the disputed transaction for the staff. Empty if the transaction is not found.</dd>
+   * </dl>
+   * 
+   * pay-dispute-studio (id_mail 229):
+   * <dl>
+   *   <dt>string `k_business`</dt>
+   *   <dd>Business key. </dd>
+   * 
+   *   <dt>string|null `s_submission_method`</dt>
+   *   <dd>
+   *     Who submits the evidence, `intended_submission_method` of the dispute. `null` if `stripe.com` has not
+   * reported it.
+   *   </dd>
+   * 
+   *   <dt>string `text_amount`</dt>
+   *   <dd>The disputed amount with the currency.</dd>
+   * 
+   *   <dt>string `text_client`</dt>
+   *   <dd>Name of the client who disputed the payment. Empty if it is not known.</dd>
+   * 
+   *   <dt>string `text_date_evidence`</dt>
+   *   <dd>
+   *     The day by which the studio sends the evidence to Support, in the time zone of the business. Empty if the
+   * dispute has no deadline.
+   *   </dd>
+   * 
+   *   <dt>string `text_date_payment`</dt>
+   *   <dd>Date of the disputed payment in the time zone of the business. Empty if it is not known.</dd>
+   * 
+   *   <dt>string `text_date_withdrawn`</dt>
+   *   <dd>Date when the amount was withdrawn from the Stripe balance, in the time zone of the business.</dd>
+   * 
+   *   <dt>string `uid`</dt>
+   *   <dd>Key of the user who receives the mail. </dd>
+   * </dl>
+   * 
+   * pay-dispute-support (id_mail 230):
+   * <dl>
+   *   <dt>string `s_dispute`</dt>
+   *   <dd>Identifier of the dispute at `stripe.com`.</dd>
+   * 
+   *   <dt>string `s_mail`</dt>
+   *   <dd>Email address to send the mail to.</dd>
+   * 
+   *   <dt>string `text_amount`</dt>
+   *   <dd>The disputed amount with the currency.</dd>
+   * 
+   *   <dt>string `text_business_id`</dt>
+   *   <dd>Key of the business of the studio. It is text only: the mail is not tied to the business.</dd>
+   * 
+   *   <dt>string `text_business_name`</dt>
+   *   <dd>Name of the studio.</dd>
+   * 
+   *   <dt>string `text_date_due`</dt>
+   *   <dd>The response deadline of the dispute, in the time zone of the business. Empty if there is none.</dd>
+   * 
+   *   <dt>string `url_transaction`</dt>
+   *   <dd>Address of the page of the disputed transaction for the staff. Empty if the transaction is not found.</dd>
    * </dl>
    * 
    * pay-transaction-fail (id_mail 181):
@@ -3953,6 +4095,13 @@ class SendMailModel extends WlModelAbstract
    *   <dt>string `k_login_promotion`</dt>
    *   <dd>
    *     Login promotion key. Required if `a_low` is not set.
+   *    
+   *   </dd>
+   * 
+   *   <dt>string `k_visit`</dt>
+   *   <dd>
+   *     Key of the visit that caused the notice. Set by the automation only if its trigger has a visit. For a time
+   *    pass (a class duration pass) it is added to the ID of the email, so one visit sends one email.
    *    
    *   </dd>
    * 
@@ -4410,6 +4559,22 @@ class SendMailModel extends WlModelAbstract
    *   <dd>Staff user key. </dd>
    * </dl>
    * 
+   * quiz-response-submit (id_mail 232):
+   * <dl>
+   *   <dt>string `k_business`</dt>
+   *   <dd>Optional. Key of the business. </dd>
+   * 
+   *   <dt>string `k_quiz`</dt>
+   *   <dd>
+   *     Optional. Key of the form that the client submitted. 
+   *   </dd>
+   * 
+   *   <dt>string `k_quiz_response`</dt>
+   *   <dd>
+   *     Optional. Key of the response of the client. 
+   *   </dd>
+   * </dl>
+   * 
    * report-export (id_mail 177):
    * <dl>
    *   <dt>string `k_business`</dt>
@@ -4609,6 +4774,12 @@ class SendMailModel extends WlModelAbstract
    * <dl>
    *   <dt>string `k_business`</dt>
    *   <dd>Business key. </dd>
+   * 
+   *   <dt>string `k_class`</dt>
+   *   <dd>
+   *     Key of the instance of the event the email is for.  The email has
+   * the tickets of this instance only. If it is not given, the email has all the tickets of the order.
+   *   </dd>
    * 
    *   <dt>string `k_ticket_order`</dt>
    *   <dd>Key of the order. </dd>

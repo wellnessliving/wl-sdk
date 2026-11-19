@@ -14,6 +14,7 @@ class BusinessPolicyWaitListPromotionEnum
 
   /**
    * All clients are notified at once. The first to confirm is promoted.
+   * A pending offer does not reserve the spot: any client can book an open spot directly.
    */
   const FASTEST_RESPONSE = 2;
 

@@ -86,6 +86,13 @@ abstract class WebsiteSubscriptionSid
   const PREMIUM_MAX = 7;
 
   /**
+   * @price-month 0.00
+   * @rate 5
+   * @title Presence Trial
+   */
+  const PRESENCE_TRIAL = 12;
+
+  /**
    * @price-alarm 99.00
    * @price-month 199.00
    * @rate 5

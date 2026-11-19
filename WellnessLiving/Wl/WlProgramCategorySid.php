@@ -20,6 +20,7 @@ abstract class WlProgramCategorySid
   /**
    * Purchase options to pay for classes, events and enrollments:
    * <ul>
+   *   <li>{@link WlProgramSid::CLASS_DURATION}</li>
    *   <li>{@link WlProgramSid::CLASS_LIMIT}</li>
    *   <li>{@link WlProgramSid::CLASS_MEMBERSHIP}</li>
    *   <li>{@link WlProgramSid::CLASS_PASS}</li>

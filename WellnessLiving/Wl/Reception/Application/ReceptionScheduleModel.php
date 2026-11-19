@@ -174,6 +174,56 @@ class ReceptionScheduleModel extends WlModelAbstract
    * 
    *       <dt>string `sid_program_type`</dt>
    *       <dd>The promotion's program type SID.</dd>
+   * 
+   *       <dt>string `text_book_duration`</dt>
+   *       <dd>
+   *         Minutes of the upcoming visits, as a text: `2 h 25 min`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}.
+   *       </dd>
+   * 
+   *       <dt>string `text_book_duration_aria`</dt>
+   *       <dd>
+   *         Minutes of the upcoming visits, as a text for screen readers: `2 hours 25 minutes`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}.
+   *       </dd>
+   * 
+   *       <dt>string `text_remain_duration`</dt>
+   *       <dd>
+   *         Minutes left in this promotion, as a text: `2 h 25 min`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}, and for a promotion
+   *   without a limit of time.
+   *       </dd>
+   * 
+   *       <dt>string `text_remain_duration_aria`</dt>
+   *       <dd>
+   *         Minutes left in this promotion, as a text for screen readers: `2 hours 25 minutes`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}.
+   *       </dd>
+   * 
+   *       <dt>string `text_unused_duration`</dt>
+   *       <dd>
+   *         Minutes left and minutes of the upcoming visits together, as a text: `2 h 25 min`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}.
+   *       </dd>
+   * 
+   *       <dt>string `text_unused_duration_aria`</dt>
+   *       <dd>
+   *         Minutes left and minutes of the upcoming visits together, as a text for screen readers:
+   *   `2 hours 25 minutes`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}.
+   *       </dd>
+   * 
+   *       <dt>string `text_use_duration`</dt>
+   *       <dd>
+   *         Minutes used for past visits, as a text: `2 h 25 min`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}.
+   *       </dd>
+   * 
+   *       <dt>string `text_use_duration_aria`</dt>
+   *       <dd>
+   *         Minutes used for past visits, as a text for screen readers: `2 hours 25 minutes`.
+   *   Empty for promotions of other program types than {@link WlProgramTypeSid::DURATION}.
+   *       </dd>
    *     </dl>
    *   </dd>
    * 

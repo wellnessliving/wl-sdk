@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Profile\Page\Overview\SummaryCard;
 /**
  * List of summary cards on client's Overview page.
  *
- * Last used ID: 9.
+ * Last used ID: 11.
  */
 class SummaryCardSid
 {
@@ -43,6 +43,13 @@ class SummaryCardSid
    * Lifetime visits summary card.
    */
   const LIFETIME_VISITS = 6;
+
+  /**
+   * The active make-up passes issued to the client by the policy of make-up passes (WL-96157, "Client profile").
+   *
+   * @title Make-up Passes
+   */
+  const MAKEUP_PASS = 11;
 
   /**
    * Next visit summary card.

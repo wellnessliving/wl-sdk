@@ -22,14 +22,13 @@ use WellnessLiving\Wl\Mode\ModeSid;
  *   <dd>The value is neither a ticket key nor a valid short code.</dd>
  *   <dt>`ticket-nx`</dt>
  *   <dd>There is no such ticket in the business.</dd>
- *   <dt>`ticket-visit-nx`</dt>
- *   <dd>The ticket has no visit.</dd>
  *   <dt>`ticket-session-mismatch`</dt>
  *   <dd>The ticket is for another session.</dd>
  *   <dt>`ticket-used`</dt>
  *   <dd>The ticket has already been checked in.</dd>
  *   <dt>`ticket-cancelled`</dt>
- *   <dd>The ticket has been cancelled.</dd>
+ *   <dd>The ticket has been cancelled: its visit is cancelled, or it has no visit at all, which is what a ticket
+ *     looks like after an early cancel.</dd>
  *   <dt>`ticket-invalid`</dt>
  *   <dd>The visit of the ticket is in a status that cannot be checked in.</dd>
  *   <dt>`ticket-session-ended`</dt>

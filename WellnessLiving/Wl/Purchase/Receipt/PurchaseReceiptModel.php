@@ -4,14 +4,16 @@ namespace WellnessLiving\Wl\Purchase\Receipt;
 
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Catalog\Payment\PaymentModel;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
+use WellnessLiving\Wl\Visit\VisitStatusModel;
 use WellnessLiving\Wl\WlProgramSid;
 use WellnessLiving\Wl\WlSaleSid;
 
 /**
  * Returns receipt data of certain purchase.
  *
- * @method WlModelRequest get() Gets purchase information.  Returns full receipt data for the specified purchase, including business details, customer information, itemized purchase items, payment methods, pricing summary, and print URLs.
+ * @method WlModelRequest get() Gets purchase information.  Returns full receipt data for the specified purchase, including business details, customer information, itemized purchase items, payment methods, pricing summary, and print URLs. The access is granted to a user who has the rights to the purchase, or to anyone who passes a valid {@link \Wl\Purchase\Receipt\PurchaseReceiptApi::$text_token}.
  */
 class PurchaseReceiptModel extends WlModelAbstract
 {
@@ -184,6 +186,60 @@ class PurchaseReceiptModel extends WlModelAbstract
   public $a_price = [];
 
   /**
+   * The details of the purchase that belong to the whole purchase and not to one purchase item. The links work
+   * without a login and do not expire, but the receipt is given to a guest only while
+   * {@link PurchaseReceiptModel::$text_token} is valid, so a client keeps the links it got. Has the following keys:
+   *
+   * <dl>
+   *   <dt>array[] `a_ticket_event`</dt>
+   *   <dd>
+   *     The tickets of the purchase grouped by the event: one element for every instance of an event that has a valid
+   * ticket in the purchase, in the order of its first ticket. A ticket that is voided or refunded is not in the
+   * links of the wallets and not in the PDF file, the page for print shows it as void, and an event whose tickets
+   * are all void is not given. Empty if the purchase has no valid tickets. Every element has the following
+   * keys:
+   *     <dl>
+   *       <dt>string `k_class`</dt>
+   *       <dd>The key of the instance of the event.
+   * </dd>
+   * 
+   *       <dt>string `text_event_title`</dt>
+   *       <dd>The title of the event.</dd>
+   * 
+   *       <dt>string `url_download`</dt>
+   *       <dd>The URL to download the PDF file with all the tickets of the event. The file works without a login.</dd>
+   * 
+   *       <dt>string `url_phone`</dt>
+   *       <dd>
+   *         The image of a QR code, as a `data:` URI of a PNG file. A phone that scans the code adds all the tickets
+   * of the event to its own wallet: Apple Wallet on an `iPhone`, Google Wallet on any other device. It is
+   * empty while one of the wallets is not set up, because a phone of the wallet that is off would get an
+   * error.
+   *       </dd>
+   * 
+   *       <dt>string `url_print`</dt>
+   *       <dd>The URL of the page to print all the tickets of the event. The page works without a login.</dd>
+   * 
+   *       <dt>string `url_wallet_apple`</dt>
+   *       <dd>
+   *         The link that adds all the tickets of the event to Apple Wallet at once. It is empty if Apple Wallet is
+   * not set up.
+   *       </dd>
+   * 
+   *       <dt>string `url_wallet_google`</dt>
+   *       <dd>
+   *         The link that adds all the tickets of the event to Google Wallet at once. It is empty if Google Wallet
+   * is not set up.
+   *       </dd>
+   *     </dl>
+   *   </dd>
+   * </dl>
+   * @get result
+   * @var array
+   */
+  public $a_purchase_detail = [];
+
+  /**
    * A list of purchase items. Every element has the following keys:
    *
    * <dl>
@@ -205,16 +261,33 @@ class PurchaseReceiptModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
-   *   <dt>array[] `a_ticket_list`</dt>
+   *   <dt>array `a_ticket_info`</dt>
    *   <dd>
-   *     The tickets of the purchase item. Only available if the purchase item is a ticket. Every element has the
-   * following keys:
+   *     The ticket of the purchase item. Only available if the purchase item is a ticket: one purchase item is one
+   * ticket. Empty if the purchase item has no ticket. Has the following keys:
    *     <dl>
+   *       <dt>string `k_class`</dt>
+   *       <dd>
+   *         The key of the instance of the event the ticket is for. It is the same as `k_class` of `a_ticket_event`
+   * in {@link PurchaseReceiptModel::$a_purchase_detail}, so the ticket matches the links of its event. The
+   * instances of one event have the same ticket types, so this key tells the tickets of two instances apart.
+   * 
+   *       </dd>
+   * 
+   *       <dt>string `text_event_title`</dt>
+   *       <dd>The title of the event the ticket is for.</dd>
+   * 
    *       <dt>string `text_number`</dt>
    *       <dd>The number of the ticket.</dd>
    * 
-   *       <dt>string `text_title`</dt>
-   *       <dd>The title of the event the ticket is for.</dd>
+   *       <dt>string `text_ticket_title`</dt>
+   *       <dd>The title of the ticket type.</dd>
+   * 
+   *       <dt>string `url_download`</dt>
+   *       <dd>
+   *         The URL to download the PDF file with this ticket. The file works without a login. It does not expire
+   * with {@link PurchaseReceiptModel::$text_token}.
+   *       </dd>
    * 
    *       <dt>string `url_print`</dt>
    *       <dd>The URL of the page to print the ticket. The page works without a login.</dd>
@@ -224,8 +297,18 @@ class PurchaseReceiptModel extends WlModelAbstract
    *   <dt>string[] `a_visit`</dt>
    *   <dd>
    *     List of visit keys. Only available if the purchase item is a class period,
-   * enrollment, enrollment deposit, or enrollment discount. Each element is a string visit key.
+   * enrollment, enrollment deposit, enrollment discount, or a ticket (a visit for every session of the event
+   * that the ticket is for). Each element is a string visit key.
    * 
+   *   </dd>
+   * 
+   *   <dt>array<string, string> `a_visit_secret`</dt>
+   *   <dd>
+   *     The temporary secrets of the visits of `a_visit`, by the key of the visit. Only available if the purchase item
+   * is a ticket. A client passes the secret of a visit as
+   * {@link VisitStatusModel::$s_status_secret}, and gets the status of that visit without a login: the
+   * buyer of a ticket may be a guest who has only the token of the receipt. The secret expires in one hour after
+   * the receipt is read. 
    *   </dd>
    * 
    *   <dt>int `i_count`</dt>
@@ -324,6 +407,9 @@ class PurchaseReceiptModel extends WlModelAbstract
    * If `true`, the URL contains a token that allows temporary access to the page without logging in. If 'false', the
    * page requires authentication.
    *
+   * It makes no difference when the access to the purchase is granted by {@link PurchaseReceiptModel::$text_token}:
+   * the URLs then always contain that token.
+   *
    * @get get
    * @var bool
    */
@@ -352,6 +438,23 @@ class PurchaseReceiptModel extends WlModelAbstract
    * @var string
    */
   public $text_receipt;
+
+  /**
+   * The temporary token that gives access to the receipt without a login.
+   *
+   * Optional. Pass it when the user has no access to the purchase, for example a guest: the token is returned by
+   * {@link PaymentModel::$text_receipt_token} after the payment and is valid for one hour. An empty string
+   * means no token. If the user has access to the purchase, the token is not checked. If the token is not valid for
+   * the purchase and the user has no access, the API returns the `access` error.
+   *
+   * When the access is granted by the token, {@link PurchaseReceiptModel::$url_print} and
+   * {@link PurchaseReceiptModel::$url_print_receipt} contain the same token, so they stop working when the token
+   * expires.
+   *
+   * @get get
+   * @var string
+   */
+  public $text_token = '';
 
   /**
    * The key of the payor (money owner) of the purchase. Primary key in  table.

@@ -39,6 +39,15 @@ class BusinessConfigModel extends WlModelAbstract
    *   <dt>int `i_cancel`</dt>
    *   <dd>Minimum hours|days|months before class should be canceled without penalty.</dd>
    * 
+   *   <dt>int `i_cancel_attendance`</dt>
+   *   <dd>The low attendance cancellation: a session is cancelled if fewer clients than this are booked.</dd>
+   * 
+   *   <dt>int `i_cancel_attendance_check`</dt>
+   *   <dd>
+   *     The low attendance cancellation: how long before the session starts the bookings are counted, in the unit of
+   *   `id_cancel_attendance_check`.
+   *   </dd>
+   * 
    *   <dt>int `i_promote`</dt>
    *   <dd>Minimum hours|days|months before class should be promoted from wait list.</dd>
    * 
@@ -64,6 +73,9 @@ class BusinessConfigModel extends WlModelAbstract
    *   <dt>int `id_cancel`</dt>
    *   <dd>Hours|days|months from {@link ADurationSid}.</dd>
    * 
+   *   <dt>int `id_cancel_attendance_check`</dt>
+   *   <dd>The unit of `i_cancel_attendance_check`: {@link ADurationSid::HOUR} or {@link ADurationSid::DAY}.</dd>
+   * 
    *   <dt>int `id_promote`</dt>
    *   <dd>Hours|days|months from {@link ADurationSid}.</dd>
    * 
@@ -78,6 +90,9 @@ class BusinessConfigModel extends WlModelAbstract
    *     if `true` - clients with purchase options are only allowed
    * to book sessions within their current paid period, `false` - during purchase option's duration.
    *   </dd>
+   * 
+   *   <dt>bool `is_cancel_attendance`</dt>
+   *   <dd>`true` if class sessions are cancelled automatically when too few clients are booked, `false` otherwise.</dd>
    * 
    *   <dt>bool `is_disable_promotion`</dt>
    *   <dd>
@@ -111,6 +126,12 @@ class BusinessConfigModel extends WlModelAbstract
    * 
    *   <dt>string `m_payment_penalty`</dt>
    *   <dd>Penalty amount to charge after final auto-payment attempt.</dd>
+   * 
+   *   <dt>bool `show_cancel_attendance`</dt>
+   *   <dd>
+   *     Only for `business`. `true` if a session cancelled for low attendance shows as Cancelled on the client schedule,
+   *   `false` if clients no longer see it.
+   *   </dd>
    * 
    *   <dt>string `url_custom`</dt>
    *   <dd>Custom Url of a business</dd>

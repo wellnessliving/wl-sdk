@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl;
 /**
  * A list of staff editor pages.
  *
- * Last id: 7.
+ * Last id: 8.
  */
 abstract class RsStaffEditSid
 {
@@ -28,6 +28,11 @@ abstract class RsStaffEditSid
    * Notifications tab on staff edit page.
    */
   const NOTIFICATION = 4;
+
+  /**
+   * Passkeys tab on staff edit page.
+   */
+  const PASSKEY = 8;
 
   /**
    * Pay Rates tab on staff edit page.

@@ -9,10 +9,26 @@ use WellnessLiving\WlModelRequest;
 /**
  * Finds the next date with available time for an appointment, with add-ons.
  *
- * @method WlModelRequest get() Finds and returns the next available date for appointment booking starting from the given date.  Searches forward from the specified start date until it finds a day with at least one available  time slot for the given service, location, and optional staff member. Returns the first available  date so the client side can pre-select it in the booking calendar. This request may take longer  than usual on production and uses an extended execution time limit.
+ * @method WlModelRequest get() Finds and returns the next available date for appointment booking starting from the given date.  Searches forward from the specified start date until it finds a day with at least one available  time slot for the given service, location, and optional staff member. Returns the first available  date so the client side can pre-select it in the booking calendar. This request may take longer  than usual on production and uses an extended execution time limit.  On a client request (`uid` set, `is_staff` false), time slots that overlap the client's own bookings of the  same service are excluded, including the future occurrences of the client's never-ending recurring bookings.
  */
 class NextAvailableDay78Model extends WlModelAbstract
 {
+  /**
+   * The list of staff members to limit the availability to. Empty means no limit.
+   * Each element is the user key of a staff member. 
+   *
+   * When the list is set, only the times that a listed staff member can take are returned, and the suggested staff
+   * member of each time is taken from this list.
+   * The list is ignored when {@link DayTimeModel::$uid_staff} (or the legacy {@link DayTimeModel::$k_staff}) is set,
+   * and for asset bookings.
+   * Listed staff members who cannot take the booking (not configured for the service, without a work period at the
+   * location, inactive) are skipped. When none of the listed staff members remains, no availability is returned.
+   *
+   * @get get
+   * @var string[]
+   */
+  public $a_staff = [];
+
   /**
    * List of user keys to book appointments.
    * There may be empty values in this list, which means that this is a walk-in.

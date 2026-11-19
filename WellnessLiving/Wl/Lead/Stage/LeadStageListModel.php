@@ -27,9 +27,23 @@ class LeadStageListModel extends WlModelAbstract
    * 
    *   <dt>int `i_automation_inactive`</dt>
    *   <dd>
-   *     Number of inactive automations which use this stage. Such an automation still refers the stage, so it
-   * still makes a replacement stage mandatory when the stage is deleted.
+   *     Number of inactive automations associated with this stage, including any-stage triggers.
+   * Explicit references are counted separately for deletion.
    * Only set in a case {@link LeadStageListModel::$is_statistic} is `true`.
+   *   </dd>
+   * 
+   *   <dt>int `i_automation_replace_active`</dt>
+   *   <dd>
+   *     Number of distinct active automations whose explicit stage references need updating when this stage
+   * is deleted. Any-stage triggers alone are excluded.
+   * Only set when {@link LeadStageListModel::$is_statistic} is `true`.
+   *   </dd>
+   * 
+   *   <dt>int `i_automation_replace_inactive`</dt>
+   *   <dd>
+   *     Number of distinct inactive automations whose explicit stage references need updating when this stage
+   * is deleted. Any-stage triggers alone are excluded.
+   * Only set when {@link LeadStageListModel::$is_statistic} is `true`.
    *   </dd>
    * 
    *   <dt>int `i_member_group`</dt>

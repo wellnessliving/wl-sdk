@@ -13,7 +13,7 @@ use WellnessLiving\WlModelRequest;
  *
  * @deprecated Use {@link Calendar73Model}
  *
- * @method WlModelRequest get() Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule.  Returns each day in the requested month marked as available or unavailable for booking the given  service at the given location. Availability is determined by the business schedule, holidays,  and staff availability for the selected date range.
+ * @method WlModelRequest get() Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule.  Returns each day in the requested month marked as available or unavailable for booking the given  service at the given location. Availability is determined by the business schedule, holidays,  and staff availability for the selected date range.  On a client request (`uid` set, `is_staff` false), time slots that overlap the client's own bookings of the  same service are excluded, including the future occurrences of the client's never-ending recurring bookings.
  */
 class CalendarModel extends WlModelAbstract
 {
@@ -58,6 +58,22 @@ class CalendarModel extends WlModelAbstract
   public $a_date;
 
   /**
+   * The list of staff members to limit the availability to. Empty means no limit.
+   * Each element is the user key of a staff member. 
+   *
+   * When the list is set, only the times that a listed staff member can take are returned, and the suggested staff
+   * member of each time is taken from this list.
+   * The list is ignored when {@link DayTimeModel::$uid_staff} (or the legacy {@link DayTimeModel::$k_staff}) is set,
+   * and for asset bookings.
+   * Listed staff members who cannot take the booking (not configured for the service, without a work period at the
+   * location, inactive) are skipped. When none of the listed staff members remains, no availability is returned.
+   *
+   * @get get
+   * @var string[]
+   */
+  public $a_staff = [];
+
+  /**
    * An array with a schedule of available appointment booking times.
    *
    * <dl>
@@ -99,6 +115,7 @@ class CalendarModel extends WlModelAbstract
    *   <dd>
    *     User key of the staff member the system would assign for this time if the client booked with any staff member.
    * Populated only when no specific staff member is requested and the booking is not back-to-back.
+   * When {@link DayTimeModel::$a_staff} is set, this is a staff member from that list.
    * 
    * `'0'` when not applicable or for asset bookings.
    *   </dd>

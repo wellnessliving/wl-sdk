@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Profile\Purchase\Report\Data\PurchaseItemDetail;
 /**
  * Represent detail item list.
  *
- * Last used ID: 16.
+ * Last used ID: 17.
  */
 class PurchaseItemDetailSid
 {
@@ -38,6 +38,11 @@ class PurchaseItemDetailSid
    * 'Invited by' detail. Shows the host user who sent the guest pass invitation.
    */
   const INVITE = 14;
+
+  /**
+   * 'Issued by' detail: the pass was issued by the policy of make-up passes for a cancelled visit (WL-96157, "Client
+   */
+  const MAKEUP = 17;
 
   /**
    * 'On hold' detail.

@@ -33,6 +33,8 @@ class WlVisitSid
    * {@link WlVisitSid::PENALTY} visit does, and the time slot is open for a new booking. No late-cancel fee is
    * charged. A client-facing or an external (API, SDK, integration) output must show this status as
    * {@link WlVisitSid::CANCEL}. 
+   *
+   * @title Early Cancel (Make-up)
    */
   const CANCEL_MAKEUP = 9;
 

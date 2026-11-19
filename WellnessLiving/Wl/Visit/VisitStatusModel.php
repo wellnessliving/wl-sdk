@@ -5,11 +5,12 @@ namespace WellnessLiving\Wl\Visit;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Mode\ModeSid;
+use WellnessLiving\Wl\Purchase\Receipt\PurchaseReceiptModel;
 
 /**
  * Views or changes the visit status.
  *
- * @method WlModelRequest get() Gets visit status.  Returns full details for the specified visit, including date, duration, staff, location, virtual service join URL, assigned resources, downloadable calendar data, and whether the visit can still be cancelled. Handles class, appointment, and gym visit types. Used to render the visit detail view and action buttons in the client portal.
+ * @method WlModelRequest get() Gets visit status.  Returns full details for the specified visit, including date, duration, staff, location, virtual service join URL, assigned resources, downloadable calendar data, and whether the visit can still be cancelled. Handles class, appointment, and gym visit types. Used to render the visit detail view and action buttons in the client portal. A visit of a class can also be read without a login and without the access of the user by its temporary secret, {@link \Wl\Visit\VisitStatusApi::$s_status_secret}. Such a visit cannot be virtual.
  * @method WlModelRequest post() Changes visit status.  Applies a status transition to the specified visit (for example, check-in, no-show, or cancellation). Supports optimistic concurrency via an expected-from status, optional late-cancel fee charging, and client notification flags. Requires backend access or appropriate staff privileges.
  */
 class VisitStatusModel extends WlModelAbstract
@@ -17,6 +18,9 @@ class VisitStatusModel extends WlModelAbstract
   /**
    * Information about whether the given user can cancel an online booking and what
    * consequences the cancellation would have:
+   *  
+   * A client that has come only by {@link VisitStatusModel::$s_status_secret}, with no login or with no access of its
+   * own to the visit, cannot cancel the visit: it gets `can_cancel` as `false` and the other values as empty.
    *
    * <dl>
    *   <dt>array|null `a_penalty`</dt>
@@ -327,13 +331,26 @@ class VisitStatusModel extends WlModelAbstract
   /**
    * The .ics file for adding the service to a phone calendar.
    *
-   * For a Phone Call appointment, the description has the number only if the current user may see it: the client,
-   * the user who booked, or staff with the privilege to see contact details of clients.
-   *
    * @get result
    * @var string
    */
   public $s_calendar_file_content = '';
+
+  /**
+   * The temporary secret of the visit, which gives its status to a client that has no login or has no access of its
+   * own to the visit. It is given with the visit by the receipt of the purchase, see
+   * {@link PurchaseReceiptModel::$a_purchase_item}, and expires in one hour. An empty value, a
+   * secret that has expired or a secret of another visit gives nothing: the access is checked as without it. Only
+   * the status is given by it, the visit cannot be changed, and the link to join a virtual visit is never given.
+   * It is not the permanent secret of the visit, <tt>rs_visit.s_secret</tt>.
+   *
+   * Example: <tt>1767225600-0f3a...</tt>, where the number is the time of the expiration in UTC, and the rest is the
+   * signature in 64 hexadecimal digits.
+   *
+   * @get get
+   * @var string
+   */
+  public $s_status_secret = '';
 
   /**
    * The text abbreviation of the time zone.

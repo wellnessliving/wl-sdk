@@ -10,7 +10,7 @@ use WellnessLiving\Wl\Login\LoginRoleSid;
 /**
  * Retrieves information about staff members for the current service.
  *
- * @method WlModelRequest get() Retrieves an information about staff members for the current service.  Returns the list of staff members who can perform the specified service at the given location  on the specified date and time. Each entry includes the staff member's name, image, gender,  and availability. An 'any staff' option is included when the service allows random staff assignment.
+ * @method WlModelRequest get() Retrieves an information about staff members for the current service.  Returns the list of staff members who can perform the specified service at the given location  on the specified date and time. Each entry includes the staff member's name, image, gender,  and availability. An 'any staff' option is included when the service allows random staff assignment.  When {@link \Wl\Appointment\Book\Staff\ListApi::$is_dt_next} is `true` and {@link \Wl\Appointment\Book\Staff\ListApi::$dt_date} is passed, the list holds the staff  members who can perform the service at the location, whatever {@link \Wl\Appointment\Book\Staff\ListApi::$is_unavailable} says, and no  staff member is left out for being unavailable. Each entry then gets `dt_next`, the next time when the staff  member can be booked, found with the add-ons of {@link \Wl\Appointment\Book\Staff\ListApi::$s_product}. That search ignores  {@link \Wl\Appointment\Book\Staff\ListApi::$i_duration_custom} and {@link \Wl\Appointment\Book\Staff\ListApi::$k_appointment_ignore}.
  */
 class StaffListModel extends WlModelAbstract
 {
@@ -18,6 +18,16 @@ class StaffListModel extends WlModelAbstract
    * A list of staff members with information about them.
    *
    * <dl>
+   *   <dt>string|null `dt_next`</dt>
+   *   <dd>
+   *     The first time from {@link ListModel::$dt_date} to the end of the booking window when the staff member can be
+   *   booked without the wait list. Local date and time in the time zone of {@link ListModel::$dt_date}, in MySQL
+   *   format, for example `2026-11-12 13:00:00`.
+   * `null` when the staff member is available at {@link ListModel::$dt_date}, or has no such time in the booking
+   *   window.
+   * <p>Returned only when {@link ListModel::$is_dt_next} is `true` and {@link ListModel::$dt_date} is passed.</p>
+   *   </dd>
+   * 
    *   <dt>int `id_gender`</dt>
    *   <dd>Staff member's gender. One of {@link AGenderSid} constants.</dd>
    * 
@@ -33,13 +43,23 @@ class StaffListModel extends WlModelAbstract
    *     Whether staff member is available for booking. Note, if staff member reached daily limits, this field
    * will be different for client and staff booking flows. If client books, such staff member is not available and
    * this field is `false`. If staff member books, such staff member is available.
+   * <p>When {@link ListModel::$is_dt_next} is `true`, this field is `true` exactly when the first time found for
+   *   `dt_next` is {@link ListModel::$dt_date} itself, whoever books.</p>
    *   </dd>
    * 
    *   <dt>bool `is_daily_limit`</dt>
-   *   <dd>Whether staff member reached daily limits on number or total duration of the appointments for one day.</dd>
+   *   <dd>
+   *     Whether staff member reached daily limits on number or total duration of the appointments for one day.
+   * <p>When {@link ListModel::$is_dt_next} is `true`, the add-ons of {@link ListModel::$s_product} count in the
+   *   duration.</p>
+   *   </dd>
    * 
    *   <dt>bool `is_wait_list`</dt>
-   *   <dd>Whether staff member available only for wait list booking.</dd>
+   *   <dd>
+   *     Whether staff member available only for wait list booking.
+   * <p>When {@link ListModel::$is_dt_next} is `true`, the add-ons of {@link ListModel::$s_product} count in the
+   *   duration.</p>
+   *   </dd>
    * 
    *   <dt>string `k_staff`</dt>
    *   <dd>
@@ -126,6 +146,19 @@ class StaffListModel extends WlModelAbstract
   public $id_role = 2;
 
   /**
+   * Whether to find the next time when every staff member can be booked.
+   *
+   * `true` together with a non-empty {@link ListModel::$dt_date} turns the search on. Then the list holds every staff
+   *   member who can conduct the service at the location, whatever {@link ListModel::$is_unavailable} says, no staff
+   *   member is left out for being unavailable, and every element of {@link ListModel::$a_staff} gets `dt_next`.
+   * `false` to return the list without this search. Without {@link ListModel::$dt_date} this field changes nothing.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_dt_next = false;
+
+  /**
    * Determines if the staff list has male and female members.
    *
    * @get result
@@ -175,6 +208,18 @@ class StaffListModel extends WlModelAbstract
    * @var string|null
    */
   public $k_timezone = null;
+
+  /**
+   * Add-ons of the service, as a JSON array of the keys of the add-on options, for example `["15","27"]`.
+   *
+   * Read only when {@link ListModel::$is_dt_next} is `true` and {@link ListModel::$dt_date} is passed: then the duration
+   *   of these add-ons counts in `dt_next`, `is_available`, `is_daily_limit` and `is_wait_list` of
+   *   {@link ListModel::$a_staff}. An empty string means no add-ons. At most 1000 characters.
+   *
+   * @get get
+   * @var string
+   */
+  public $s_product = '';
 
   /**
    * The user key for whom the service is booking.

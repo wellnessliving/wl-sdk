@@ -11,6 +11,7 @@ use WellnessLiving\Wl\Appointment\Book\Payment\PaymentModel;
 use WellnessLiving\Wl\Appointment\Book\Payment\PaymentMultipleModel;
 use WellnessLiving\Wl\Appointment\Book\Payment\PaymentPostModel;
 use WellnessLiving\Wl\Appointment\Book\Question\QuestionModel;
+use WellnessLiving\Wl\Appointment\Edit\EditRangeSid;
 use WellnessLiving\Wl\Appointment\WlAppointmentPaySid;
 use WellnessLiving\Wl\Classes\Tab\TabSid;
 use WellnessLiving\Wl\Mode\ModeSid;
@@ -151,6 +152,26 @@ class FinishModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
+   *   <dt>int[] `a_week`</dt>
+   *   <dd>
+   *     New weekdays for a weekly `FORWARD` reschedule, constants of {@link ADateWeekSid}.
+   * Omitted or empty to keep the current weekdays. Ignored for other scopes.
+   *   </dd>
+   * 
+   *   <dt>string `dl_edit_from`</dt>
+   *   <dd>
+   *     The start of the date range of a recurring reschedule, in MySQL format in the location's time zone.
+   * Specify this only when `id_edit_range` is {@link EditRangeSid::RANGE}:
+   * only the visits of the recurring series on or after this date are rescheduled.
+   *   </dd>
+   * 
+   *   <dt>string `dl_edit_to`</dt>
+   *   <dd>
+   *     The end of the date range of a recurring reschedule, in MySQL format in the location's time zone.
+   * Specify this only when `id_edit_range` is {@link EditRangeSid::RANGE}:
+   * only the visits of the recurring series on or before this date are rescheduled.
+   *   </dd>
+   * 
    *   <dt>string `dt_date`</dt>
    *   <dd>The date/time for the booking in MySQL format in the location's time zone.</dd>
    * 
@@ -165,6 +186,17 @@ class FinishModel extends WlModelAbstract
    * 
    *   <dt>int `id_class_tab`</dt>
    *   <dd>The booking service type. One of the {@link TabSid} constants.</dd>
+   * 
+   *   <dt>int `id_edit_range`</dt>
+   *   <dd>
+   *     The scope of a recurring reschedule. One of the {@link EditRangeSid} constants:
+   * `ONCE` (default) reschedules this visit only; `FORWARD` reschedules this visit and all the following
+   * visits of the recurring series (new weekly days are supplied in `a_week`); `RANGE`
+   * reschedules only the visits inside the `dl_edit_from` / `dl_edit_to` range.
+   * Applied in backend mode only, while rescheduling (`k_appointment` is set).
+   * For a wider-than-`ONCE` scope, `dt_date` keeps the opened session's original local date; only the time
+   * changes. The repeat frequency and end remain unchanged.
+   *   </dd>
    * 
    *   <dt>int `id_gender_staff`</dt>
    *   <dd>

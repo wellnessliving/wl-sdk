@@ -4,7 +4,7 @@ namespace WellnessLiving\Wl\Report\Filter\CheckInSource;
 
 /**
  * List of check-in sources.
- * Last ID: 10
+ * Last ID: 11
  */
 class CheckInSourceSid
 {
@@ -49,6 +49,13 @@ class CheckInSourceSid
    * @title Achieve Client App
    */
   const SPA_FRONTEND = 4;
+
+  /**
+   * Staff checked client in at the staff check-in kiosk.
+   *
+   * @title Kiosk
+   */
+  const STAFF_KIOSK = 11;
 
   /**
    * Client checked in through the Attendance web app.

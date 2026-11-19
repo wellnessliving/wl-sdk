@@ -223,6 +223,15 @@ class ClassList68Model extends WlModelAbstract
    *
    *   </dd>
    * 
+   *   <dt>int|null `i_ticket_sold`</dt>
+   *   <dd>
+   *     Number of the tickets of the session that are sold. `null` if the session is not a session of a ticketed
+   * event (see <var>is_ticket</var>).
+   * Every ticket that is not cancelled is sold, including a ticket whose holder has not come. A visit without a
+   * ticket is not counted, so unlike <var>i_book</var> this number does not include regular bookings and the
+   * wait list.
+   *   </dd>
+   * 
    *   <dt>int `i_wait`</dt>
    *   <dd>Number of clients in wait list.</dd>
    * 
@@ -356,6 +365,10 @@ class ClassList68Model extends WlModelAbstract
   /**
    * The list start date in MySQL format.
    *
+   * May be empty when {@link ClassList68Model::$a_event} is not empty: then the day before the earliest start date of
+   * these events is used, or today if none of them has a start date.
+   * Otherwise, it is required.
+   *
    * @post post
    * @var string
    */
@@ -363,6 +376,9 @@ class ClassList68Model extends WlModelAbstract
 
   /**
    * The list end date in MySQL format.
+   *
+   * If left empty and {@link ClassList68Model::$a_event} is not empty, the day after the latest end date of these
+   * events is used.
    *
    * @post post
    * @var string

@@ -13,8 +13,11 @@ use WellnessLiving\Wl\Import\Custom\CustomSid;
 use WellnessLiving\Wl\Mail\Domain\DomainTokenTypeSid;
 use WellnessLiving\Wl\Mail\Domain\DomainVerifyStatusSid;
 use WellnessLiving\Wl\Mail\Verify\MailVerifyStatusSid;
+use WellnessLiving\Wl\Mode\ModeSid;
 use WellnessLiving\Wl\Report\WlReportSid;
 use WellnessLiving\Wl\Task\TaskStatusSid;
+use WellnessLiving\Wl\Visit\Kiosk\AttemptListModel;
+use WellnessLiving\Wl\Visit\VisitDenyReasonSid;
 use WellnessLiving\Wl\Visit\WlVisitSid;
 
 /**
@@ -110,6 +113,18 @@ class SubscribeModel extends WlModelAbstract
    *   <dd>Visit secret key.</dd>
    * </dl>
    * 
+   * Parameters for `2528`:
+   * <dl>
+   *   <dt>string `k_business`</dt>
+   *   <dd>Business key.</dd>
+   * 
+   *   <dt>string `k_ticket_item`</dt>
+   *   <dd>Key of the ticket the pass is made for.</dd>
+   * 
+   *   <dt>string `s_sign`</dt>
+   *
+   * </dl>
+   * 
    * Parameters for `735`:
    * <dl>
    *   <dt>string|null `k_business`</dt>
@@ -162,6 +177,15 @@ class SubscribeModel extends WlModelAbstract
    * <dl>
    *   <dt>string `k_business`</dt>
    *   <dd>Business key.</dd>
+   * </dl>
+   * 
+   * Parameters for `2461`:
+   * <dl>
+   *   <dt>string `k_business`</dt>
+   *   <dd>Business key.</dd>
+   * 
+   *   <dt>string `k_location`</dt>
+   *   <dd>Key of the location of the kiosk.</dd>
    * </dl>
    * 
    * Parameters for `305`:
@@ -468,6 +492,12 @@ class SubscribeModel extends WlModelAbstract
    *   <dd>Url link to redirect to join virtual meeting.</dd>
    * </dl>
    * 
+   * Parameters for `2528`:
+   * <dl>
+   *   <dt>string `dtu_add`</dt>
+   *   <dd>Time when the device was registered for the pass, in UTC and MySQL format.</dd>
+   * </dl>
+   * 
    * Parameters for `735`:
    * <dl>
    *   <dt>int `i_cas_change`</dt>
@@ -544,6 +574,30 @@ class SubscribeModel extends WlModelAbstract
    * <dl>
    *   <dt>string `text_title`</dt>
    *   <dd>New title of the business.</dd>
+   * </dl>
+   * 
+   * Parameters for `2461`:
+   * <dl>
+   *   <dt>string `dtu_attempt`</dt>
+   *   <dd>
+   *     Time of the attempt (of the check-in for a visit), in UTC and MySQL format, for example `2026-11-05 14:30:00`.
+   * 
+   * The same value as `dtu_attempt` of the row of the attempt in {@link AttemptListModel::$a_attempt}.
+   *   </dd>
+   * 
+   *   <dt>int `id_deny_reason`</dt>
+   *   <dd>Reason of the failure. One of {@link VisitDenyReasonSid} constants. `0` for a check-in.</dd>
+   * 
+   *   <dt>int|null `id_mode`</dt>
+   *   <dd>
+   *     Source of the attempt. One of {@link ModeSid} constants. `null` if the source of the check-in is not recorded.
+   *   </dd>
+   * 
+   *   <dt>bool `is_fail`</dt>
+   *   <dd>`true` for a failed attempt, `false` for a check-in.</dd>
+   * 
+   *   <dt>string|null `k_visit`</dt>
+   *   <dd>Key of the checked-in visit. `null` for a failed attempt.</dd>
    * </dl>
    * 
    * Parameters for `305`:

@@ -4,6 +4,7 @@ namespace WellnessLiving\Wl\Classes\ClassList;
 
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Classes\Category\CategoryListModel;
 use WellnessLiving\Wl\Classes\Tab\TabSid;
 
 /**
@@ -54,8 +55,25 @@ class ListModel extends WlModelAbstract
    *   <dt>string `k_class`</dt>
    *   <dd>Class/event identifier. </dd>
    * 
+   *   <dt>string|null `k_classes_category`</dt>
+   *   <dd>
+   *     Key of the category of the class or event. Classes and events have separate lists of categories, see
+   * {@link CategoryListModel}.
+   * A class or event that has no category yet is given in the category "Uncategorized" of its business and kind.
+   * `null` only for such a class or event while its business has no category "Uncategorized" of that kind yet.
+   * 
+   *   </dd>
+   * 
    *   <dt>string `k_enrollment_block`</dt>
    *   <dd>Event Block ID. </dd>
+   * 
+   *   <dt>string|null `text_category`</dt>
+   *   <dd>
+   *     Name of the category of the class or event, in the language of the request, or in the nearest language
+   * that has a name. The translated name "Uncategorized" when `k_classes_category` is `null`. `null` if the
+   * category has no name in any language: a category always gets a name when it is created, so this is broken
+   * data.
+   *   </dd>
    * 
    *   <dt>string `text_title`</dt>
    *   <dd>Class/event name.</dd>

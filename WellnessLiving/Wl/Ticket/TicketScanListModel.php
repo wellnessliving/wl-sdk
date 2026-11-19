@@ -29,13 +29,12 @@ use WellnessLiving\Wl\Mode\ModeSid;
  *   <dt>`ticket-used`</dt>
  *   <dd>The ticket had already been checked in earlier. Nothing is written, the time of the first check-in stays.</dd>
  *   <dt>`ticket-cancelled`</dt>
- *   <dd>The ticket has been cancelled.</dd>
+ *   <dd>The ticket has been cancelled: its visit is cancelled, or it has no visit at all, which is what a ticket
+ *     looks like after an early cancel.</dd>
  *   <dt>`ticket-nx`</dt>
  *   <dd>There is no such ticket in the business.</dd>
  *   <dt>`ticket-session-mismatch`</dt>
  *   <dd>The ticket is for another session.</dd>
- *   <dt>`ticket-visit-nx`</dt>
- *   <dd>The ticket has no visit.</dd>
  *   <dt>`ticket-invalid`</dt>
  *   <dd>The visit of the ticket is in a status that cannot be checked in.</dd>
  * </dl>

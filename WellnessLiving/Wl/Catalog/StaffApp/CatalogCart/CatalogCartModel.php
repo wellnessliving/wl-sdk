@@ -66,8 +66,18 @@ class CatalogCartModel extends WlModelAbstract
    *               <dd>Number of sessions in the billing cycle. `null` if prorated by days.</dd>
    * 
    *               <dt>string `m_calculated`</dt>
-   *               <dd>Prorated amount as calculated by the system, before any manual override of `m_checkout`.</dd>
+   *               <dd>
+   *                 Prorated price as calculated by the system, before discount and tax and before any manual
+   *      override of `m_checkout_subtotal`.
+   *               </dd>
    *             </dl>
+   *           </dd>
+   * 
+   *           <dt>string[] `a_checkout_tax`</dt>
+   *           <dd>
+   *             Output only. The taxes charged right now for this event, calculated from `m_checkout_subtotal`
+   *      after the discounts. Keys are internal system tax keys. 
+   *      `a_tax` is the tax of the full event price.
    *           </dd>
    * 
    *           <dt>array `a_discount`</dt>
@@ -75,7 +85,14 @@ class CatalogCartModel extends WlModelAbstract
    *             Discount applied to the event price:
    *             <dl>
    *               <dt>string `m_discount`</dt>
-   *               <dd>Discount amount.</dd>
+   *               <dd>Discount amount of the full event price.</dd>
+   * 
+   *               <dt>string `m_discount_checkout`</dt>
+   *               <dd>
+   *                 Output only. The part of this discount that is taken from `m_checkout_subtotal`. A
+   *      percentage discount takes its percent of `m_checkout_subtotal` (it is not stacked with the
+   *      other discounts), a flat discount is taken in full.
+   *               </dd>
    * 
    *               <dt>string `text_discount`</dt>
    *               <dd>Discount title.</dd>
@@ -95,10 +112,27 @@ class CatalogCartModel extends WlModelAbstract
    * 
    *           <dt>string `m_checkout`</dt>
    *           <dd>
-   *             The amount that will be charged for this event when the tuition is purchased.
-   *      Calculated based on the payment schedule (full amount or the prorated part due now).
-   *      Can be overridden manually. If not specified or `null`, the amount will be calculated
-   *      automatically.
+   *             Output only. The amount that will be charged for this event when the tuition is purchased,
+   *      including tax: `m_checkout_subtotal` minus `m_discount_checkout` plus `m_checkout_tax`.
+   *      A value in the request is ignored, use `m_checkout_subtotal` to change the amount.
+   *           </dd>
+   * 
+   *           <dt>string `m_checkout_subtotal`</dt>
+   *           <dd>
+   *             The price of the event that is charged when the tuition is purchased, before discount and
+   *      before tax: the prorated price when the first payment is prorated, the full price when it
+   *      is not. This is the only amount that can be changed manually: the discounts and the tax are
+   *      taken from it and `m_checkout` is calculated. It can not exceed the price of the event.
+   *      If not specified or `null`, the amount will be calculated automatically.
+   *           </dd>
+   * 
+   *           <dt>string `m_checkout_tax`</dt>
+   *           <dd>Output only. The sum of `a_checkout_tax`.</dd>
+   * 
+   *           <dt>string `m_discount_checkout`</dt>
+   *           <dd>
+   *             Output only. The sum of `m_discount_checkout` of `a_discount`: the discount taken from
+   *      `m_checkout_subtotal`. `m_discount` is the discount of the full event price.
    *           </dd>
    * 
    *           <dt>string `m_price`</dt>
@@ -202,6 +236,15 @@ class CatalogCartModel extends WlModelAbstract
    * 
    *       <dt>string `k_coupon_amount`</dt>
    *       <dd>The coupon amount key.</dd>
+   * 
+   *       <dt>string `k_class`</dt>
+   *       <dd>
+   *         Used only for `id_sale` = {@link WlSaleSid::TICKET}.
+   * Key of the class the ticket is purchased for. Required for a ticket of an event with several
+   * instances. 
+   * The class must belong to the event of the ticket, otherwise the user error `ticket-nx` or
+   * `ticket-class-settings-mismatch` is returned.
+   *       </dd>
    *     </dl>
    *   </dd>
    * 
@@ -310,9 +353,10 @@ class CatalogCartModel extends WlModelAbstract
    * The amount that has to be charged right now for the cart.
    *
    * Equals {@link CatalogCartModel::$m_total} for everything that is paid for in full at once. A
-   * tuition defers a part of its cost to an installment plan or to a membership schedule, and
-   * `m_total` covers the full cost regardless, so this is the amount to put into the payment form.
-   * It is `m_total` minus `a_config.m_deferred` of every tuition item in
+   * tuition defers a part of its cost to an installment plan, and `m_total` covers the full cost
+   * regardless, so this is the amount to put into the payment form. A tuition billed as memberships
+   * defers nothing: its part of `m_total` is the prorated first payment. It is `m_total` minus
+   * `a_config.m_deferred` of every tuition item in
    * {@link CatalogCartModel::$a_item}.
    *
    * @get result

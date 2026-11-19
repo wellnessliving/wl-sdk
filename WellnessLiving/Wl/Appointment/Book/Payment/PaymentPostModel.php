@@ -10,6 +10,7 @@ use WellnessLiving\Wl\Classes\Tab\TabSid;
 use WellnessLiving\Wl\Mode\ModeSid;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
 use WellnessLiving\Wl\Service\ServicePriceSid;
+use WellnessLiving\Wl\WlProgramTypeSid;
 
 /**
  * Sends payments for an appointment booking.
@@ -188,6 +189,13 @@ class PaymentPostModel extends WlModelAbstract
    * 
    *   <dt>string `s_title`</dt>
    *   <dd>The title of the Purchase Option.</dd>
+   * 
+   *   <dt>string `text_remain_duration`</dt>
+   *   <dd>
+   *     The time left on the Purchase Option in hours and minutes, for example `2 h 25 min`.
+   * An empty string if the program of the Purchase Option is not of the type {@link WlProgramTypeSid::DURATION},
+   * or if the Purchase Option has no limit of time.
+   *   </dd>
    * </dl>
    * @get result
    * @var array[]

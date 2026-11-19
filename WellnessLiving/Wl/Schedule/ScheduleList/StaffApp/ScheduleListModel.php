@@ -104,6 +104,19 @@ class ScheduleListModel extends WlModelAbstract
    *   <dd>A list of assets involved in the session.
    * </dd>
    * 
+   *   <dt>array[] `a_resource_padding`</dt>
+   *   <dd>
+   *     Padding of the assets of <var>a_resource</var>. Keys are asset keys, values are:
+   * Classes are not padded. Whether to show the padding is up to the application.
+   *     <dl>
+   *       <dt>int `i_padding_after`</dt>
+   *       <dd>Padding after each booking of the asset, in minutes. `0` if the asset has no padding after.</dd>
+   * 
+   *       <dt>int `i_padding_before`</dt>
+   *       <dd>Padding before each booking of the asset, in minutes. `0` if the asset has no padding before.</dd>
+   *     </dl>
+   *   </dd>
+   * 
    *   <dt>string[] `a_resource_removed`</dt>
    *   <dd>List of removed assets involved in the session.
    * </dd>

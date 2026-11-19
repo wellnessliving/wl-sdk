@@ -233,6 +233,17 @@ class StripeComPayInitModel extends WlModelAbstract
   public $k_business_merchant = null;
 
   /**
+   * Key of the saved bank account of the payer to pay with a pre-authorized debit.
+   *
+   * `null` if the payer enters a new bank account in the modal of Stripe. Used only if the payment method is
+   * {@link WlPayMethodSid::ACH}. The payer confirms the mandate in the modal of Stripe for every payment.
+   *
+   * @post post
+   * @var string|null
+   */
+  public $k_pay_bank = null;
+
+  /**
    * Key of a custom payment method.
    *
    * `null` in case when not initialized yet or empty if payment is performed with a standard payment method.

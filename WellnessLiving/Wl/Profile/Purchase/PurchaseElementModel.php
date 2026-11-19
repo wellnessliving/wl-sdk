@@ -195,6 +195,16 @@ class PurchaseElementModel extends WlModelAbstract
   public $i_book;
 
   /**
+   * Displays the number of minutes of sessions that were booked by this promotion.
+   * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
+   * {@link WlProgramTypeSid::DURATION} type.
+   *
+   * @get result
+   * @var int
+   */
+  public $i_book_duration;
+
+  /**
    * The number of purchased items bought at the time of purchase.
    * This field will be `0` for purchase items obtained via a redemption code or as a result of an old import.
    *
@@ -275,6 +285,16 @@ class PurchaseElementModel extends WlModelAbstract
    * @var int
    */
   public $i_use;
+
+  /**
+   * The number of minutes the user has already used with this purchase of this promotion.
+   * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
+   * {@link WlProgramTypeSid::DURATION} type.
+   *
+   * @get result
+   * @var int
+   */
+  public $i_use_duration;
 
   /**
    * Activation mode. One on {@link WlActivationSid} constants. This field is only added for promotions.

@@ -17,6 +17,12 @@ class AddonListModel extends WlModelAbstract
    * appointment. Empty if the appointment has no add-ons.
    *
    * <dl>
+   *   <dt>string `html_description`</dt>
+   *   <dd>
+   *     Description of the add-on service, as HTML that is ready to be shown, in the language of the current user. An
+   * empty string if the add-on has no description.
+   *   </dd>
+   * 
    *   <dt>int `i_extra_time`</dt>
    *   <dd>Extra time that the add-on adds to the appointment, in minutes. `0` if the add-on takes no time of its own.</dd>
    * 
@@ -30,9 +36,6 @@ class AddonListModel extends WlModelAbstract
    *   <dd>
    *     The regular price of the add-on, shown struck through next to Extra cost. `null` if nothing is struck through.
    *   </dd>
-   * 
-   *   <dt>string|null `text_tagline`</dt>
-   *   <dd>Short line that tells why to add the add-on. `null` if the add-on has none.</dd>
    * 
    *   <dt>string `text_title`</dt>
    *   <dd>Title of the add-on.</dd>
