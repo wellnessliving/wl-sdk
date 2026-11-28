@@ -17,7 +17,7 @@ class CurrencyModel extends WlModelAbstract
    *
    * <dl>
    *   <dt>bool `is_before`</dt>
-   *   <dd><tt>true</tt> - locate sign before amount; <tt>false</tt> - locate sign after amount.</dd>
+   *   <dd>`true` - locate sign before amount; `false` - locate sign after amount.</dd>
    * 
    *   <dt>string `s_sign`</dt>
    *   <dd>Sign of currency.</dd>

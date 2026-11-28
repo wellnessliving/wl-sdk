@@ -3,7 +3,7 @@
 namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
 
 /**
- * DC Gateway <tt>ResultCode</tt> enumeration.
+ * DC Gateway `ResultCode` enumeration.
  */
 class ResultCodeSid
 {

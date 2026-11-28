@@ -14,28 +14,28 @@ class CordovaCcrDeviceSid
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>IDTech/Augusta</tt>.
+   * Device: `IDTech/Augusta`.
    */
   const DC_IDT_AUGUSTA = 4;
 
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>IDTech/BTMag</tt>.
+   * Device: `IDTech/BTMag`.
    */
   const DC_IDT_BT_MAG = 5;
 
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>IDTech/UniMag</tt>.
+   * Device: `IDTech/UniMag`.
    */
   const DC_IDT_UNI_MAG = 6;
 
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>IDTech/UniPay</tt>.
+   * Device: `IDTech/UniPay`.
    *
    * Not supported in iOS.
    */
@@ -44,35 +44,35 @@ class CordovaCcrDeviceSid
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>Magtek</tt>, connection over audio jack. Supported devices: <tt>uDynamo</tt>, <tt>aDynamo</tt>.
+   * Device: `Magtek`, connection over audio jack. Supported devices: `uDynamo`, `aDynamo`.
    */
   const DC_MAGTEK_AUDIO = 11;
 
   /**
    * Payment processor: Paragon (ex. Direct Connect).
    *
-   * Device: <tt>Magtek</tt>, bluetooth connection. Supported device - <tt>eDynamo</tt>.
+   * Device: `Magtek`, bluetooth connection. Supported device - `eDynamo`.
    */
   const DC_MAGTEK_BLUETOOTH = 13;
 
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>iDynamo</tt> (for iOS only).
+   * Device: `iDynamo` (for iOS only).
    */
   const DC_MAGTEK_LIGHTNING = 12;
 
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>IDTech/Miura</tt>.
+   * Device: `IDTech/Miura`.
    */
   const DC_MIURA = 8;
 
   /**
    * Payment processor: Direct Connect.
    *
-   * Device: <tt>PAX</tt>.
+   * Device: `PAX`.
    *
    * Documentation says that this device manager is not implemented.
    * In Direct Connect SDK we see that there is a library for iOS, but not for Android.

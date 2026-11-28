@@ -155,7 +155,7 @@ class Resource54Model extends WlModelAbstract
    *       </dd>
    * 
    *       <dt>int `i_index`</dt>
-   *       <dd>The asset number. Actual for assets with a quantity more than <tt>1</tt>.</dd>
+   *       <dd>The asset number. Actual for assets with a quantity more than `1`.</dd>
    * 
    *       <dt>int `i_padding_after`</dt>
    *       <dd>
@@ -179,7 +179,7 @@ class Resource54Model extends WlModelAbstract
    *       <dd>City for the off-site location.</dd>
    * 
    *       <dt>string `k_city`</dt>
-   *       <dd><tt>true</tt> means that this asset is selected by client, <tt>false</tt> - otherwise.</dd>
+   *       <dd>`true` means that this asset is selected by client, `false` - otherwise.</dd>
    * 
    *       <dt>string `k_resource`</dt>
    *       <dd>The key of the asset in database.
@@ -200,21 +200,21 @@ class Resource54Model extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>bool `has_current`</dt>
-   *   <dd><tt>true</tt> - has current resource in the list of available assets; <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - has current resource in the list of available assets; `false` - otherwise.</dd>
    * 
    *   <dt>int `id_category`</dt>
    *   <dd>Type of the asset category. One of {@link ResourceCategoryEnum} constants.</dd>
    * 
    *   <dt>bool `is_client_select`</dt>
-   *   <dd><tt>true</tt> - the client selected the resource from the current group; <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` - the client selected the resource from the current group; `false` otherwise.</dd>
    * 
    *   <dt>bool `is_select`</dt>
-   *   <dd><tt>true</tt> - has selected resources; <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - has selected resources; `false` - otherwise.</dd>
    * 
    *   <dt>bool `is_share`</dt>
    *   <dd>
-   *     <tt>true</tt> resources in this category don't belong to certain users, but to the entire session.
-   * <tt>false</tt> belong to specific users.
+   *     `true` resources in this category don't belong to certain users, but to the entire session.
+   * `false` belong to specific users.
    *   </dd>
    * 
    *   <dt>string `k_resource_layout`</dt>
@@ -236,7 +236,7 @@ class Resource54Model extends WlModelAbstract
    *
    * <dl>
    *   <dt>int `i_index`</dt>
-   *   <dd>The asset number. Applies only for assets with a quantity greater than <tt>1</tt>.</dd>
+   *   <dd>The asset number. Applies only for assets with a quantity greater than `1`.</dd>
    * 
    *   <dt>string `k_resource`</dt>
    *   <dd>The asset key. </dd>

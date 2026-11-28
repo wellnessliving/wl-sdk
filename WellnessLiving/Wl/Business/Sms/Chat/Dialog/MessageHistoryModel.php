@@ -20,10 +20,10 @@ class MessageHistoryModel extends WlModelAbstract
    *   <dd>Date and time, when SMS messages were sent, in MySQL format.</dd>
    * 
    *   <dt>bool `is_automated`</dt>
-   *   <dd><tt>true</tt> if SMS was sent from task, <tt>false</tt> - if the staff member sent SMS.</dd>
+   *   <dd>`true` if SMS was sent from task, `false` - if the staff member sent SMS.</dd>
    * 
    *   <dt>bool `is_outbound`</dt>
-   *   <dd><tt>true</tt> if staff member sent SMS, <tt>false</tt> - if the client sent the SMS.</dd>
+   *   <dd>`true` if staff member sent SMS, `false` - if the client sent the SMS.</dd>
    * 
    *   <dt>string `k_sms_history`</dt>
    *   <dd>The key of SMS history. </dd>
@@ -44,7 +44,7 @@ class MessageHistoryModel extends WlModelAbstract
    *   <dd>The time when SMS was sent.</dd>
    * 
    *   <dt>string|null `uid_sender`</dt>
-   *   <dd>The UID of the sender, <tt>null</tt> - if SMS sent from task.</dd>
+   *   <dd>The UID of the sender, `null` - if SMS sent from task.</dd>
    * </dl>
    * @get result
    * @var array

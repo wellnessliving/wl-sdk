@@ -37,7 +37,7 @@ class PayChangeModel extends WlModelAbstract
    * 
    *   <dt>string `s_key`</dt>
    *   <dd>
-   *     <tt>0</tt> means 'Single buy', <tt>-1</tt> means 'Not paid'. Otherwise key with next structure: <tt>k_login_promotion:[k_login_promotion]</tt> or <tt>k_session_pass:[k_session_pass]</tt>.
+   *     `0` means 'Single buy', `-1` means 'Not paid'. Otherwise key with next structure: `k_login_promotion:[k_login_promotion]` or `k_session_pass:[k_session_pass]`.
    *   </dd>
    * 
    *   <dt>string `text_title`</dt>
@@ -88,8 +88,8 @@ class PayChangeModel extends WlModelAbstract
 
   /**
    * Selected pay option to save. The value with one of next structures:
-   * * <tt>k_login_promotion</tt>:<tt>[k_login_promotion]</tt>
-   * * <tt>k_session_pass</tt>:<tt>[k_session_pass]</tt>
+   * * `k_login_promotion`:`[k_login_promotion]`
+   * * `k_session_pass`:`[k_session_pass]`
    *
    * @post post
    * @var string

@@ -33,13 +33,13 @@ use WellnessLiving\Wl\Profile\RegisterSourceSid;
  * * Birthday - A string containing the date in MySQL format (for example, `1987-06-05`).
  * * Email Address - An array containing the following keys:
  * <dl>
- *   <dt>bool <var>is_inherit</var></dt>
+ *   <dt>bool `is_inherit`</dt>
  *   <dd>Determines whether the user shares the email address with another user.
  *   This is typically done for children who use their parent’s email (`is_inherit=1`).
  *   In general, most other cases use (`is_inherit=0`).</dd>
- *   <dt>bool <var>s_mail</var></dt>
+ *   <dt>bool `s_mail`</dt>
  *   <dd>The new email address.</dd>
- *   <dt>string <var>uid_mail</var></dt>
+ *   <dt>string `uid_mail`</dt>
  *   <dd>User key of another user when adding an email inheritance.</dd>
  * </dl>
  *
@@ -89,6 +89,15 @@ class EditModel extends WlModelAbstract
    * 
    *   <dt>bool `is_relative_pay`</dt>
    *   <dd>`true` if the relative will pay for this user; `false` or absent otherwise.</dd>
+   * 
+   *   <dt>bool `not_virtual`</dt>
+   *   <dd>
+   *     `true` if the new user gets a login of their own. When the email of the new user is their own (not
+   * inherited) and no {@link EditModel::$text_password} is given, the login is created without a password, and
+   * the welcome email carries a link to set the password while the welcome notification of the business is on.
+   * Ignored when the email is inherited.
+   * `false` or absent to create a login of their own only when {@link EditModel::$text_password} is given.
+   *   </dd>
    * 
    *   <dt>string `uid_from`</dt>
    *   <dd>
@@ -334,8 +343,8 @@ class EditModel extends WlModelAbstract
   public $is_sing_in = false;
 
   /**
-   * <tt>true</tt> - user agreed to receive marketing SMS;
-   * <tt>false</tt> - otherwise.
+   * `true` - user agreed to receive marketing SMS;
+   * `false` - otherwise.
    *
    * Only matters if {@link EditModel::$is_sms_subscription_presented} is `true`.
    *
@@ -345,9 +354,9 @@ class EditModel extends WlModelAbstract
   public $is_sms_subscription_marketing = false;
 
   /**
-   * <tt>true</tt> - user was shown checkboxes to subscribe to marketing and transactional sms messages.
+   * `true` - user was shown checkboxes to subscribe to marketing and transactional sms messages.
    *   This means we need to modify his subscription based on the values in these fields.
-   * <tt>false</tt> - otherwise. This means we should not change subscription settings.
+   * `false` - otherwise. This means we should not change subscription settings.
    *
    * @post post
    * @var bool
@@ -355,8 +364,8 @@ class EditModel extends WlModelAbstract
   public $is_sms_subscription_presented = false;
 
   /**
-   * <tt>true</tt> - user agreed to receive transactional SMS;
-   * <tt>false</tt> - otherwise.
+   * `true` - user agreed to receive transactional SMS;
+   * `false` - otherwise.
    *
    * Only matters if {@link EditModel::$is_sms_subscription_presented} is `true`.
    *

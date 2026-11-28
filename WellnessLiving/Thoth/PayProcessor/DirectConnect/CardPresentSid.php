@@ -5,7 +5,7 @@ namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
 /**
  * Types of card presence.
  *
- * Corresponds to <tt>CardPresentType</tt> enumeration in Direct Connect documentation.
+ * Corresponds to `CardPresentType` enumeration in Direct Connect documentation.
  */
 class CardPresentSid
 {

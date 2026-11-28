@@ -27,7 +27,7 @@ class PurchaseOptionViewSid
   const COUPON = 3;
 
   /**
-   * Enrollments. Classes where flag event is <tt>true</tt>.
+   * Enrollments. Classes where flag event is `true`.
    */
   const ENROLLMENT = 4;
 

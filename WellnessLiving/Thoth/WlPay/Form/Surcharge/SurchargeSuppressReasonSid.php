@@ -8,7 +8,7 @@ namespace WellnessLiving\Thoth\WlPay\Form\Surcharge;
  * Stored on the transaction and shown in the transaction detail view and the All Transactions report, so staff can
  * tell a suppressed surcharge from a merchant that simply has no surcharge configured.
  *
- * Last used id: 4.
+ * Last used id: 5.
  */
 class SurchargeSuppressReasonSid
 {
@@ -39,6 +39,15 @@ class SurchargeSuppressReasonSid
    * @title Card-present payment
    */
   const LOOKUP_UNSUPPORTED = 4;
+
+  /**
+   * A staff member entered the card payment of a business of a processor that takes the rule of the surcharge in the
+   * countries of the business (Stripe, SAL-1411): the client has not seen the disclosure of the surcharge, and the
+   * type of the card is not looked up. It holds until the staff step of SAL-1414.
+   *
+   * @title Staff payment
+   */
+  const STAFF = 5;
 }
 
 ?>

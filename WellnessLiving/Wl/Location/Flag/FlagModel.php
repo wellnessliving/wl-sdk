@@ -14,14 +14,14 @@ class FlagModel extends WlModelAbstract
 {
   /**
    * Array with structure:
-   * <tt>null</tt> until loaded or when <var>a_uid</var> was not set.
+   * `null` until loaded or when `a_uid` was not set.
    *
    * <dl>
    *   <dt>string `uid`</dt>
    *   <dd>Key is passport login ID. </dd>
    * 
    *   <dt>bool `is_flag`</dt>
-   *   <dd>Value: <tt>true</tt> if user is flagged; <tt>false</tt> otherwise.</dd>
+   *   <dd>Value: `true` if user is flagged; `false` otherwise.</dd>
    * </dl>
    * @get result
    * @var array
@@ -52,7 +52,7 @@ class FlagModel extends WlModelAbstract
 
   /**
    *
-   * <tt>null</tt> if user is not flagged in the location.
+   * `null` if user is not flagged in the location.
    *
    * This field is set, if API gets {@link FlagModel::$uid} and not {@link FlagModel::$a_uid} properties.
    *
@@ -78,9 +78,9 @@ class FlagModel extends WlModelAbstract
   public $a_uid;
 
   /**
-   * <tt>true</tt> if the user is flagged and can make purchases, but cannot make new reservations, <tt>false</tt> if otherwise.
+   * `true` if the user is flagged and can make purchases, but cannot make new reservations, `false` if otherwise.
    *
-   * <tt>null</tt> until loaded or when {@link FlagModel::$a_uid} was not set.
+   * `null` until loaded or when {@link FlagModel::$a_uid} was not set.
    *
    * @get result
    * @var bool
@@ -98,7 +98,7 @@ class FlagModel extends WlModelAbstract
 
   /**
    * The user's key.
-   * <tt>null</tt> if not set.
+   * `null` if not set.
    *
    * @get get
    * @var string|null

@@ -84,6 +84,13 @@ class CatalogCartModel extends WlModelAbstract
    *           <dd>
    *             Discount applied to the event price:
    *             <dl>
+   *               <dt>string `f_discount_percent`</dt>
+   *               <dd>
+   *                 Discount in percents of the event price, more than `0` and not more than `100`. When it is
+   *      set, `m_discount` that comes with the request is ignored and the amount is calculated from
+   *      the price.
+   *               </dd>
+   * 
    *               <dt>string `m_discount`</dt>
    *               <dd>Discount amount of the full event price.</dd>
    * 

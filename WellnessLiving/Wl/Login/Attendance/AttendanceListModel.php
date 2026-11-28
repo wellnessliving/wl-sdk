@@ -85,7 +85,7 @@ class AttendanceListModel extends WlModelAbstract
    *           <dd>HTML text ready to be pasted in browser.</dd>
    * 
    *           <dt>bool `is_flag`</dt>
-   *           <dd><tt>true</tt> if this note has a flag; <tt>false</tt> otherwise.</dd>
+   *           <dd>`true` if this note has a flag; `false` otherwise.</dd>
    *         </dl>
    *       </dd>
    * 
@@ -105,31 +105,31 @@ class AttendanceListModel extends WlModelAbstract
    *       <dd>If a user has a birthday today.</dd>
    * 
    *       <dt>bool `is_contract`</dt>
-   *       <dd><tt>true</tt> if client has some contracts that he should agree.</dd>
+   *       <dd>`true` if client has some contracts that he should agree.</dd>
    * 
    *       <dt>bool `is_family_payer`</dt>
    *       <dd>`true` if the user makes payments for a family member, `false` otherwise.</dd>
    * 
    *       <dt>bool `is_first`</dt>
-   *       <dd><tt>true</tt> if this is a first visit of the client.</dd>
+   *       <dd>`true` if this is a first visit of the client.</dd>
    * 
    *       <dt>bool `is_form`</dt>
    *       <dd>`true` if the client has uncompleted one or more forms.</dd>
    * 
    *       <dt>bool `is_task_active`</dt>
-   *       <dd><tt>true</tt> if for user exists not completed tasks.</dd>
+   *       <dd>`true` if for user exists not completed tasks.</dd>
    * 
    *       <dt>bool `is_task_urgent`</dt>
-   *       <dd><tt>true</tt> if for user exists urgent tasks.</dd>
+   *       <dd>`true` if for user exists urgent tasks.</dd>
    * 
    *       <dt>bool `is_waiver`</dt>
-   *       <dd><tt>true</tt> if client has not agreed with online waiver.</dd>
+   *       <dd>`true` if client has not agreed with online waiver.</dd>
    * 
    *       <dt>string `k_currency`</dt>
    *       <dd>
-   *         Currency of business <var>$k_business</var>.
+   *         Currency of business `$k_business`.
    *    
-   *    It is currency of amount <var>m_credit</var>.
+   *    It is currency of amount `m_credit`.
    *       </dd>
    * 
    *       <dt>string `m_credit`</dt>
@@ -301,6 +301,20 @@ class AttendanceListModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
+   *   <dt>bool `can_makeup_cancel`</dt>
+   *   <dd>
+   *     `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a pass under
+   * the Make-up Passes policy of the business. `false` otherwise; then the other make-up fields of a booked visit
+   * are `false` or empty.
+   *   </dd>
+   * 
+   *   <dt>bool `can_makeup_override`</dt>
+   *   <dd>
+   *     `true` if the current user may choose whether to issue the make-up pass of an early cancel: the user has the
+   * privilege "Override make-up passes" or is an administrator. `false` if only the default of the policy is
+   * accepted, or if the visit does not qualify (`can_makeup_cancel` is `false`).
+   *   </dd>
+   * 
    *   <dt>bool `can_profile`</dt>
    *   <dd>If `true`, the current user can access this client profile.</dd>
    * 
@@ -386,6 +400,25 @@ class AttendanceListModel extends WlModelAbstract
    * 
    *   <dt>bool `is_hidden`</dt>
    *   <dd>This will be `true` if details on this visit should be hidden from staff members.</dd>
+   * 
+   *   <dt>bool `is_makeup_at_maximum`</dt>
+   *   <dd>
+   *     `true` if the client already holds the maximum number of active make-up passes of the policy: by default an
+   * early cancel issues no pass then. `false` otherwise, also if the visit does not qualify.
+   *   </dd>
+   * 
+   *   <dt>bool `is_makeup_cancel`</dt>
+   *   <dd>
+   *     `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is used and is
+   * not returned to the Purchase Option. `id_visit` gives such a visit as {@link WlVisitSid::CANCEL}, so this field
+   * tells it from a regular early cancel. `false` for any other visit.
+   *   </dd>
+   * 
+   *   <dt>bool `is_makeup_limit`</dt>
+   *   <dd>
+   *     `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued.
+   * `false` otherwise, also if the visit does not qualify.
+   *   </dd>
    * 
    *   <dt>bool `is_penalty`</dt>
    *   <dd>This will be `true` if this visit was cancelled late and a penalty is applied.</dd>
@@ -477,6 +510,26 @@ class AttendanceListModel extends WlModelAbstract
    *     The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`.
    * An empty string if the Purchase Option is not of type {@link WlProgramTypeSid::DURATION}, or if it has no
    * time limit.
+   *   </dd>
+   * 
+   *   <dt>string `text_makeup_pass`</dt>
+   *   <dd>
+   *     The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Make-up Class
+   * Pass. It expires on Nov 5, 2026.", "Jane already has 2 active make-up passes, which is the maximum." or
+   * "Jane has reached the purchase limit for Make-up Class Pass, so no pass will be issued.".
+   * An empty string if the visit does not qualify (`can_makeup_cancel` is `false`).
+   *   </dd>
+   * 
+   *   <dt>string `text_makeup_status`</dt>
+   *   <dd>
+   *     The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or "No make-up
+   * pass issued". When the current user is paid for the session, a middle dot between spaces and "You are paid
+   * for this session" follow: the user is the staff member of the appointment or an instructor of the class
+   * session, and the own pay rate pays the make-up early cancellations; or the user is neither, has the
+   * {@link WlPrivilegeSid::STAFF_PAY_ALL} privilege, and the pay rate of the staff member of the appointment or of
+   * any instructor of the class session pays them. The pay part is never given by
+   * {@link AttendanceListByTokenModel}.
+   * An empty string for any other visit.
    *   </dd>
    * 
    *   <dt>string `text_note`</dt>
@@ -603,7 +656,7 @@ class AttendanceListModel extends WlModelAbstract
    *           <dd>HTML text ready to be pasted in browser.</dd>
    * 
    *           <dt>bool `is_flag`</dt>
-   *           <dd><tt>true</tt> if this note has a flag; <tt>false</tt> otherwise.</dd>
+   *           <dd>`true` if this note has a flag; `false` otherwise.</dd>
    *         </dl>
    *       </dd>
    * 
@@ -623,31 +676,31 @@ class AttendanceListModel extends WlModelAbstract
    *       <dd>If a user has a birthday today.</dd>
    * 
    *       <dt>bool `is_contract`</dt>
-   *       <dd><tt>true</tt> if client has some contracts that he should agree.</dd>
+   *       <dd>`true` if client has some contracts that he should agree.</dd>
    * 
    *       <dt>bool `is_family_payer`</dt>
    *       <dd>`true` if the user makes payments for a family member, `false` otherwise.</dd>
    * 
    *       <dt>bool `is_first`</dt>
-   *       <dd><tt>true</tt> if this is a first visit of the client.</dd>
+   *       <dd>`true` if this is a first visit of the client.</dd>
    * 
    *       <dt>bool `is_form`</dt>
    *       <dd>`true` if the client has uncompleted one or more forms.</dd>
    * 
    *       <dt>bool `is_task_active`</dt>
-   *       <dd><tt>true</tt> if for user exists not completed tasks.</dd>
+   *       <dd>`true` if for user exists not completed tasks.</dd>
    * 
    *       <dt>bool `is_task_urgent`</dt>
-   *       <dd><tt>true</tt> if for user exists urgent tasks.</dd>
+   *       <dd>`true` if for user exists urgent tasks.</dd>
    * 
    *       <dt>bool `is_waiver`</dt>
-   *       <dd><tt>true</tt> if client has not agreed with online waiver.</dd>
+   *       <dd>`true` if client has not agreed with online waiver.</dd>
    * 
    *       <dt>string `k_currency`</dt>
    *       <dd>
-   *         Currency of business <var>$k_business</var>.
+   *         Currency of business `$k_business`.
    *    
-   *    It is currency of amount <var>m_credit</var>.
+   *    It is currency of amount `m_credit`.
    *       </dd>
    * 
    *       <dt>string `m_credit`</dt>
@@ -819,6 +872,20 @@ class AttendanceListModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
+   *   <dt>bool `can_makeup_cancel`</dt>
+   *   <dd>
+   *     `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a pass under
+   * the Make-up Passes policy of the business. `false` otherwise; then the other make-up fields of a booked visit
+   * are `false` or empty.
+   *   </dd>
+   * 
+   *   <dt>bool `can_makeup_override`</dt>
+   *   <dd>
+   *     `true` if the current user may choose whether to issue the make-up pass of an early cancel: the user has the
+   * privilege "Override make-up passes" or is an administrator. `false` if only the default of the policy is
+   * accepted, or if the visit does not qualify (`can_makeup_cancel` is `false`).
+   *   </dd>
+   * 
    *   <dt>bool `can_profile`</dt>
    *   <dd>If `true`, the current user can access this client profile.</dd>
    * 
@@ -904,6 +971,25 @@ class AttendanceListModel extends WlModelAbstract
    * 
    *   <dt>bool `is_hidden`</dt>
    *   <dd>This will be `true` if details on this visit should be hidden from staff members.</dd>
+   * 
+   *   <dt>bool `is_makeup_at_maximum`</dt>
+   *   <dd>
+   *     `true` if the client already holds the maximum number of active make-up passes of the policy: by default an
+   * early cancel issues no pass then. `false` otherwise, also if the visit does not qualify.
+   *   </dd>
+   * 
+   *   <dt>bool `is_makeup_cancel`</dt>
+   *   <dd>
+   *     `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is used and is
+   * not returned to the Purchase Option. `id_visit` gives such a visit as {@link WlVisitSid::CANCEL}, so this field
+   * tells it from a regular early cancel. `false` for any other visit.
+   *   </dd>
+   * 
+   *   <dt>bool `is_makeup_limit`</dt>
+   *   <dd>
+   *     `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued.
+   * `false` otherwise, also if the visit does not qualify.
+   *   </dd>
    * 
    *   <dt>bool `is_penalty`</dt>
    *   <dd>This will be `true` if this visit was cancelled late and a penalty is applied.</dd>
@@ -995,6 +1081,26 @@ class AttendanceListModel extends WlModelAbstract
    *     The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`.
    * An empty string if the Purchase Option is not of type {@link WlProgramTypeSid::DURATION}, or if it has no
    * time limit.
+   *   </dd>
+   * 
+   *   <dt>string `text_makeup_pass`</dt>
+   *   <dd>
+   *     The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Make-up Class
+   * Pass. It expires on Nov 5, 2026.", "Jane already has 2 active make-up passes, which is the maximum." or
+   * "Jane has reached the purchase limit for Make-up Class Pass, so no pass will be issued.".
+   * An empty string if the visit does not qualify (`can_makeup_cancel` is `false`).
+   *   </dd>
+   * 
+   *   <dt>string `text_makeup_status`</dt>
+   *   <dd>
+   *     The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or "No make-up
+   * pass issued". When the current user is paid for the session, a middle dot between spaces and "You are paid
+   * for this session" follow: the user is the staff member of the appointment or an instructor of the class
+   * session, and the own pay rate pays the make-up early cancellations; or the user is neither, has the
+   * {@link WlPrivilegeSid::STAFF_PAY_ALL} privilege, and the pay rate of the staff member of the appointment or of
+   * any instructor of the class session pays them. The pay part is never given by
+   * {@link AttendanceListByTokenModel}.
+   * An empty string for any other visit.
    *   </dd>
    * 
    *   <dt>string `text_note`</dt>
@@ -1121,7 +1227,7 @@ class AttendanceListModel extends WlModelAbstract
    *           <dd>HTML text ready to be pasted in browser.</dd>
    * 
    *           <dt>bool `is_flag`</dt>
-   *           <dd><tt>true</tt> if this note has a flag; <tt>false</tt> otherwise.</dd>
+   *           <dd>`true` if this note has a flag; `false` otherwise.</dd>
    *         </dl>
    *       </dd>
    * 
@@ -1141,31 +1247,31 @@ class AttendanceListModel extends WlModelAbstract
    *       <dd>If a user has a birthday today.</dd>
    * 
    *       <dt>bool `is_contract`</dt>
-   *       <dd><tt>true</tt> if client has some contracts that he should agree.</dd>
+   *       <dd>`true` if client has some contracts that he should agree.</dd>
    * 
    *       <dt>bool `is_family_payer`</dt>
    *       <dd>`true` if the user makes payments for a family member, `false` otherwise.</dd>
    * 
    *       <dt>bool `is_first`</dt>
-   *       <dd><tt>true</tt> if this is a first visit of the client.</dd>
+   *       <dd>`true` if this is a first visit of the client.</dd>
    * 
    *       <dt>bool `is_form`</dt>
    *       <dd>`true` if the client has uncompleted one or more forms.</dd>
    * 
    *       <dt>bool `is_task_active`</dt>
-   *       <dd><tt>true</tt> if for user exists not completed tasks.</dd>
+   *       <dd>`true` if for user exists not completed tasks.</dd>
    * 
    *       <dt>bool `is_task_urgent`</dt>
-   *       <dd><tt>true</tt> if for user exists urgent tasks.</dd>
+   *       <dd>`true` if for user exists urgent tasks.</dd>
    * 
    *       <dt>bool `is_waiver`</dt>
-   *       <dd><tt>true</tt> if client has not agreed with online waiver.</dd>
+   *       <dd>`true` if client has not agreed with online waiver.</dd>
    * 
    *       <dt>string `k_currency`</dt>
    *       <dd>
-   *         Currency of business <var>$k_business</var>.
+   *         Currency of business `$k_business`.
    *    
-   *    It is currency of amount <var>m_credit</var>.
+   *    It is currency of amount `m_credit`.
    *       </dd>
    * 
    *       <dt>string `m_credit`</dt>
@@ -1337,6 +1443,20 @@ class AttendanceListModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
+   *   <dt>bool `can_makeup_cancel`</dt>
+   *   <dd>
+   *     `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a pass under
+   * the Make-up Passes policy of the business. `false` otherwise; then the other make-up fields of a booked visit
+   * are `false` or empty.
+   *   </dd>
+   * 
+   *   <dt>bool `can_makeup_override`</dt>
+   *   <dd>
+   *     `true` if the current user may choose whether to issue the make-up pass of an early cancel: the user has the
+   * privilege "Override make-up passes" or is an administrator. `false` if only the default of the policy is
+   * accepted, or if the visit does not qualify (`can_makeup_cancel` is `false`).
+   *   </dd>
+   * 
    *   <dt>bool `can_profile`</dt>
    *   <dd>If `true`, the current user can access this client profile.</dd>
    * 
@@ -1422,6 +1542,25 @@ class AttendanceListModel extends WlModelAbstract
    * 
    *   <dt>bool `is_hidden`</dt>
    *   <dd>This will be `true` if details on this visit should be hidden from staff members.</dd>
+   * 
+   *   <dt>bool `is_makeup_at_maximum`</dt>
+   *   <dd>
+   *     `true` if the client already holds the maximum number of active make-up passes of the policy: by default an
+   * early cancel issues no pass then. `false` otherwise, also if the visit does not qualify.
+   *   </dd>
+   * 
+   *   <dt>bool `is_makeup_cancel`</dt>
+   *   <dd>
+   *     `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is used and is
+   * not returned to the Purchase Option. `id_visit` gives such a visit as {@link WlVisitSid::CANCEL}, so this field
+   * tells it from a regular early cancel. `false` for any other visit.
+   *   </dd>
+   * 
+   *   <dt>bool `is_makeup_limit`</dt>
+   *   <dd>
+   *     `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued.
+   * `false` otherwise, also if the visit does not qualify.
+   *   </dd>
    * 
    *   <dt>bool `is_penalty`</dt>
    *   <dd>This will be `true` if this visit was cancelled late and a penalty is applied.</dd>
@@ -1513,6 +1652,26 @@ class AttendanceListModel extends WlModelAbstract
    *     The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`.
    * An empty string if the Purchase Option is not of type {@link WlProgramTypeSid::DURATION}, or if it has no
    * time limit.
+   *   </dd>
+   * 
+   *   <dt>string `text_makeup_pass`</dt>
+   *   <dd>
+   *     The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Make-up Class
+   * Pass. It expires on Nov 5, 2026.", "Jane already has 2 active make-up passes, which is the maximum." or
+   * "Jane has reached the purchase limit for Make-up Class Pass, so no pass will be issued.".
+   * An empty string if the visit does not qualify (`can_makeup_cancel` is `false`).
+   *   </dd>
+   * 
+   *   <dt>string `text_makeup_status`</dt>
+   *   <dd>
+   *     The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or "No make-up
+   * pass issued". When the current user is paid for the session, a middle dot between spaces and "You are paid
+   * for this session" follow: the user is the staff member of the appointment or an instructor of the class
+   * session, and the own pay rate pays the make-up early cancellations; or the user is neither, has the
+   * {@link WlPrivilegeSid::STAFF_PAY_ALL} privilege, and the pay rate of the staff member of the appointment or of
+   * any instructor of the class session pays them. The pay part is never given by
+   * {@link AttendanceListByTokenModel}.
+   * An empty string for any other visit.
    *   </dd>
    * 
    *   <dt>string `text_note`</dt>

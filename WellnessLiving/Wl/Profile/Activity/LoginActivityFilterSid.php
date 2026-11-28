@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Profile\Activity;
 /**
  * Manages identifiers of user activity filter.
  *
- * Last ID: 19.
+ * Last ID: 20.
  */
 abstract class LoginActivityFilterSid
 {
@@ -63,6 +63,13 @@ abstract class LoginActivityFilterSid
    * Filter visible gift card transfers logs
    */
   const GIFT_CARD_TRANSFERS = 13;
+
+  /**
+   * Filter visible guest pass logs: sent, revoked, redeemed and expired invitations (WL-94137).
+   *
+   * The purchase of a guest pass purchase option is not here: it is under {@link LoginActivityFilterSid::PURCHASES}.
+   */
+  const GUEST_PASSES = 20;
 
   /**
    * Filter visible gym visit attended logs

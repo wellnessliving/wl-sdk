@@ -35,7 +35,7 @@ abstract class WlSaleSid
   const COUPON = 7;
 
   /**
-   * Enrollments. Classes where flag event is <tt>true</tt>.
+   * Enrollments. Classes where flag event is `true`.
    */
   const ENROLLMENT = 3;
 

@@ -10,28 +10,28 @@ class RsReportFavoriteSid
   /**
    * Saved reports.
    *
-   * <var>rs_report_favorite.i_id</var> contains <var>k_report_save</var>.
+   * `rs_report_favorite.i_id` contains `k_report_save`.
    */
   const SAVE = 2;
 
   /**
    * Saved new generation reports.
    *
-   * <var>rs_report_favorite.i_id</var> contains <var>k_report_save</var>.
+   * `rs_report_favorite.i_id` contains `k_report_save`.
    */
   const SAVE_NEW_GENERATION = 4;
 
   /**
    * System reports.
    *
-   * <var>rs_report_favorite.i_id</var> contains <var>id_report</var>.
+   * `rs_report_favorite.i_id` contains `id_report`.
    */
   const SYSTEM = 1;
 
   /**
    * System new generation reports.
    *
-   * <var>rs_report_favorite.i_id</var>
+   * `rs_report_favorite.i_
    */
   const SYSTEM_NEW_GENERATION = 3;
 }

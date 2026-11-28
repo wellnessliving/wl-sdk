@@ -5,7 +5,7 @@ namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
 /**
  * A list of entry modes.
  *
- * Corresponds to <tt>EntryModeType</tt> enumeration in Direct Connect documentation.
+ * Corresponds to `EntryModeType` enumeration in Direct Connect documentation.
  */
 class EntryModeSid
 {

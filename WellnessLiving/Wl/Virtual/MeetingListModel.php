@@ -49,7 +49,7 @@ class MeetingListModel extends WlModelAbstract
   public $a_meeting_list = [];
 
   /**
-   * <tt>true</tt> if can add FitLIVE licenses, <tt>false</tt> otherwise.
+   * `true` if can add FitLIVE licenses, `false` otherwise.
    *
    * @get result
    * @var bool
@@ -65,7 +65,7 @@ class MeetingListModel extends WlModelAbstract
   public $i_license;
 
   /**
-   * <tt>true</tt> if business use FitLIVE, <tt>false</tt> otherwise.
+   * `true` if business use FitLIVE, `false` otherwise.
    *
    * @get result
    * @var bool

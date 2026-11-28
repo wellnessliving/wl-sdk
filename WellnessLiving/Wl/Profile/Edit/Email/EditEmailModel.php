@@ -55,8 +55,8 @@ class EditEmailModel extends WlModelAbstract
   public $a_user;
 
   /**
-   * Shows, whether client was registered in the business: <tt>true</tt> if user was added to the business,
-   * <tt>false</tt> if staff only received temporary access, because mandatory fields must be specified first.
+   * Shows, whether client was registered in the business: `true` if user was added to the business,
+   * `false` if staff only received temporary access, because mandatory fields must be specified first.
    *
    * @get result
    * @post result
@@ -71,6 +71,18 @@ class EditEmailModel extends WlModelAbstract
    * @var bool
    */
   public $is_backend = true;
+
+  /**
+   * If `true`, the user who has the specified email is a client or a staff member of a business other than
+   * {@link EditEmailModel::$k_business}, `false` - otherwise.
+   *
+   * The password of such a user can not be set when the user is added as a staff member of
+   * {@link EditEmailModel::$k_business}. 
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_business_foreign = false;
 
   /**
    * If `true`, user is already a member of current business, `false` - otherwise.

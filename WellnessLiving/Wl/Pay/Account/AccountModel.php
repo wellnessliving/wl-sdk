@@ -28,12 +28,12 @@ class AccountModel extends WlModelAbstract
    * 
    *   <dt>string|null `k_pay_account`</dt>
    *   <dd>
-   *     ID of payment account.  <tt>null</tt> if this is a user account based on system payment method.
+   *     ID of payment account.  `null` if this is a user account based on system payment method.
    *   </dd>
    * 
    *   <dt>string|null `k_pay_method`</dt>
    *   <dd>
-   *     ID of custom payment method. <tt>null</tt> if this is a user account based on system payment method. 
+   *     ID of custom payment method. `null` if this is a user account based on system payment method. 
    *   </dd>
    * 
    *   <dt>string `m_pending`</dt>
@@ -43,7 +43,7 @@ class AccountModel extends WlModelAbstract
    *   <dd>Account balance.</dd>
    * 
    *   <dt>string|null `s_method`</dt>
-   *   <dd>Name of a custom payment method. <tt>null</tt> if this is a user account based on system payment method.</dd>
+   *   <dd>Name of a custom payment method. `null` if this is a user account based on system payment method.</dd>
    * </dl>
    * @get result
    * @var array

@@ -42,7 +42,7 @@ abstract class RsEmlMailchimpFieldSystemSid
   /**
    * Member ID.
    *
-   * Stored in <tt>rs_login_member.s_member</tt>.
+   * Stored in `rs_login_member.s_member`.
    */
   const MEMBER = 1;
 

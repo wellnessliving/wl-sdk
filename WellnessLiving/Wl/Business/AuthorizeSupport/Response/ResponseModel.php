@@ -19,7 +19,7 @@ class ResponseModel extends WlModelAbstract
 {
   /**
    * Determines whether the user will be granted access or if access will be revoked.
-   * If <tt>true</tt> - then grant access; If <tt>false</tt> - then revoke access.
+   * If `true` - then grant access; If `false` - then revoke access.
    * Revoking access is a scheduled task set to be run within the next 15 minutes.
    *
    * @get get

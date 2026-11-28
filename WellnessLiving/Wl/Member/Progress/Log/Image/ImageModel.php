@@ -77,7 +77,7 @@ class ImageModel extends WlModelAbstract
   /**
    * Local date of the progress picture.
    *
-   * <tt>null</tt> if not initialized yet.
+   * `null` if not initialized yet.
    *
    * @delete get
    * @get get
@@ -101,7 +101,7 @@ class ImageModel extends WlModelAbstract
   /**
    * Save image command.
    *
-   * <tt>null</tt> if not initialized yet.
+   * `null` if not initialized yet.
    *
    * @post post
    * @var string|null
@@ -111,7 +111,7 @@ class ImageModel extends WlModelAbstract
   /**
    * User key.
    *
-   * <tt>null</tt> if not initialized yet.
+   * `null` if not initialized yet.
    *
    * @delete get
    * @get get

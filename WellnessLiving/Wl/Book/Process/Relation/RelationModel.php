@@ -90,7 +90,7 @@ class RelationModel extends WlModelAbstract
   public $is_credit_card_check = true;
 
   /**
-   * `true` - the new relative uses the email from <var>uid_from</var>.
+   * `true` - the new relative uses the email from `uid_from`.
    *
    * `false` - the new relative has their own email.
    *
@@ -102,7 +102,7 @@ class RelationModel extends WlModelAbstract
   /**
    * `true` - the new relative pays for themselves.
    *
-   * `false` - <var>uid_from</var> pays for the new relative.
+   * `false` - `uid_from` pays for the new relative.
    *
    * @post post
    * @var bool
@@ -110,7 +110,7 @@ class RelationModel extends WlModelAbstract
   public $is_pay_self = false;
 
   /**
-   * The business where <var>uid_from</var> creates the new relative.
+   * The business where `uid_from` creates the new relative.
    *
    * @get get
    * @post get

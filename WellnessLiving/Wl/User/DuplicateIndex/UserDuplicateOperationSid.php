@@ -8,17 +8,17 @@ namespace WellnessLiving\Wl\User\DuplicateIndex;
 class UserDuplicateOperationSid
 {
   /**
-   * User field contains <tt>n</tt> similar symbols.
+   * User field contains `n` similar symbols.
    */
   const CONTAIN = 1;
 
   /**
-   * User field ends with <tt>n</tt> similar symbols.
+   * User field ends with `n` similar symbols.
    */
   const END = 2;
 
   /**
-   * User field starts with <tt>n</tt> similar symbols.
+   * User field starts with `n` similar symbols.
    */
   const START = 3;
 }

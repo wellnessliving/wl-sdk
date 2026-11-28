@@ -72,7 +72,7 @@ class FieldModel extends WlModelAbstract
   public $is_active;
 
   /**
-   * Whether this field is public. If this field is set to <tt>false</tt>, this field is not visible to clients.
+   * Whether this field is public. If this field is set to `false`, this field is not visible to clients.
    *
    * @get result
    * @post post
@@ -120,7 +120,7 @@ class FieldModel extends WlModelAbstract
    * Field title.
    * Only titles of the custom progress fields can be changed.
    *
-   * <tt>null</tt> If default title should be used.
+   * `null` If default title should be used.
    *
    * @get result
    * @post post,result

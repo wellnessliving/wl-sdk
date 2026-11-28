@@ -9,7 +9,7 @@ use WellnessLiving\Wl\Resource\ResourceCategoryEnum;
 /**
  * Asset list by business.
  *
- * @method WlModelRequest get() Returns assets list in the business.  Returns all assets if <tt>$id_category</tt> is not specified or only certain category assets. Includes   main information about assets.
+ * @method WlModelRequest get() Returns assets list in the business.  Returns all assets if `$id_category` is not specified or only certain category assets. Includes   main information about assets.
  */
 class ListModel extends WlModelAbstract
 {
@@ -20,7 +20,7 @@ class ListModel extends WlModelAbstract
    *   <dt>bool `hide_application`</dt>
    *   <dd>
    *     Whether resource will be hidden in the White Label mobile application.
-   *  <tt>true</tt> means that resource will not be displayed, <tt>false</tt> otherwise.
+   *  `true` means that resource will not be displayed, `false` otherwise.
    *   </dd>
    * 
    *   <dt>bool `is_active`</dt>
@@ -31,7 +31,7 @@ class ListModel extends WlModelAbstract
    * 
    *   <dt>string `k_city`</dt>
    *   <dd>Key of the city for off-site locations.}.
-   * <tt>null</tt> if the resource is not an off-site location.</dd>
+   * `null` if the resource is not an off-site location.</dd>
    * 
    *   <dt>string `k_resource`</dt>
    *   <dd>Resource key.</dd>
@@ -86,7 +86,7 @@ class ListModel extends WlModelAbstract
 
   /**
    * Whether to return franchisee-created resources (if business is franchisor).
-   * <tt>true</tt> to include franchisee-created resources.
+   * `true` to include franchisee-created resources.
    *
    * @get get
    * @var bool

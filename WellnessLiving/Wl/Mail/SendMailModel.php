@@ -214,8 +214,8 @@ class SendMailModel extends WlModelAbstract
    * <dl>
    *   <dt>array `a_change`</dt>
    *   <dd>
-   *     Array of changes. Keys are names of changed fields (<tt>s_service</tt>, <tt>s_price</tt>, <tt>s_describe</tt>,
-   * <tt>s_special</tt>, <tt>i_capacity</tt>), values are the descriptions of changes:
+   *     Array of changes. Keys are names of changed fields (`s_service`, `s_price`, `s_describe`,
+   * `s_special`, `i_capacity`), values are the descriptions of changes:
    *     <dl>
    *       <dt>string `field`</dt>
    *       <dd>Title of the changed field.</dd>
@@ -228,12 +228,12 @@ class SendMailModel extends WlModelAbstract
    * 
    *       <dt>mixed `new`</dt>
    *       <dd>
-   *         New value. For the price it is an array with keys <tt>i_price</tt>, <tt>k_currency</tt>,
-   * <tt>m_offline_max</tt> and <tt>m_offline_min</tt>.
+   *         New value. For the price it is an array with keys `i_price`, `k_currency`,
+   * `m_offline_max` and `m_offline_min`.
    *       </dd>
    * 
    *       <dt>mixed `old`</dt>
-   *       <dd>Old value. It has the same format as <var>new</var>.</dd>
+   *       <dd>Old value. It has the same format as `new`.</dd>
    * 
    *       <dt>string `s_field`</dt>
    *       <dd>Name of the changed field.</dd>
@@ -1552,6 +1552,24 @@ class SendMailModel extends WlModelAbstract
    *   </dd>
    * </dl>
    * 
+   * book-remind-service-list-user (id_mail 234):
+   * <dl>
+   *   <dt>bool `is_secondary`</dt>
+   *   <dd>
+   *     `true` if the mail goes to a secondary address of the client: the buttons are disabled, as in the single
+   * reminder.
+   *   </dd>
+   * 
+   *   <dt>string `k_business`</dt>
+   *   <dd>Business key. </dd>
+   * 
+   *   <dt>string[] `a_visit_list`</dt>
+   *   <dd>
+   *     Keys of the visits of the client on one day, the earliest first.
+   * 
+   *   </dd>
+   * </dl>
+   * 
    * book-remind-service-staff (id_mail 27):
    * <dl>
    *   <dt>string `k_business`</dt>
@@ -1709,13 +1727,13 @@ class SendMailModel extends WlModelAbstract
    *   <dd>Date and time of the visit in GMT.</dd>
    * 
    *   <dt>string `k_appointment`</dt>
-   *   <dd>Appointment identifier, <tt>0</tt> if this is a class visit.</dd>
+   *   <dd>Appointment identifier, `0` if this is a class visit.</dd>
    * 
    *   <dt>string `k_business`</dt>
    *   <dd>Business key.</dd>
    * 
    *   <dt>string `k_class_period`</dt>
-   *   <dd>Class Period ID, <tt>0</tt> if this is a appointment visit.</dd>
+   *   <dd>Class Period ID, `0` if this is a appointment visit.</dd>
    * 
    *   <dt>string `k_location`</dt>
    *   <dd>Location key.</dd>
@@ -2697,7 +2715,7 @@ class SendMailModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>string|null `dl_end`</dt>
-   *   <dd>End date of range to cancel sessions. <tt>null</tt> when cancelation is ongoing.</dd>
+   *   <dd>End date of range to cancel sessions. `null` when cancelation is ongoing.</dd>
    * 
    *   <dt>string `dl_start`</dt>
    *   <dd>Start date of range to cancel sessions.</dd>
@@ -3219,7 +3237,7 @@ class SendMailModel extends WlModelAbstract
    *   <dt>string|null `k_location`</dt>
    *   <dd>
    *     Key of location. 
-   * <tt>null</tt> if form of lead not contains field with location
+   * `null` if form of lead not contains field with location
    *   </dd>
    * 
    *   <dt>string `k_skin`</dt>
@@ -3610,8 +3628,8 @@ class SendMailModel extends WlModelAbstract
    * 
    *   <dt>string `uid_money`</dt>
    *   <dd>
-   *     Money owner of the account debit. Used together with <var>k_login_promotion</var> or
-   * <var>k_pay_installment</var>: the email is sent to this user. If not set, the email is sent to the payer of
+   *     Money owner of the account debit. Used together with `k_login_promotion` or
+   * `k_pay_installment`: the email is sent to this user. If not set, the email is sent to the payer of
    * the purchase option.
    *   </dd>
    * </dl>
@@ -3938,7 +3956,7 @@ class SendMailModel extends WlModelAbstract
    *   <dd>Name of the studio.</dd>
    * 
    *   <dt>string `text_date_due`</dt>
-   *   <dd>The response deadline of the dispute, in the time zone of the business. Empty if there is none.</dd>
+   *   <dd>The response deadline, in the time zone of the business with its name, and in UTC. Empty if none.</dd>
    * 
    *   <dt>string `url_transaction`</dt>
    *   <dd>Address of the page of the disputed transaction for the staff. Empty if the transaction is not found.</dd>
@@ -4120,7 +4138,7 @@ class SendMailModel extends WlModelAbstract
    *   <dt>string `k_mail_pattern_live`</dt>
    *   <dd>
    *     Customized live mail pattern key. 
-   * Empty or <tt>null</tt> when no live mail pattern is used.
+   * Empty or `null` when no live mail pattern is used.
    *   </dd>
    * 
    *   <dt>string `uid`</dt>
@@ -4200,13 +4218,13 @@ class SendMailModel extends WlModelAbstract
    * 
    *   <dt>string `k_login_promotion`</dt>
    *   <dd>
-   *     ID of the purchased membership. If <var>k_pay_installment</var> not specified
+   *     ID of the purchased membership. If `k_pay_installment` not specified
    * then this field is required otherwise is should not be specified.
    *   </dd>
    * 
    *   <dt>string `k_pay_installment`</dt>
    *   <dd>
-   *     ID of an installment plan to charge for. If <var>k_login_promotion</var> not specified
+   *     ID of an installment plan to charge for. If `k_login_promotion` not specified
    * then this field is required otherwise is should not be specified.
    *   </dd>
    * 
@@ -4333,7 +4351,7 @@ class SendMailModel extends WlModelAbstract
    * promotion-receipt (id_mail 136):
    * <dl>
    *   <dt>bool `is_send_force`</dt>
-   *   <dd><tt>true</tt> if mail should be sent even if this pattern is disabled on the mails page.</dd>
+   *   <dd>`true` if mail should be sent even if this pattern is disabled on the mails page.</dd>
    * 
    *   <dt>string `k_business`</dt>
    *   <dd>Business key.</dd>
@@ -4751,6 +4769,18 @@ class SendMailModel extends WlModelAbstract
    * 
    *   <dt>string `k_task`</dt>
    *   <dd>Task ID.</dd>
+   * </dl>
+   * 
+   * task-remind (id_mail 233):
+   * <dl>
+   *   <dt>string `k_staff`</dt>
+   *   <dd>Key of the staff member assigned to the task. </dd>
+   * 
+   *   <dt>string `k_task`</dt>
+   *   <dd>Key of the task. </dd>
+   * 
+   *   <dt>string `k_business`</dt>
+   *   <dd>Key of the business of the request. If it is given, it must be the business of the task.</dd>
    * </dl>
    * 
    * term-copy (id_mail 99):

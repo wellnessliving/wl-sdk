@@ -34,7 +34,7 @@ class ConvertModel extends WlModelAbstract
    *   <dd>One of {@link WlProgramSid} constants.</dd>
    * 
    *   <dt>bool `is_select`</dt>
-   *   <dd>If <tt>true</tt>, the promotion is related to the service. Otherwise, this will be <tt>false</tt>.</dd>
+   *   <dd>If `true`, the promotion is related to the service. Otherwise, this will be `false`.</dd>
    * </dl>
    * @get result
    * @var array[]

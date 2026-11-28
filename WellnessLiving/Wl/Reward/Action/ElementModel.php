@@ -32,7 +32,7 @@ class ElementModel extends WlModelAbstract
   public $id_reward_score;
 
   /**
-   * <tt>true</tt> if user has requested points for action accomplishment, <tt>false</tt> otherwise.
+   * `true` if user has requested points for action accomplishment, `false` otherwise.
    *
    * @get result
    * @var bool

@@ -84,7 +84,7 @@ class LoadModel extends WlModelAbstract
   public $a_work = [];
 
   /**
-   * <tt>true</tt> if staff member has been clocked in; <tt>false</tt> if clocked out.
+   * `true` if staff member has been clocked in; `false` if clocked out.
    *
    * @put result
    * @var bool

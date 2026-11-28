@@ -23,7 +23,7 @@ abstract class RsPurchaseStatusSid
   /**
    * The purchase is being created, and not saved in the database yet.
    *
-   * Setting a status different from <tt>CREATE</tt> blocks a purchase from modifications.
+   * Setting a status different from `CREATE` blocks a purchase from modifications.
    *
    * New purchases are always created in this status.
    */

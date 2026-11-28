@@ -23,7 +23,7 @@ class VirtualScheduleModel extends WlModelAbstract
   /**
    * Number of seconds after which need to repeat request.
    *
-   * <tt>null</tt> if request should not be repeated.
+   * `null` if request should not be repeated.
    *
    * @post result
    * @var int|null

@@ -68,9 +68,9 @@ class QueryModel extends WlModelAbstract
    *   <dd>
    *     Whether this field is used for export.
    * 
-   * <tt>true</tt> if this field is used for export.
+   * `true` if this field is used for export.
    * 
-   * <tt>false</tt> if this field is only used for rendering of the report.
+   * `false` if this field is only used for rendering of the report.
    * 
    * 
    *   </dd>
@@ -165,7 +165,7 @@ class QueryModel extends WlModelAbstract
    * 
    * `null` if no additional formatting should be performed during export.
    * 
-   * See <tt>namespace.Wl/Report/Generator/doc/report-export-format.md</tt> for details.
+   * See `namespace.Wl/Report/Generator/doc/report-export-format.md` for details.
    *   </dd>
    * 
    *   <dt>string `s_name`</dt>
@@ -433,16 +433,16 @@ class QueryModel extends WlModelAbstract
    * To sort by a report field, just specify name of that field.
    *
    * To sort by a cell field, specify name of a report field and name of the cell field.
-   * Separate with a dot. For example: <tt>o_account.m_amount</tt>.
+   * Separate with a dot. For example: `o_account.m_amount`.
    *
-   * Example value: <tt>s_first,+s_last,-o_account.m_amount,o_address</tt>.
+   * Example value: `s_first,+s_last,-o_account.m_amount,o_address`.
    *
    * Means the following:
    *
-   * * sort by <tt>s_first</tt> in ascending order (which is the default).
-   * * sort by <tt>s_last</tt> in ascending order (which is specified explicitly).
-   * * sort by <tt>m_amount</tt> field of <tt>o_account</tt> cell in descending order.
-   * * sort by default field (i.e. the one marked with &#64;`sort` tag) of <tt>o_address</tt> cell in ascending order.
+   * * sort by `s_first` in ascending order (which is the default).
+   * * sort by `s_last` in ascending order (which is specified explicitly).
+   * * sort by `m_amount` field of `o_account` cell in descending order.
+   * * sort by default field (i.e. the one marked with &#64;`sort` tag) of `o_address` cell in ascending order.
    *
    * Note that you may not sort by fields that are marked with &#64;`store-no` tag.
    *
@@ -454,7 +454,7 @@ class QueryModel extends WlModelAbstract
   /**
    * An SQL query that should be executed on report table.
    *
-   * See <tt>namespace.Wl/Report/Generator/doc/report-query-sql.md</tt> for details.
+   * See `namespace.Wl/Report/Generator/doc/report-query-sql.md` for details.
    *
    * Empty string to select all columns of the report table.
    *

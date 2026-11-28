@@ -30,8 +30,8 @@ class EventEnrollmentModel extends WlModelAbstract
    * <dl>
    *   <dt>bool `is_enrolled_full`</dt>
    *   <dd>
-   *     <tt>true</tt> if the client has a block event enrollment record set for this class
-   *   (booked the whole event); <tt>false</tt> otherwise.
+   *     `true` if the client has a block event enrollment record set for this class
+   *   (booked the whole event); `false` otherwise.
    *   </dd>
    * 
    *   <dt>string `uid`</dt>

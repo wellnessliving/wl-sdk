@@ -13,7 +13,7 @@ use WellnessLiving\WlModelRequest;
  * code is changed or removed from the billing code list later. Every added and every removed code is logged.
  *
  * @method WlModelRequest get() Returns the billing codes applied to a visit and the history of their changes.  A staff member who can not assign billing codes gets the custom codes only, without the diagnostic codes and without the history. The answer carries the version of the codes, which must be posted back to change them, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$s_code_version}.
- * @method WlModelRequest post() Applies billing codes to a visit.  The given list replaces the codes of the visit as a whole. A code the visit has already keeps the type and the description it was applied with. A new code is looked up in the billing code list of the business first, then among the ICD-10-CM diagnostic codes if the business has turned them on. A code found nowhere is a temporary code for this visit only: it requires the access to create temporary codes, and it is not added to the billing code list. Every added and every removed code is logged with the reason and, if a signature is required, the signature.  The version of the codes the list is made from is posted together with the list: if another staff member has changed the codes in the meantime, the post is rejected with the error `code-version-outdated` instead of overwriting that change, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$s_code_version}.
+ * @method WlModelRequest post() Applies billing codes to a visit.  The given list replaces the codes of the visit as a whole. A code the visit has already keeps the type and the description it was applied with. A new code is looked up in the billing code list of the business first, then among the ICD-10-CM diagnostic codes if the business has turned them on. A code found nowhere is a temporary code for this visit only: it requires the access to create temporary codes, and it is not added to the billing code list. Every added and every removed code is logged with the reason and, if a signature is required, the signature.  The version of the codes the list is made from is posted together with the list: if another staff member has changed the codes in the meantime, the post is rejected with the error `code-version-outdated` instead of overwriting that change, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$s_code_version}.  While the business has the diagnostic codes turned off, a post that adds an ICD-10-CM diagnostic code the visit does not have yet is rejected with the error `visit-icd-disabled` and nothing is saved, see {@link \Wl\Visit\Billing\Code\VisitBillingCodeAssignApi::$a_text_code}. The diagnostic codes the visit already has may stay in the list.
  */
 class VisitBillingCodeAssignModel extends WlModelAbstract
 {
@@ -52,6 +52,12 @@ class VisitBillingCodeAssignModel extends WlModelAbstract
    *   <dt>string `dtu_change`</dt>
    *   <dd>Date and time of the change in UTC.</dd>
    * 
+   *   <dt>bool `is_staff_delete`</dt>
+   *   <dd>
+   *     `true` when the user who made the change was deleted. `false` for the codes applied by default, for a void,
+   * and when `uid_staff` is set.
+   *   </dd>
+   * 
    *   <dt>string `text_log`</dt>
    *   <dd>What changed.</dd>
    * 
@@ -66,8 +72,8 @@ class VisitBillingCodeAssignModel extends WlModelAbstract
    * 
    *   <dt>string|null `uid_staff`</dt>
    *   <dd>
-   *     Key of the staff member who made the change. `null` if the user is deleted, for the codes applied by
-   * default, and for a void made not by a user.
+   *     Key of the staff member who made the change. `null` for the codes applied by default, for a void not made by
+   * a user, and when the user was deleted (see `is_staff_delete`).
    * 
    *   </dd>
    * </dl>
@@ -84,6 +90,10 @@ class VisitBillingCodeAssignModel extends WlModelAbstract
    * has turned them on, or a temporary code for this visit only. A temporary code requires the access to create
    * temporary codes. The case of a value does not matter. The codes the visit has are returned in
    * {@link VisitBillingCodeAssignModel::$a_code}.
+   *
+   * While the business has the diagnostic codes turned off, a post that adds an ICD-10-CM diagnostic code the visit
+   * does not have yet is rejected with the error `visit-icd-disabled`, and nothing of the post is saved. The
+   * diagnostic codes the visit already has may stay in the list.
    *
    * @post post
    * @var string[]
@@ -156,6 +166,15 @@ class VisitBillingCodeAssignModel extends WlModelAbstract
   public $is_signature = false;
 
   /**
+   * `true` when the diagnostic codes of the visit are locked and the user who signed them was deleted, so
+   * {@link VisitBillingCodeAssignModel::$uid_staff_lock} is `null`; `false` otherwise.
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_staff_lock_delete = false;
+
+  /**
    * `true` if the business has the diagnostic codes turned on, `false` otherwise.
    *
    * @get result
@@ -224,8 +243,9 @@ class VisitBillingCodeAssignModel extends WlModelAbstract
    * Full name of the staff member who signed and locked the diagnostic codes of the visit, as it is at the moment
    * of the request.
    *
-   * `null` when the diagnostic codes are not locked or when the user is deleted; the lock itself stays, so the
-   * diagnostic codes are kept frozen.
+   * `null` when the diagnostic codes are not locked. An empty string when the user who signed was deleted, see
+   * {@link VisitBillingCodeAssignModel::$is_staff_lock_delete}, or is not a staff member of the business; the lock
+   * itself stays, so the diagnostic codes are kept frozen.
    *
    * @get result
    * @var string|null
@@ -235,7 +255,8 @@ class VisitBillingCodeAssignModel extends WlModelAbstract
   /**
    * Key of the staff member who signed and locked the diagnostic codes of the visit.
    *
-   * `null` when the diagnostic codes are not locked or when the user is deleted.
+   * `null` when the diagnostic codes are not locked, or when the user who signed was deleted, see
+   * {@link VisitBillingCodeAssignModel::$is_staff_lock_delete}.
    *
    * @get result
    * @var string|null

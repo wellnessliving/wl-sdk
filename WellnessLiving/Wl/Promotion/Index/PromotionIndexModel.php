@@ -141,10 +141,10 @@ class PromotionIndexModel extends WlModelAbstract
    * The values are:
    *     <dl>
    *       <dt>int `i_limit`</dt>
-   *       <dd>The quantity of sessions every <var>i_period</var>.</dd>
+   *       <dd>The quantity of sessions every `i_period`.</dd>
    * 
    *       <dt>int `i_period`</dt>
-   *       <dd>The duration of the time period. This depends on a key of <var>a_visit_limit</var> array.</dd>
+   *       <dd>The duration of the time period. This depends on a key of `a_visit_limit` array.</dd>
    * 
    *       <dt>int `i_roll_over_cap`</dt>
    *       <dd>The limit number of rollover sessions.</dd>
@@ -154,7 +154,7 @@ class PromotionIndexModel extends WlModelAbstract
    * 
    *       <dt>int `id_roll_over_expire`</dt>
    *       <dd>
-   *         The type of <var>i_roll_over_expire</var>.
+   *         The type of `i_roll_over_expire`.
    * One of {@link ADurationSid} contantant.
    * This can only be: <ul>
    *     <li>{@link ADurationSid::DAY}</li>
@@ -204,7 +204,7 @@ class PromotionIndexModel extends WlModelAbstract
    * 
    *   <dt>int `i_limit_duration`</dt>
    *   <dd>
-   *     The maximum number of minutes or hours depending on <var>id_limit_duration</var> that the current promotion can be used in.
+   *     The maximum number of minutes or hours depending on `id_limit_duration` that the current promotion can be used in.
    *   </dd>
    * 
    *   <dt>int `i_payment_period`</dt>
@@ -212,7 +212,7 @@ class PromotionIndexModel extends WlModelAbstract
    * 
    *   <dt>int `id_limit_duration`</dt>
    *   <dd>
-   *     The type of <var>i_limit_duration</var>.
+   *     The type of `i_limit_duration`.
    * One of {@link ADurationSid} contantant.
    * This can only be: <ul>
    *     <li>{@link ADurationSid::MINUTE}</li>
@@ -237,21 +237,21 @@ class PromotionIndexModel extends WlModelAbstract
    * 
    *   <dt>int `id_program`</dt>
    *   <dd>
-   *     The type of the Purchase Option. The <var>id_program</var> relates to only one <var>id_program_type</var> and one
-   * <var>id_program_category</var>.
+   *     The type of the Purchase Option. The `id_program` relates to only one `id_program_type` and one
+   * `id_program_category`.
    * See more information here: {@link WlProgramSid}.
    *   </dd>
    * 
    *   <dt>int `id_program_category`</dt>
    *   <dd>
-   *     The category of the program for promotions. The <var>id_program_category</var> relates to more than one
-   * <var>id_program</var>.
+   *     The category of the program for promotions. The `id_program_category` relates to more than one
+   * `id_program`.
    * See more information here: {@link WlProgramCategorySid}.
    *   </dd>
    * 
    *   <dt>int `id_program_type`</dt>
    *   <dd>
-   *     The ID of the promotion program type. The <var>id_program_type</var> relates to more than one <var>id_program</var>.
+   *     The ID of the promotion program type. The `id_program_type` relates to more than one `id_program`.
    * See more information here: {@link WlProgramTypeSid}.
    *   </dd>
    * 
@@ -277,7 +277,7 @@ class PromotionIndexModel extends WlModelAbstract
    *   <dd>The description.</dd>
    * 
    *   <dt>string `text_program`</dt>
-   *   <dd>The localized promotion program name corresponding to the value of <var>id_program</var>.</dd>
+   *   <dd>The localized promotion program name corresponding to the value of `id_program`.</dd>
    * 
    *   <dt>string `text_title`</dt>
    *   <dd>The title.</dd>

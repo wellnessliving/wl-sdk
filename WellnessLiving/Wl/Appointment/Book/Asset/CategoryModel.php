@@ -17,9 +17,7 @@ class CategoryModel extends WlModelAbstract
    *
    * <dl>
    *   <dt>bool `hide_application`</dt>
-   *   <dd>
-   *     <tt>true</tt> - all resources are hidden in this category for White Label mobile application. <tt>false</tt> - otherwise.
-   *   </dd>
+   *   <dd>`true` - all resources are hidden in this category for White Label mobile application. `false` - otherwise.</dd>
    * 
    *   <dt>string|null `k_resource_layout`</dt>
    *   <dd>Layout key of the category at the location. `null` if the category has no layout.</dd>

@@ -238,7 +238,7 @@ class PurchaseItemListModel extends WlModelAbstract
   /**
    * Surcharge amount.
    *
-   * <tt>null</tt> - if purchase is made without surcharge and not is web.
+   * `null` - if purchase is made without surcharge and not is web.
    *
    * @get result
    * @var string|null

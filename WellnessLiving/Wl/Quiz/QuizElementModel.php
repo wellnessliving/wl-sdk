@@ -438,7 +438,7 @@ class QuizElementModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>bool `is_delete_custom_markup_image`</dt>
-   *   <dd><tt> true </tt> if custom markup image is to be deleted <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if custom markup image is to be deleted `false` otherwise.</dd>
    * 
    *   <dt>bool `is_require`</dt>
    *
@@ -1295,6 +1295,36 @@ class QuizElementModel extends WlModelAbstract
    *   <dt>bool `is_notify_client`</dt>
    *   <dd>Whether email notification should be sent to client after quiz submitted.</dd>
    * 
+   *   <dt>bool|null `is_notify_custom`</dt>
+   *   <dd>
+   *     Whether the custom confirmation of the form is turned on: it is sent instead of the global form submission
+   * notification.
+   * 
+   * `null` if it was not sent: the stored state is then not changed. Never set for the forms of the main business
+   * (`0`), which have no custom confirmation.
+   *   </dd>
+   * 
+   *   <dt>bool|null `is_notify_custom_mail`</dt>
+   *   <dd>
+   *     Whether the email of the custom confirmation is activated.
+   * 
+   * `null` if it was not sent: the stored state is then not changed.
+   *   </dd>
+   * 
+   *   <dt>bool|null `is_notify_custom_push`</dt>
+   *   <dd>
+   *     Whether the push notification of the custom confirmation is activated.
+   * 
+   * `null` if it was not sent: the stored state is then not changed.
+   *   </dd>
+   * 
+   *   <dt>bool|null `is_notify_custom_sms`</dt>
+   *   <dd>
+   *     Whether the SMS of the custom confirmation is activated.
+   * 
+   * `null` if it was not sent: the stored state is then not changed.
+   *   </dd>
+   * 
    *   <dt>bool `is_notify_staff`</dt>
    *   <dd>Whether email notification should be sent to staff members after quiz is submitted.</dd>
    * 
@@ -1457,7 +1487,7 @@ class QuizElementModel extends WlModelAbstract
    *   <dd>The ID of the purchase item. One of the {@link WlPurchaseItemSid} constants.</dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>The item key. This depends on <var>id_purchase_item</var> of this array.</dd>
+   *   <dd>The item key. This depends on `id_purchase_item` of this array.</dd>
    * </dl>
    * 
    * <dl>

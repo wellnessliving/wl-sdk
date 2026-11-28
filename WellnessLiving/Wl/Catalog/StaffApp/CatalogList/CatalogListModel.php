@@ -93,8 +93,8 @@ class CatalogListModel extends WlModelAbstract
    * 
    *   <dt>bool `is_visit`</dt>
    *   <dd>
-   *     This will be <tt>true</tt> if this Purchase Option is suitable to pay for the visit {@link CatalogListModel::$k_visit}.
-   * Otherwise, this will be <tt>false</tt>.
+   *     This will be `true` if this Purchase Option is suitable to pay for the visit {@link CatalogListModel::$k_visit}.
+   * Otherwise, this will be `false`.
    * If {@link CatalogListModel::$k_visit} is empty, this will always be `false`.
    *   </dd>
    * 

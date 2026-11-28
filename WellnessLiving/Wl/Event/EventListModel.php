@@ -156,10 +156,10 @@ class EventListModel extends WlModelAbstract
    *         Information about event repeating.
    *         <dl>
    *           <dt>int `i_repeat`</dt>
-   *           <dd>Count of the periods which are specified in <var>id_repeat</var>.</dd>
+   *           <dd>Count of the periods which are specified in `id_repeat`.</dd>
    * 
    *           <dt>int `id_repeat`</dt>
-   *           <dd>Measuring unit of <var>i_repeat</var> (week, month, year) from {@link ADurationSid}.</dd>
+   *           <dd>Measuring unit of `i_repeat` (week, month, year) from {@link ADurationSid}.</dd>
    *         </dl>
    *       </dd>
    * 
@@ -198,10 +198,10 @@ class EventListModel extends WlModelAbstract
    *       </dd>
    * 
    *       <dt>string `dl_end`</dt>
-   *       <dd>End date of the schedule in <tt>MySql</tt> format.</dd>
+   *       <dd>End date of the schedule in `MySql` format.</dd>
    * 
    *       <dt>string `dl_start`</dt>
-   *       <dd>Start date of the schedule in <tt>MySql</tt> format.</dd>
+   *       <dd>Start date of the schedule in `MySql` format.</dd>
    * 
    *       <dt>bool `is_day`</dt>
    *       <dd>Whether this is a single day schedule (start and end dates of the schedule are the same).</dd>
@@ -219,6 +219,31 @@ class EventListModel extends WlModelAbstract
    * 
    * Empty string, if no off-site location is used.
    * `null` if field is not loaded.
+   *       </dd>
+   * 
+   *       <dt>string `s_time_end`</dt>
+   *       <dd>
+   *         End time of the scheduled sessions in `MySql` time format (`HH:MM:SS`).
+   * 
+   * It is in the same time zone as {@link \Wl\Event\EventListItemScheduleEntity::$text_time}: the time zone of the location,
+   * or the time zone of the profile of the client when the business lets clients choose a time zone in the profile
+   * and {@link EventListModel::$uid} is passed.
+   * 
+   * It is the start time plus the duration of the session, so it is earlier than
+   *
+   * 
+   * 
+   *       </dd>
+   * 
+   *       <dt>string `s_time_start`</dt>
+   *       <dd>
+   *         Start time of the scheduled sessions in `MySql` time format (`HH:MM:SS`).
+   * 
+   * It is in the same time zone as {@link \Wl\Event\EventListItemScheduleEntity::$text_time}: the time zone of the location,
+   * or the time zone of the profile of the client when the business lets clients choose a time zone in the profile
+   * and {@link EventListModel::$uid} is passed.
+   * 
+   * 
    *       </dd>
    * 
    *       <dt>string `s_timezone_location`</dt>
@@ -354,7 +379,7 @@ class EventListModel extends WlModelAbstract
    * 
    *   <dt>string|null `dl_early`</dt>
    *   <dd>
-   *     The last date when the early bird price is applied, in <tt>MySql</tt> date format. `null` if the event has
+   *     The last date when the early bird price is applied, in `MySql` date format. `null` if the event has
    * no early bird.
    * 
    * The early bird price applies while the current date in the timezone of the location of the session
@@ -365,13 +390,13 @@ class EventListModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>string `dl_end`</dt>
-   *   <dd>End date of the scheduled session in <tt>MySql</tt> format.</dd>
+   *   <dd>End date of the scheduled session in `MySql` format.</dd>
    * 
    *   <dt>string `dl_session`</dt>
    *   <dd>Local date of the closest session of the event.</dd>
    * 
    *   <dt>string `dl_start`</dt>
-   *   <dd>Start date of the scheduled sessions in <tt>MySql</tt> format.</dd>
+   *   <dd>Start date of the scheduled sessions in `MySql` format.</dd>
    * 
    *   <dt>string `dtu_session`</dt>
    *   <dd>Date of the closest session of the event.</dd>
@@ -448,8 +473,8 @@ class EventListModel extends WlModelAbstract
    * Depending on current backend/fronted status.
    * 
    * 
-   * <tt>true</tt> - booking single sessions are not allowed.
-   * <tt>false</tt> - booking single sessions are allowed.
+   * `true` - booking single sessions are not allowed.
+   * `false` - booking single sessions are allowed.
    *   </dd>
    * 
    *   <dt>bool `is_book_for_guest`</dt>
@@ -638,7 +663,7 @@ class EventListModel extends WlModelAbstract
   /**
    * The end date of the range from which a list of events should be retrieved.
    *
-   * <tt>null</tt> if the range has no end date.
+   * `null` if the range has no end date.
    *
    * @get get
    * @var string|null
@@ -648,7 +673,7 @@ class EventListModel extends WlModelAbstract
   /**
    * The start date of the range from which a list of events should be retrieved.
    *
-   * <tt>null</tt> if the range has no start date.
+   * `null` if the range has no start date.
    *
    * @get get
    * @var string|null
@@ -697,8 +722,8 @@ class EventListModel extends WlModelAbstract
   /**
    * Determines whether you need to retrieve a list of event sessions regardless of the tab specified in {@link EventListModel::$k_class_tab}.
    *
-   * * <tt>true</tt> - retrieves a list regardless of the specified tab.
-   * * <tt>false</tt> - retrieves a list only for the specific tab.
+   * * `true` - retrieves a list regardless of the specified tab.
+   * * `false` - retrieves a list only for the specific tab.
    *
    * @get get
    * @var bool
@@ -731,7 +756,7 @@ class EventListModel extends WlModelAbstract
    *
    * Will be ignored in next cases:
    * * {@link EventListModel::$k_skin} specified.
-   * * {@link EventListModel::$is_tab_all} is <tt>true</tt>.
+   * * {@link EventListModel::$is_tab_all} is `true`.
    *
    * @get get
    * @var string

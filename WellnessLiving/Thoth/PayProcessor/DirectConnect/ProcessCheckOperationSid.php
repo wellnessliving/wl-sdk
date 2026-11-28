@@ -3,9 +3,9 @@
 namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
 
 /**
- * A list of operations for <tt>ProcessCheck</tt> method.
+ * A list of operations for `ProcessCheck` method.
  *
- * Corresponds to <tt>CheckTransType</tt> enumeration in API documentation.
+ * Corresponds to `CheckTransType` enumeration in API documentation.
  *
  * Values of constants are similar to values of {@link TransactionTypeSid} unintentionally. Just a copy-paste.
  * But be careful to not to mess things up - these lists are different.

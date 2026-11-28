@@ -24,7 +24,7 @@ class LoginTypeModel extends WlModelAbstract
    * 
    *   <dt>bool `is_member`</dt>
    *   <dd>
-   *     Deprecated Use <var>id_client_type</var> instead.
+   *     Deprecated Use `id_client_type` instead.
    * It will be `1` if the record contains a type of member.
    * It will be `0` if record contains some other type of client.
    * It will be `null` if the record contains some type of prospect.
@@ -37,7 +37,7 @@ class LoginTypeModel extends WlModelAbstract
    *   <dd>The name of the login type.</dd>
    * 
    *   <dt>string `text_title`</dt>
-   *   <dd>Same as <var>s_title</var> offset.</dd>
+   *   <dd>Same as `s_title` offset.</dd>
    * </dl>
    * @get result
    * @var array[]

@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Mode;
 /**
  * The source of a visit.
  *
- * Last used ID: 35.
+ * Last used ID: 36.
  */
 class ModeSid
 {
@@ -15,7 +15,7 @@ class ModeSid
   const API = 28;
 
   /**
-   * Registered through <tt>Azure</tt>.
+   * Registered through `Azure`.
    */
   const AZURE = 21;
 
@@ -30,12 +30,12 @@ class ModeSid
   const BULK_BILLING = 33;
 
   /**
-   * Visit has been created by <tt>CENTRED</tt>.
+   * Visit has been created by `CENTRED`.
    */
   const CENTRED = 23;
 
   /**
-   * Visit has been created by <tt>ClassPass</tt>.
+   * Visit has been created by `ClassPass`.
    */
   const CLASSPASS_BOOKING = 8;
 
@@ -60,6 +60,13 @@ class ModeSid
   const EMAIL = 18;
 
   /**
+   * The booking is made by the application of Explorer.
+   *
+   * The mode is not sent by the application: it is told by the application itself, see
+   */
+  const EXPLORER = 36;
+
+  /**
    * Indicating that the source is Facebook.
    */
   const FACEBOOK = 20;
@@ -80,7 +87,7 @@ class ModeSid
   const GO_HIGH_LEVEL = 30;
 
   /**
-   * Visit has been created by <tt>GymPass</tt>.
+   * Visit has been created by `GymPass`.
    */
   const GYMPASS_BOOKING = 14;
 
@@ -107,7 +114,7 @@ class ModeSid
   const MY_PRESENCE_SITE = 13;
 
   /**
-   * Visit has been created by <tt>Passport Door Access</tt>.
+   * Visit has been created by `Passport Door Access`.
    */
   const PASSPORT_DOOR_ACCESS = 32;
 

@@ -21,7 +21,7 @@ class AppointmentWaitListModel extends WlModelAbstract
    *   <dd>Maximum number of clients on wait list for the appointment.</dd>
    * 
    *   <dt>bool `is_service`</dt>
-   *   <dd><tt>true</tt> if the appointment is reserved for service, <tt>false</tt> if for asset.</dd>
+   *   <dd>`true` if the appointment is reserved for service, `false` if for asset.</dd>
    * 
    *   <dt>bool `is_wait_list_limit`</dt>
    *   <dd>`true` to use service specific wait list limit, `false` to use the limit from default policies.</dd>
@@ -39,7 +39,7 @@ class AppointmentWaitListModel extends WlModelAbstract
    *   <dd>Location title.</dd>
    * 
    *   <dt>string|null `text_staff`</dt>
-   *   <dd>Staff name. <tt>null</tt> if the appointment is reserved for asset.</dd>
+   *   <dd>Staff name. `null` if the appointment is reserved for asset.</dd>
    * </dl>
    * @get result
    * @var array

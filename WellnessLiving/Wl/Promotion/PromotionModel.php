@@ -76,7 +76,7 @@ class PromotionModel extends WlModelAbstract
    *         This will be `true` if any class in the business can be visited with this Purchase Option.
    * Otherwise, this will be `false` if only selected classes can be visited with this Purchase Option.
    * Selected classes can be found in the list of available classes and events.
-   * Equivalent to <var>id_class_access</var> being {@link AFlagSid::ALL}.
+   * Equivalent to `id_class_access` being {@link AFlagSid::ALL}.
    *       </dd>
    * 
    *       <dt>bool `is_event_all`</dt>
@@ -91,7 +91,7 @@ class PromotionModel extends WlModelAbstract
    *   <dt>string[] `a_franchise_region`</dt>
    *   <dd>
    *     A list of franchise regions where a guest may redeem this Guest Pass, in addition to the location that
-   * sold it. Only meaningful when <var>is_regional_access</var> is `true` and <var>is_regional</var> is `true`.
+   * sold it. Only meaningful when `is_regional_access` is `true` and `is_regional` is `true`.
    * 
    *   </dd>
    * 
@@ -202,15 +202,15 @@ class PromotionModel extends WlModelAbstract
    *   <dt>bool `is_regional`</dt>
    *   <dd>
    *     Whether a guest may redeem this Guest Pass at other locations within the regions listed in
-   * <var>a_franchise_region</var>, in addition to the location that sold it. `false` means the pass can only be
-   * redeemed at the location that sold it. Only meaningful when <var>is_regional_access</var> is `true`.
+   * `a_franchise_region`, in addition to the location that sold it. `false` means the pass can only be
+   * redeemed at the location that sold it. Only meaningful when `is_regional_access` is `true`.
    *   </dd>
    * 
    *   <dt>bool `is_regional_access`</dt>
    *   <dd>
    *     Whether the regional access setting can be configured for this Guest Pass promotion and business at all.
-   * `false` if the business does not take part in a franchise region, in which case <var>is_regional</var>
-   * and <var>a_franchise_region</var> should be ignored.
+   * `false` if the business does not take part in a franchise region, in which case `is_regional`
+   * and `a_franchise_region` should be ignored.
    *   </dd>
    * 
    *   <dt>bool `is_regional_access_readonly`</dt>

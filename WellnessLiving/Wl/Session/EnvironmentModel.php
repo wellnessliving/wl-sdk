@@ -23,7 +23,7 @@ class EnvironmentModel extends WlModelAbstract
 {
   /**
    * List of businesses which are available in given application.
-   * <tt>null</tt> for default application.
+   * `null` for default application.
    *
    * @get result
    * @var string[]|null
@@ -32,7 +32,7 @@ class EnvironmentModel extends WlModelAbstract
 
   /**
    * List of businesses keys, which are connected to franchise.
-   * <tt>null</tt> if current business is not part of franchise.
+   * `null` if current business is not part of franchise.
    *
    * @get result
    * @var string[]|null
@@ -42,7 +42,7 @@ class EnvironmentModel extends WlModelAbstract
   /**
    * List of business franchisee keys.
    * Can be limited by levels to which a user can view/access in frontend. See {@link FranchiseSwitchSid}.
-   * <tt>null</tt> if current business is not part of franchise or if 'Allow clients to switch between franchise locations' is OFF.
+   * `null` if current business is not part of franchise or if 'Allow clients to switch between franchise locations' is OFF.
    *
    * @get result
    * @var string[]|null
@@ -56,7 +56,7 @@ class EnvironmentModel extends WlModelAbstract
    * <dl>
    *   <dt>int `i_duration`</dt>
    *   <dd>
-   *     Time left in seconds. <var>null</var> if business account is not created
+   *     Time left in seconds. `null` if business account is not created
    * or if service interruption dates aren't specified.
    *   </dd>
    * 
@@ -77,7 +77,7 @@ class EnvironmentModel extends WlModelAbstract
   /**
    * Settings of splash screen customization for business:
    *
-   * <tt>null</tt> if splash screen in not customized for business.
+   * `null` if splash screen in not customized for business.
    *
    * <dl>
    *   <dt>array `a_background`</dt>
@@ -298,7 +298,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_aiagent_chat = false;
 
   /**
-   * Determines current business has custom application. If <tt>true</tt> application has custom application, <tt>false</tt> otherwise.
+   * Determines current business has custom application. If `true` application has custom application, `false` otherwise.
    *
    * @get result
    * @var bool
@@ -306,7 +306,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_application_custom;
 
   /**
-   * <tt>true</tt> if user must be redirected to billing page to enter credit card; <tt>false</tt> otherwise.
+   * `true` if user must be redirected to billing page to enter credit card; `false` otherwise.
    *
    * @get result
    * @var bool
@@ -314,7 +314,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_billing_required;
 
   /**
-   * <tt>true</tt> if clients must sign in to book an appointment; <tt>false</tt> otherwise.
+   * `true` if clients must sign in to book an appointment; `false` otherwise.
    *
    * @get result
    * @var bool
@@ -322,8 +322,8 @@ class EnvironmentModel extends WlModelAbstract
   public $is_booking_appointment_authorize;
 
   /**
-   * <tt>true</tt> if user must be redirected from booking page to billing page to enter credit card;
-   *   <tt>false</tt> otherwise.
+   * `true` if user must be redirected from booking page to billing page to enter credit card;
+   *   `false` otherwise.
    *
    * @get result
    * @var bool
@@ -358,7 +358,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_client_select_date_asset;
 
   /**
-   * <tt>true</tt> - user has unassigned contract(s); <tt>false</tt> - otherwise.
+   * `true` - user has unassigned contract(s); `false` - otherwise.
    *
    * @get result
    * @var bool
@@ -374,7 +374,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_family_relation_display_client;
 
   /**
-   * <tt>true</tt> - if business is franchisor; <tt>false</tt> - otherwise.
+   * `true` - if business is franchisor; `false` - otherwise.
    *
    * @get result
    * @var bool
@@ -382,7 +382,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_franchisor;
 
   /**
-   * <tt>true</tt> to use page of geographical search of locations (possible for franchise case only); <tt>false</tt> to use simple select of locations from list.
+   * `true` to use page of geographical search of locations (possible for franchise case only); `false` to use simple select of locations from list.
    *
    * @get result
    * @var bool
@@ -390,7 +390,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_location_geo;
 
   /**
-   * <tt>true</tt> - in backend application user must be redirected to location selection; <tt>false</tt> - otherwise.
+   * `true` - in backend application user must be redirected to location selection; `false` - otherwise.
    *
    * @get result
    * @var bool
@@ -398,7 +398,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_location_redirect;
 
   /**
-   * <tt>true</tt> if user must be redirected to profile page to enter mandatory fields; <tt>false</tt> otherwise.
+   * `true` if user must be redirected to profile page to enter mandatory fields; `false` otherwise.
    *
    * @get result
    * @var bool
@@ -407,7 +407,7 @@ class EnvironmentModel extends WlModelAbstract
 
   /**
    * Indicates whether to obtain customer required information such as required profile data and waiver. Mostly used for selenium tests running purposes to avoid creating profile filled with required
-   * information. If <tt>true</tt> all required information must be obtained before client will be allowed to use application, <tt>false</tt> otherwise.
+   * information. If `true` all required information must be obtained before client will be allowed to use application, `false` otherwise.
    *
    * @get result
    * @var bool
@@ -423,7 +423,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_staff = false;
 
   /**
-   * <tt>true</tt> if user is traveler; <tt>false</tt> otherwise.
+   * `true` if user is traveler; `false` otherwise.
    *
    * @get result
    * @var bool
@@ -431,7 +431,7 @@ class EnvironmentModel extends WlModelAbstract
   public $is_traveller;
 
   /**
-   * <tt>true</tt> if it is required to sign online waiver, <tt>false</tt> otherwise.
+   * `true` if it is required to sign online waiver, `false` otherwise.
    *
    * @get result
    * @var bool
@@ -448,7 +448,7 @@ class EnvironmentModel extends WlModelAbstract
   public $k_business = '0';
 
   /**
-   * Not <tt>null</tt> for franchise application only.
+   * Not `null` for franchise application only.
    *
    * @get result
    * @var string|null
@@ -498,7 +498,7 @@ class EnvironmentModel extends WlModelAbstract
   public $text_country_code = '';
 
   /**
-   * Current user key. <tt>null</tt> if user is not signed in.
+   * Current user key. `null` if user is not signed in.
    *
    * @get result
    * @var string|null

@@ -202,10 +202,18 @@ class PatternModel extends WlModelAbstract
    *   <dd>ID of the notification. One of {@link RsMailSid} constants.</dd>
    * 
    *   <dt>string|null `k_business`</dt>
-   *   <dd>Business key. </dd>
+   *   <dd>
+   *     Business key. 
+   * 
+   * The value is not trusted: the business of the request, {@link PatternModel::$k_business}, is saved instead.
+   *   </dd>
    * 
    *   <dt>string `k_mail_pattern`</dt>
-   *   <dd>Mail pattern key. </dd>
+   *   <dd>
+   *     Mail pattern key. 
+   * 
+   * Empty to create a new pattern. Otherwise it must be equal to {@link PatternModel::$k_mail_pattern}.
+   *   </dd>
    * 
    *   <dt>string `text_html`</dt>
    *   <dd>HTML content of the email.</dd>

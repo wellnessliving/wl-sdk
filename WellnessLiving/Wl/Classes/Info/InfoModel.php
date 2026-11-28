@@ -28,7 +28,7 @@ class InfoModel extends WlModelAbstract
   public $a_logo;
 
   /**
-   * <tt>true</tt> means event, <tt>false</tt> means class.
+   * `true` means event, `false` means class.
    *
    * @get result
    * @var bool
@@ -54,7 +54,7 @@ class InfoModel extends WlModelAbstract
   /**
    * Key of the group of events, which are different instances of the same event.
    *
-   * Is always <tt>0</tt> for classes.
+   * Is always `0` for classes.
    *
    * @get result
    * @var string

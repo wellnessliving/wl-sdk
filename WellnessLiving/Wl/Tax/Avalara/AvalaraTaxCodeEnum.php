@@ -10,10 +10,9 @@ namespace WellnessLiving\Wl\Tax\Avalara;
  * map: a code that is not a case cannot be sent, and a case that nobody has assigned to a product is visible.
  *
  * {@link AvalaraTaxCodeEnum::UNCLASSIFIED} is a state with a name, not an absence. It means Finance has not said
- * what this is, and a charge that contains it fails instead of being taxed as something it is not. It used to be a
- * bare `null` in the maps, which nothing could search for.
+ * what this is, and a charge that contains it fails instead of being taxed as something it is not.
  *
- * The enum is integer-backed because that is the only kind `EnumTrait` supports; the code Avalara is sent comes
+ * The enum is integer-backed because that is the only kind {@link EnumTrait} supports; the code Avalara is sent comes
  * Cases are not stored anywhere, so the numbers are free to be what they
  * are.
  *

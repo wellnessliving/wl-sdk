@@ -9,6 +9,7 @@ use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Mode\ModeSid;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
 use WellnessLiving\Wl\RsRepeatEndSid;
+use WellnessLiving\Wl\Visit\PassProspectSid;
 use WellnessLiving\Wl\WlProgramCategorySid;
 use WellnessLiving\Wl\WlProgramSid;
 use WellnessLiving\Wl\WlProgramTypeSid;
@@ -42,7 +43,7 @@ class PurchaseModel extends WlModelAbstract
    *   <dd>The ID of Purchase Option type. One of the {@link WlPurchaseItemSid} constants.</dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>The key of the Purchase Option in the database. The table depends on <var>id_purchase_item</var>.</dd>
+   *   <dd>The key of the Purchase Option in the database. The table depends on `id_purchase_item`.</dd>
    * 
    *   <dt>string `k_login_prize`</dt>
    *   <dd>Key of login prize. </dd>
@@ -166,7 +167,7 @@ class PurchaseModel extends WlModelAbstract
    * 
    *   <dt>string `s_promotion_convert`</dt>
    *   <dd>
-   *     This is only set if <var>is_convert</var> is `true`. The title to use for the new promotion instance upon auto-renewal.
+   *     This is only set if `is_convert` is `true`. The title to use for the new promotion instance upon auto-renewal.
    *   </dd>
    * 
    *   <dt>string `s_title`</dt>
@@ -217,6 +218,25 @@ class PurchaseModel extends WlModelAbstract
   public $a_login_promotion_group = [];
 
   /**
+   * The Discovery Pass of Explorer that pays the session with no purchase to make.
+   *
+   * It is set only for the application of Explorer, only for a class (never for an event), only while the client has
+   * the pass and has not used the free class, and only while the program has a spot left in the session. Empty
+   * otherwise. The pass is not consumed by the booking.
+   *
+   * <dl>
+   *   <dt>int `id_pass_prospect`</dt>
+   *   <dd>The program of the pass. One of {@link PassProspectSid} constants.</dd>
+   * 
+   *   <dt>string `k_login_promotion`</dt>
+   *   <dd>The purchase of the Discovery Pass of the client. </dd>
+   * </dl>
+   * @get result
+   * @var array
+   */
+  public $a_program_pass = [];
+
+  /**
    * A list of Purchase Options that are available for the session(s) being booked. Keys refer to unique string IDs,
    * and values refer arrays with the next fields: 
    *
@@ -232,7 +252,7 @@ class PurchaseModel extends WlModelAbstract
    *       <dd>The duration of a single period. One of the {@link ADurationSid} constants.</dd>
    * 
    *       <dt>int `i_period`</dt>
-   *       <dd>The number of periods specified by <var>id_period</var> between individual payments.</dd>
+   *       <dd>The number of periods specified by `id_period` between individual payments.</dd>
    * 
    *       <dt>string `k_currency`</dt>
    *       <dd>The payment currency key.</dd>
@@ -270,7 +290,7 @@ class PurchaseModel extends WlModelAbstract
    * 
    *   <dt>string `html_payment_period`</dt>
    *   <dd>
-   *     This is only set for Purchase Options with the 'membership' program type. The measurement unit of <var>i_payment_period</var> in short form.
+   *     This is only set for Purchase Options with the 'membership' program type. The measurement unit of `i_payment_period` in short form.
    *   </dd>
    * 
    *   <dt>string `html_description`</dt>
@@ -315,7 +335,7 @@ class PurchaseModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>The key of the Purchase Option in the database. The table depends on <var>id_purchase_item</var>.</dd>
+   *   <dd>The key of the Purchase Option in the database. The table depends on `id_purchase_item`.</dd>
    * 
    *   <dt>string `k_login_prize`</dt>
    *   <dd>The key of the user's prize that can be used instead a Purchase Option to book the session.</dd>
@@ -327,16 +347,16 @@ class PurchaseModel extends WlModelAbstract
    *   <dd>Payment for membership prorate. Not empty only if prorate payment is required.</dd>
    * 
    *   <dt>string `s_contract`</dt>
-   *   <dd>The contract of the Purchase Option. This is only set if <var>is_contract</var> is `true`.</dd>
+   *   <dd>The contract of the Purchase Option. This is only set if `is_contract` is `true`.</dd>
    * 
    *   <dt>string `s_payment_duration`</dt>
    *   <dd>
-   *     This is only set for Purchase Options with the 'membership' program type. The measurement unit of <var>i_payment_period</var>.
+   *     This is only set for Purchase Options with the 'membership' program type. The measurement unit of `i_payment_period`.
    *   </dd>
    * 
    *   <dt>string `s_promotion_convert`</dt>
    *   <dd>
-   *     This is only set if <var>is_convert</var> is `true`. The title to use for the new Purchase Option instance upon auto-renewal.
+   *     This is only set if `is_convert` is `true`. The title to use for the new Purchase Option instance upon auto-renewal.
    *   </dd>
    * 
    *   <dt>string `s_title`</dt>
@@ -427,7 +447,7 @@ class PurchaseModel extends WlModelAbstract
    *   <dd>The ID of Purchase Option type. One of the {@link WlPurchaseItemSid} constants.</dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>The key of the Purchase Option in the database. The table depends on <var>id_purchase_item</var>.</dd>
+   *   <dd>The key of the Purchase Option in the database. The table depends on `id_purchase_item`.</dd>
    * 
    *   <dt>string `k_reward_prize`</dt>
    *   <dd>Key of redeemable prize. </dd>

@@ -39,7 +39,7 @@ class BranchModel extends WlModelAbstract
   public $id_branch_status = null;
 
   /**
-   * Mode of the <tt>BranchDelete</tt> build.
+   * Mode of the `BranchDelete` build.
    *
    * @delete get
    * @var int

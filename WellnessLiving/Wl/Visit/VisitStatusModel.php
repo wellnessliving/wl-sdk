@@ -10,7 +10,7 @@ use WellnessLiving\Wl\Purchase\Receipt\PurchaseReceiptModel;
 /**
  * Views or changes the visit status.
  *
- * @method WlModelRequest get() Gets visit status.  Returns full details for the specified visit, including date, duration, staff, location, virtual service join URL, assigned resources, downloadable calendar data, and whether the visit can still be cancelled. Handles class, appointment, and gym visit types. Used to render the visit detail view and action buttons in the client portal. A visit of a class can also be read without a login and without the access of the user by its temporary secret, {@link \Wl\Visit\VisitStatusApi::$s_status_secret}. Such a visit cannot be virtual.
+ * @method WlModelRequest get() Gets visit status.  Returns full details for the specified visit, including date, duration, staff, location, virtual service join URL, assigned resources, downloadable calendar data, and whether the visit can still be cancelled. Handles class, appointment, and gym visit types. Used to render the visit detail view and action buttons in the client portal. A visit of a class can also be read without a login and without the access of the user by its temporary secret, {@link \Wl\Visit\VisitStatusApi::$s_status_secret}. Such a visit has no link to join a virtual service.
  * @method WlModelRequest post() Changes visit status.  Applies a status transition to the specified visit (for example, check-in, no-show, or cancellation). Supports optimistic concurrency via an expected-from status, optional late-cancel fee charging, and client notification flags. Requires backend access or appropriate staff privileges.
  */
 class VisitStatusModel extends WlModelAbstract
@@ -216,6 +216,26 @@ class VisitStatusModel extends WlModelAbstract
   public $is_mail = false;
 
   /**
+   * The choice about the make-up pass of an early or a late cancel under the Make-up Passes policy of the business.
+   *
+   * `true` to issue the make-up pass, `false` not to issue it. Accepted only for an early or a late cancel
+   * (`id_visit`). 
+   *
+   * `null` to change the status without make-up passes, as for a visit that does not qualify for a pass.
+   *
+   * Without the privilege "Override make-up passes", which an administrator always has, only the default of the
+   * policy is accepted: to issue the pass for an early cancel of a client below the maximum of active passes and the
+   * purchase limit of the pass, not to issue it otherwise; a choice to issue the pass for a client at the maximum is
+   * accepted too and issues no pass.
+   * The choice to issue the pass is refused when the visit no longer qualifies or the client has reached the
+   * purchase limit of the pass.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_makeup_issue = null;
+
+  /**
    * Whether to send push notification.
    *
    * `true` - push notification will be sent.
@@ -342,9 +362,11 @@ class VisitStatusModel extends WlModelAbstract
    * {@link PurchaseReceiptModel::$a_purchase_item}, and expires in one hour. An empty value, a
    * secret that has expired or a secret of another visit gives nothing: the access is checked as without it. Only
    * the status is given by it, the visit cannot be changed, and the link to join a virtual visit is never given.
-   * It is not the permanent secret of the visit, <tt>rs_visit.s_secret</tt>.
    *
-   * Example: <tt>1767225600-0f3a...</tt>, where the number is the time of the expiration in UTC, and the rest is the
+   * The value is passed in the query of a GET request, so it may be written to the access logs of the web server and
+   * to the referrer of a page. The expiration in one hour and the access to one visit limit what a leaked value gives.
+   *
+   * Example: `1767225600-0f3a...`, where the number is the time of the expiration in UTC, and the rest is the
    * signature in 64 hexadecimal digits.
    *
    * @get get
@@ -430,7 +452,8 @@ class VisitStatusModel extends WlModelAbstract
   public $url_book_referral_short = null;
 
   /**
-   * URL of virtual service. Empty if the visit is not virtual.
+   * URL of virtual service. Empty if the visit is not virtual. Also empty for a virtual visit that is opened only by
+   * {@link VisitStatusModel::$s_status_secret}: the link holds the permanent secret of the visit.
    *
    * @get result
    * @var string

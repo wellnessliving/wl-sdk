@@ -45,24 +45,22 @@ class ScheduleListFilterModel extends WlModelAbstract
    *       <dd>Service types. Constants of {@link WlServiceSid} class (excluding {@link WlServiceSid::VISIT}).</dd>
    * 
    *       <dt>bool `is_staff_all`</dt>
-   *       <dd>
-   *         <tt>true</tt> to show all staff members.
-   * <tt>false</tt> to show only staff members from <var>a_staff</var> field.
-   *       </dd>
+   *       <dd>`true` to show all staff members.
+   * `false` to show only staff members from `a_staff` field.</dd>
    * 
    *       <dt>bool `is_staff_available`</dt>
-   *       <dd><tt>true</tt> to show only available staff members; <tt>false</tt> to show any staff member.</dd>
+   *       <dd>`true` to show only available staff members; `false` to show any staff member.</dd>
    *     </dl>
    *   </dd>
    * 
    *   <dt>bool `can_edit`</dt>
-   *   <dd><tt>true</tt> - filter may be changed by given user; <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - filter may be changed by given user; `false` - otherwise.</dd>
    * 
    *   <dt>bool `is_default`</dt>
-   *   <dd><tt>true</tt> - filter is default for given user; <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - filter is default for given user; `false` - otherwise.</dd>
    * 
    *   <dt>bool `is_public`</dt>
-   *   <dd><tt>true</tt> - filter is public; <tt>false</tt> - filter is private.</dd>
+   *   <dd>`true` - filter is public; `false` - filter is private.</dd>
    * 
    *   <dt>string `s_title`</dt>
    *   <dd>Filter title.</dd>

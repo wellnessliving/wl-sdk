@@ -23,7 +23,7 @@ class TransactionTypeSid
    * Capture All transaction.
    *
    * Merchant must successfully make a sale or force an authorization before invoking a
-   * <tt>ProcessCreditCard - CaptureAll</tt> operation.
+   * `ProcessCreditCard - CaptureAll` operation.
    */
   const CAPTURE_ALL = 9;
 

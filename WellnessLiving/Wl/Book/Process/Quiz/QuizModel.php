@@ -29,7 +29,7 @@ class QuizModel extends WlModelAbstract
   public $a_login_activity = [];
 
   /**
-   * The list of purchase items. Each element has the format <tt>[id_purchase_item]::[k_id]</tt>, where: 
+   * The list of purchase items. Each element has the format `[id_purchase_item]::[k_id]`, where: 
    *
    * This will be empty if no purchases are made for the booking.
    *
@@ -38,7 +38,7 @@ class QuizModel extends WlModelAbstract
    *   <dd>The ID of the purchase item. One of the {@link WlPurchaseItemSid} constants.</dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>The item key. This depends on <var>id_purchase_item</var> of this array.</dd>
+   *   <dd>The item key. This depends on `id_purchase_item` of this array.</dd>
    * </dl>
    * @get get
    * @var string[]

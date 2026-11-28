@@ -22,7 +22,7 @@ class UserInfoModel extends WlModelAbstract
    *   <dd>Field key. </dd>
    * 
    *   <dt>string `text_title`</dt>
-   *   <dd>Name of the field. Will be <tt>null</tt> for general fields. Their titles are static.</dd>
+   *   <dd>Name of the field. Will be `null` for general fields. Their titles are static.</dd>
    * 
    *   <dt>string `text_value`</dt>
    *   <dd>Value of the field. This is the key of the selected item for `select` and `radio` elements.</dd>
@@ -73,7 +73,7 @@ class UserInfoModel extends WlModelAbstract
    *       <dd>Field key. </dd>
    * 
    *       <dt>string `text_title`</dt>
-   *       <dd>Name of the field. Will be <tt>null</tt> for general fields. Their titles are static.</dd>
+   *       <dd>Name of the field. Will be `null` for general fields. Their titles are static.</dd>
    * 
    *       <dt>string `text_value`</dt>
    *       <dd>Value of the field.</dd>
@@ -147,7 +147,7 @@ class UserInfoModel extends WlModelAbstract
    *   <dt>string `s_member`</dt>
    *   <dd>
    *     The user's member ID in the business. Also referred to as the client ID in the client's profile. This value
-   * is set by the business and separate from the <var>uid</var> value.
+   * is set by the business and separate from the `uid` value.
    *   </dd>
    * 
    *   <dt>string `s_phone`</dt>
@@ -330,7 +330,7 @@ class UserInfoModel extends WlModelAbstract
 
   /**
    * The user's member ID in the business. Also referred to as the client ID in the client's profile. This value
-   * is set by the business and separate from the <var>uid</var> value.
+   * is set by the business and separate from the `uid` value.
    *
    * @get result
    * @var string

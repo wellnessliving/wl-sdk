@@ -17,11 +17,11 @@ use WellnessLiving\WlModelRequest;
 class ReviewListModel extends WlModelAbstract
 {
   /**
-   * List of reviews. If passed {@link ReviewListModel::$i_page} then the result will be full, otherwise in result will be keys: <tt>k_review</tt>, <tt>uid</tt>.
+   * List of reviews. If passed {@link ReviewListModel::$i_page} then the result will be full, otherwise in result will be keys: `k_review`, `uid`.
    *
    * <dl>
    *   <dt>bool `can_reply`</dt>
-   *   <dd><tt>true</tt> if can reply to review, <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if can reply to review, `false` otherwise.</dd>
    * 
    *   <dt>string `dl_reply`</dt>
    *   <dd>Date when staff reply to review. Can be empty string if no one replied.</dd>
@@ -33,10 +33,10 @@ class ReviewListModel extends WlModelAbstract
    *   <dd>Rate of review.</dd>
    * 
    *   <dt>bool `is_featured`</dt>
-   *   <dd><tt>true</tt> if review is featured, <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if review is featured, `false` otherwise.</dd>
    * 
    *   <dt>bool `is_verify`</dt>
-   *   <dd><tt>true</tt> if review is verify, <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if review is verify, `false` otherwise.</dd>
    * 
    *   <dt>string `k_location`</dt>
    *   <dd>The location key for where the review was left/assigned. </dd>

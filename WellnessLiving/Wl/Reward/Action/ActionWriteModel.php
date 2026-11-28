@@ -16,7 +16,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Promotions' list.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var string[]|null
@@ -26,7 +26,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Maximum count of score.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var int|null
@@ -36,7 +36,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Count of the duration period.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var int|null
@@ -46,7 +46,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Score of the reward.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var int|null
@@ -56,7 +56,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Period to apply maximum count of score.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var int|null
@@ -67,7 +67,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Type of a period.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var int|null
@@ -77,9 +77,9 @@ class ActionWriteModel extends WlModelAbstract
 
   /**
    * Flag to define points type (account credits or points) in the 'Refer-a-Friend' section on the 'Enable Points' page.
-   * <tt>true</tt>, if these are account credits.
-   * <tt>false</tt>, if these are points.
-   * <tt>null</tt> if field left unchanged.
+   * `true`, if these are account credits.
+   * `false`, if these are points.
+   * `null` if field left unchanged.
    *
    * @post post
    * @var bool|null
@@ -97,7 +97,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Business key.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var string|null
@@ -107,7 +107,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Class ID.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var string|null
@@ -117,7 +117,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Promotion key.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var string|null
@@ -127,7 +127,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Reward action ID.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var string|null
@@ -137,7 +137,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Service key.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var string|null
@@ -147,7 +147,7 @@ class ActionWriteModel extends WlModelAbstract
   /**
    * Shop product ID.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @post post
    * @var string|null

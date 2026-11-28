@@ -33,7 +33,7 @@ class ListModel extends WlModelAbstract
 
   /**
    * Whether to return franchisee-created coupons (if business is franchisor).
-   * <tt>true</tt> to include franchisee-created coupons.
+   * `true` to include franchisee-created coupons.
    *
    * @get get
    * @var bool

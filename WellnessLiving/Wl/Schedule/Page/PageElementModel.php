@@ -65,7 +65,7 @@ class PageElementModel extends WlModelAbstract
   /**
    * Class data:
    *
-   * <tt>null</tt> if it isn't class visit.
+   * `null` if it isn't class visit.
    *
    * <dl>
    *   <dt>int `i_book_active`</dt>
@@ -238,7 +238,7 @@ class PageElementModel extends WlModelAbstract
 
   /**
    * Capacity of the service.
-   * <tt>null</tt> indicates that the capacity is not set.
+   * `null` indicates that the capacity is not set.
    *
    * @get result
    * @var int|null
@@ -247,7 +247,7 @@ class PageElementModel extends WlModelAbstract
 
   /**
    * The scheduled duration of the visit.
-   * <tt>0</tt> means that session duration is hidden.
+   * `0` means that session duration is hidden.
    *
    * @get result
    * @var int
@@ -318,7 +318,7 @@ class PageElementModel extends WlModelAbstract
   public $is_event;
 
   /**
-   * <tt>true</tt> - service is in progress; <tt>false</tt> - otherwise.
+   * `true` - service is in progress; `false` - otherwise.
    *
    * @get result
    * @var bool
@@ -346,7 +346,7 @@ class PageElementModel extends WlModelAbstract
   public $is_phone_call = false;
 
   /**
-   * <tt>true</tt> - service is virtual; <tt>false</tt> - otherwise.
+   * `true` - service is virtual; `false` - otherwise.
    *
    * @get result
    * @var bool

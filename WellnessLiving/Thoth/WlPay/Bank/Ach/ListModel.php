@@ -25,7 +25,7 @@ class ListModel extends WlModelAbstract
    *   <dd>Type of account. One of {@link RsPayBankAchTypeSid} constants.</dd>
    * 
    *   <dt>bool `is_default`</dt>
-   *   <dd><tt>true</tt> - this account is default payment method; <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - this account is default payment method; `false` - otherwise.</dd>
    * 
    *   <dt>string `k_pay_bank`</dt>
    *   <dd>ID of bank account. </dd>
@@ -66,7 +66,7 @@ class ListModel extends WlModelAbstract
   /**
    * Location to show information for.
    *
-   * <tt>0</tt> to use user's home location.
+   * `0` to use user's home location.
    *
    * @get get
    * @var string

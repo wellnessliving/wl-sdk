@@ -27,7 +27,7 @@ class LimitQuantityModel extends WlModelAbstract
    *   <dd>The sale item ID.</dd>
    * 
    *   <dt>string `k_shop_product_option`</dt>
-   *   <dd>The shop product option. <tt>null</tt> if the sale item has no options.</dd>
+   *   <dd>The shop product option. `null` if the sale item has no options.</dd>
    * </dl>
    * @get get
    * @var array[]

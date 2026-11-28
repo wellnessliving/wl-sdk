@@ -82,7 +82,7 @@ class AddressModel extends WlModelAbstract
 
   /**
    * Business key, where the payment is performed.
-   * <tt>null</tt> if pay owner is not user.
+   * `null` if pay owner is not user.
    *
    * @get get
    * @var string

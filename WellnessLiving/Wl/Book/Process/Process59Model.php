@@ -41,8 +41,8 @@ class Process59Model extends WlModelAbstract
    *   <dd>The step ID. One of the {@link ProcessSpaSid} constants.</dd>
    * 
    *   <dt>bool `is_current`</dt>
-   *   <dd><tt>true</tt> - this item is current.
-   * <tt>false</tt> - this item isn't current or not set yet.</dd>
+   *   <dd>`true` - this item is current.
+   * `false` - this item isn't current or not set yet.</dd>
    * </dl>
    * @get result
    * @var array[]

@@ -7,8 +7,8 @@ namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
  *
  * This enumeration is not documented. This list is received from DC support team.
  *
- * With the Transaction Reporting Web Service <tt>GetCheckTrx</tt> method you receive the ACH payment status in the
- * <tt>TRX_Settle_Msg_VC</tt> node of the response. This SID class contains a list of valid statuses.
+ * With the Transaction Reporting Web Service `GetCheckTrx` method you receive the ACH payment status in the
+ * `TRX_Settle_Msg_VC` node of the response. This SID class contains a list of valid statuses.
  *
  * The following 4 statuses are the typical flow, its description include standard timing in days:
  * * {@link TransactionSettleMessageSid::RECEIVED} - day 1;
@@ -18,7 +18,7 @@ namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
  *
  * E.g., using Monday as the day the payment is created (Received), it would be funded to the merchant (Paid) on Friday.
  *
- * Copy of their message is stored in <tt>doc/TransactionSettleMessageSid.png</tt>.
+ * Copy of their message is stored in `doc/TransactionSettleMessageSid.png`.
  *
  * Update. According to new information, new value for this field appeared {@link https://wellnessliving.atlassian.net/browse/WL-21222 }.
  * Values like GB[X], where [X] is a numberm should be treated as received and waiting for settlement.

@@ -178,7 +178,7 @@ class EditViewModel extends WlModelAbstract
   /**
    * Client user ID.
    *
-   * Empty string or <tt>false</tt> means 'walk-in' option
+   * Empty string or `false` means 'walk-in' option
    *
    * @get get
    * @var string

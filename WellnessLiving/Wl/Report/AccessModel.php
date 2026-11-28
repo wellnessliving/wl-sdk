@@ -26,7 +26,7 @@ class AccessModel extends WlModelAbstract
   public $cid_report = 0;
 
   /**
-   * <tt>true</tt> - access is granted; <tt>false</tt> - access is denied.
+   * `true` - access is granted; `false` - access is denied.
    *
    * @get result
    * @var bool

@@ -24,11 +24,11 @@ class PromotionPayPauseModel extends WlModelAbstract
   /**
    * List of all promotion payment pause periods. Each element has next structure:
    *
-   * <tt>null</tt> if {@link PromotionPayPauseModel::$is_list} is false.
+   * `null` if {@link PromotionPayPauseModel::$is_list} is false.
    *
    * <dl>
    *   <dt>string|null `dl_create`</dt>
-   *   <dd>Date when this hold period was created. <tt>null</tt> for old records.</dd>
+   *   <dd>Date when this hold period was created. `null` for old records.</dd>
    * 
    *   <dt>string `dl_end`</dt>
    *   <dd>
@@ -40,7 +40,7 @@ class PromotionPayPauseModel extends WlModelAbstract
    *   <dd>Starting date of the pause (inclusively - this date is paused).</dd>
    * 
    *   <dt>int|null `i_hold_day`</dt>
-   *   <dd>Duration of the hold in days. <tt>null</tt> if the hold is ongoing.</dd>
+   *   <dd>Duration of the hold in days. `null` if the hold is ongoing.</dd>
    * 
    *   <dt>bool `is_past`</dt>
    *   <dd>Whether the hold is in past.</dd>
@@ -52,10 +52,10 @@ class PromotionPayPauseModel extends WlModelAbstract
    *   <dd>Additional notes.</dd>
    * 
    *   <dt>string|null `text_user_create`</dt>
-   *   <dd>Full name of a user that has created hold period. <tt>null</tt> for old records.</dd>
+   *   <dd>Full name of a user that has created hold period. `null` for old records.</dd>
    * 
    *   <dt>string|null `uid_create`</dt>
-   *   <dd>Key of a user that has created hold period. <tt>null</tt> for old records.</dd>
+   *   <dd>Key of a user that has created hold period. `null` for old records.</dd>
    * </dl>
    * @get result
    * @var array[]|null
@@ -133,8 +133,8 @@ class PromotionPayPauseModel extends WlModelAbstract
 
   /**
    * Whether need to get all pause periods for the login promotion.
-   * If <tt>true</tt> then {@link PromotionPayPauseModel::$a_pay_pause_list} will be returned.
-   * If <tt>false</tt> then information about specified {@link PromotionPayPauseModel::$k_promotion_pay_pause} or
+   * If `true` then {@link PromotionPayPauseModel::$a_pay_pause_list} will be returned.
+   * If `false` then information about specified {@link PromotionPayPauseModel::$k_promotion_pay_pause} or
    * currently active pause period will be returned ({@link PromotionPayPauseModel::$dt_start},
    * {@link PromotionPayPauseModel::$dt_end} and {@link PromotionPayPauseModel::$text_note}).
    *
@@ -146,7 +146,7 @@ class PromotionPayPauseModel extends WlModelAbstract
   /**
    * Whether or not to send email notification.
    *
-   * <tt>false</tt> if not initialized.
+   * `false` if not initialized.
    *
    * @get result
    * @post post
@@ -158,7 +158,7 @@ class PromotionPayPauseModel extends WlModelAbstract
   /**
    * Whether or not to send push notification.
    *
-   * <tt>false</tt> if not initialized.
+   * `false` if not initialized.
    *
    * @get result
    * @post post
@@ -170,7 +170,7 @@ class PromotionPayPauseModel extends WlModelAbstract
   /**
    * Whether or not to send SMS notification.
    *
-   * <tt>false</tt> if not initialized.
+   * `false` if not initialized.
    *
    * @get result
    * @post post
@@ -182,7 +182,7 @@ class PromotionPayPauseModel extends WlModelAbstract
   /**
    * Key of business to which currently handled pause period or login promotion belongs.
    *
-   * <tt>null</tt> if not initialized.
+   * `null` if not initialized.
    *
    * @delete get
    * @get get

@@ -5,7 +5,7 @@ namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
 /**
  * A list of billing frequency types.
  *
- * Corresponds to <tt>BillingFequencyType</tt> (!MISPRINT IN DOCUMENTATION! "Frequency" word without "r") enumeration in
+ * Corresponds to `BillingFequencyType` (!MISPRINT IN DOCUMENTATION! "Frequency" word without "r") enumeration in
  * API documentation.
  */
 class BillingFrequencySid

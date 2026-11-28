@@ -47,7 +47,7 @@ class ListModel extends WlModelAbstract
    *   <dd>Whether class/event is active.</dd>
    * 
    *   <dt>bool `is_event`</dt>
-   *   <dd>Define if current element is event.<tt>true</tt> - event, <tt>false</tt> - class.</dd>
+   *   <dd>Define if current element is event.`true` - event, `false` - class.</dd>
    * 
    *   <dt>bool `is_remove`</dt>
    *   <dd>Whether class/event is removed.</dd>
@@ -126,8 +126,8 @@ class ListModel extends WlModelAbstract
   /**
    * Whether all events should be returned from same enrollment block.
    *
-   * * <tt>true</tt> to return all events from same enrollment block.
-   * * <tt>false</tt> to return only one event from each enrollment block.
+   * * `true` to return all events from same enrollment block.
+   * * `false` to return only one event from each enrollment block.
    *
    * Only published and non-empty events will be returned for the client.
    * To return empty events, use {@link ListModel::$is_enrollment_block_empty}.
@@ -149,8 +149,8 @@ class ListModel extends WlModelAbstract
    *
    * Makes sense in conjunction with the flag {@link ListModel::$is_enrollment_block_all}.
    *
-   * * <tt>true</tt> to include events without sessions.
-   * * <tt>false</tt> to exclude events without sessions.
+   * * `true` to include events without sessions.
+   * * `false` to exclude events without sessions.
    *
    * @get get
    * @var bool
@@ -170,7 +170,7 @@ class ListModel extends WlModelAbstract
 
   /**
    * Whether to return franchisee-created classes (if business is franchisor).
-   * <tt>true</tt> to include franchisee-created classes.
+   * `true` to include franchisee-created classes.
    *
    * @get get
    * @var bool

@@ -51,7 +51,7 @@ class EditModel extends WlModelAbstract
   /**
    * If a service is edited, its key is stored here.
    *
-   * <tt>null</tt> if a new service should be created.
+   * `null` if a new service should be created.
    * This value is required for create and delete operations.
    *
    * @delete get

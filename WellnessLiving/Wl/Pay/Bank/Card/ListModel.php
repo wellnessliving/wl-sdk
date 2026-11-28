@@ -157,7 +157,7 @@ class ListModel extends WlModelAbstract
   /**
    * Location to show information for.
    *
-   * <tt>0</tt> to use user's home location.
+   * `0` to use user's home location.
    *
    * @get get
    * @var string

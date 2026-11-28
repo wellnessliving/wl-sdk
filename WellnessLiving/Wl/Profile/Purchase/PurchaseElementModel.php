@@ -222,7 +222,7 @@ class PurchaseElementModel extends WlModelAbstract
   public $i_discount_count;
 
   /**
-   * This field is only added for promotions. Duration of promotion. Measurement unit is <var>id_duration</var>.
+   * This field is only added for promotions. Duration of promotion. Measurement unit is `id_duration`.
    *
    * @get result
    * @var int
@@ -271,7 +271,7 @@ class PurchaseElementModel extends WlModelAbstract
   public $i_remain_duration;
 
   /**
-   * Not <tt>0</tt> only for promotions. How many times promotion was updated.
+   * Not `0` only for promotions. How many times promotion was updated.
    *
    * @get result
    * @var int

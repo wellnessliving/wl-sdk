@@ -14,7 +14,7 @@ use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
 class QuizModel extends WlModelAbstract
 {
   /**
-   * List of purchase items. Each element has format <tt>[id_purchase_item]::[k_id]</tt>, where
+   * List of purchase items. Each element has format `[id_purchase_item]::[k_id]`, where
    *
    * Empty if no purchases are made for booking.
    *
@@ -23,7 +23,7 @@ class QuizModel extends WlModelAbstract
    *   <dd>ID of the purchase item. One of {@link WlPurchaseItemSid}.</dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>Key of the item. Depends on <var>id_purchase_item</var> of this array.</dd>
+   *   <dd>Key of the item. Depends on `id_purchase_item` of this array.</dd>
    * </dl>
    * @get get
    * @var string[]

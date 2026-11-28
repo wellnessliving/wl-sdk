@@ -26,7 +26,7 @@ class ReviewReplyModel extends WlModelAbstract
   /**
    * Key of the business to which the review belongs.
    *
-   * Empty string to defined business automatically, based on value of <tt>k_review</tt>.
+   * Empty string to defined business automatically, based on value of `k_review`.
    *
    * Although this value may be empty, this behavior is deprecated and will be removed in the future.
    * You MUST pass key of the business always.

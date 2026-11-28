@@ -3,7 +3,7 @@
 namespace WellnessLiving\Wl\ClassPass;
 
 /**
- * List of available genders in <tt>Classpass</tt> for clients.
+ * List of available genders in `Classpass` for clients.
  */
 class GenderUserSid
 {

@@ -29,7 +29,7 @@ class StateModel extends WlModelAbstract
   public $is_active;
 
   /**
-   * Whether this field is public. If this field is set to <tt>false</tt>, this field is not visible to clients.
+   * Whether this field is public. If this field is set to `false`, this field is not visible to clients.
    *
    * @put post,result
    * @var bool|null

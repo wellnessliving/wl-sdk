@@ -219,7 +219,7 @@ class AttendanceInfoByTokenModel extends WlModelAbstract
   public $i_duration;
 
   /**
-   * Type of note. One of {@link WlVisitNoteSid} constants. <tt>false</tt> if notes not allowed.
+   * Type of note. One of {@link WlVisitNoteSid} constants. `false` if notes not allowed.
    *
    * @get result
    * @var int|false
@@ -247,8 +247,8 @@ class AttendanceInfoByTokenModel extends WlModelAbstract
 
   /**
    * Whether this service be carried out in Zoom.
-   * <tt>true</tt> - If the service can be carried out in Zoom.
-   * <tt>false</tt> - otherwise.
+   * `true` - If the service can be carried out in Zoom.
+   * `false` - otherwise.
    *
    * @get result
    * @var bool
@@ -343,7 +343,7 @@ class AttendanceInfoByTokenModel extends WlModelAbstract
   public $text_phone = null;
 
   /**
-   * Time when service starts in format <tt>8:00AM</tt>.
+   * Time when service starts in format `8:00AM`.
    *
    * @get result
    * @var string

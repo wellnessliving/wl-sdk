@@ -33,7 +33,7 @@ class CancelModel extends WlModelAbstract
   public $is_backend = false;
 
   /**
-   * <tt>true</tt> is late cancel, <tt>false</tt> reservation is not late cancel.
+   * `true` is late cancel, `false` reservation is not late cancel.
    * This is required to enable late cancel even if the user is staff.
    *
    * @get get

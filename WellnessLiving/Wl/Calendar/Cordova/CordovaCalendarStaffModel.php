@@ -13,7 +13,7 @@ use WellnessLiving\WlModelRequest;
 class CordovaCalendarStaffModel extends WlModelAbstract
 {
   /**
-   * Events that must be synchronized in calendar. See `data()` for detailed description.
+   * Events that must be synchronized in calendar.
    *
    * <dl>
    *   <dt>string `dtl_end`</dt>
@@ -23,7 +23,7 @@ class CordovaCalendarStaffModel extends WlModelAbstract
    *   <dd>Date/time of start. Set if event is not cancelled.</dd>
    * 
    *   <dt>bool `is_cancel`</dt>
-   *   <dd><tt>true</tt> - event is cancelled; <tt>false</tt> - event still actual.</dd>
+   *   <dd>`true` - event is cancelled; `false` - event still actual.</dd>
    * 
    *   <dt>string `s_hash`</dt>
    *   <dd>Check sum. Set if event is not cancelled.</dd>

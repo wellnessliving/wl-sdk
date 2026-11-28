@@ -115,9 +115,9 @@ class ContractModel extends WlModelAbstract
   public $id_purchase_item = 0;
 
   /**
-   * <tt>false</tt> if user has not agreed to use Electronic Signatures,
-   * <tt>true</tt> if user has agreed to use Electronic Signatures,
-   * <tt>null</tt> otherwise.
+   * `false` if user has not agreed to use Electronic Signatures,
+   * `true` if user has agreed to use Electronic Signatures,
+   * `null` otherwise.
    *
    * @post post
    * @var bool|null

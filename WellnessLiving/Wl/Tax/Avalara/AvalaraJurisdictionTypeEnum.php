@@ -14,12 +14,12 @@ namespace WellnessLiving\Wl\Tax\Avalara;
  *
  * Last used ID: 4.
  *
- * @method static AvalaraJurisTypeEnum classEid(string $s_class, ?string $s_prefix = null)
- * @method static AvalaraJurisTypeEnum constantEid(string $s_constant)
- * @method static AvalaraJurisTypeEnum idEid(int $id)
- * @method static AvalaraJurisTypeEnum sidEid(string $sid)
+ * @method static AvalaraJurisdictionTypeEnum classEid(string $s_class, ?string $s_prefix = null)
+ * @method static AvalaraJurisdictionTypeEnum constantEid(string $s_constant)
+ * @method static AvalaraJurisdictionTypeEnum idEid(int $id)
+ * @method static AvalaraJurisdictionTypeEnum sidEid(string $sid)
  */
-class AvalaraJurisTypeEnum
+class AvalaraJurisdictionTypeEnum
 {
   /**
    * A city tax.

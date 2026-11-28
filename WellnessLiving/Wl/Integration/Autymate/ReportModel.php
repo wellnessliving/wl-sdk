@@ -116,7 +116,7 @@ class ReportModel extends WlModelAbstract
   public $id_report_status = 0;
 
   /**
-   * If <tt>true</tt> then there are more report rows to get. Otherwise, <tt>false</tt> if all rows have been sent.
+   * If `true` then there are more report rows to get. Otherwise, `false` if all rows have been sent.
    *
    * @get result
    * @var bool

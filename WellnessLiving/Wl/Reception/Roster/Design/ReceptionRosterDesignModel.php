@@ -39,7 +39,7 @@ class ReceptionRosterDesignModel extends WlModelAbstract
    * 
    *   <dt>bool `is-resize`</dt>
    *   <dd>Whether image was resized to satisfy specified
-   *  <var>i_width</var> and <var>i_height</var>.</dd>
+   *  `i_width` and `i_height`.</dd>
    * 
    *   <dt>string `url-thumbnail`</dt>
    *   <dd>Url to requested image.</dd>

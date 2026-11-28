@@ -27,7 +27,7 @@ class StaffWorkingModel extends WlModelAbstract
    *           <dt>string[]|null `a_service`</dt>
    *           <dd>
    *             Services that affect this hours. 
-   * <tt>null</tt> if affects all services.
+   * `null` if affects all services.
    *           </dd>
    * 
    *           <dt>string `dtu_create`</dt>
@@ -57,7 +57,7 @@ class StaffWorkingModel extends WlModelAbstract
    *           <dt>string[]|null `a_service`</dt>
    *           <dd>
    *             Services that affect this hours. 
-   * <tt>null</tt> if affects all services.
+   * `null` if affects all services.
    *           </dd>
    * 
    *           <dt>string `dtu_create`</dt>

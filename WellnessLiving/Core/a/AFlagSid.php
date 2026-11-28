@@ -4,7 +4,7 @@ namespace WellnessLiving\Core\a;
 
 /**
  * A class for filter states for flagged fields.
- * For example, the filter for the field "<tt>is_active</tt>" always has three states: Only active, Only inactive, and All.
+ * For example, the filter for the field "`is_active`" always has three states: Only active, Only inactive, and All.
  */
 class AFlagSid
 {

@@ -63,6 +63,15 @@ class EditByTokenModel extends WlModelAbstract
    *   <dt>bool `is_relative_pay`</dt>
    *   <dd>`true` if the relative will pay for this user; `false` or absent otherwise.</dd>
    * 
+   *   <dt>bool `not_virtual`</dt>
+   *   <dd>
+   *     `true` if the new user gets a login of their own. When the email of the new user is their own (not
+   * inherited) and no {@link EditModel::$text_password} is given, the login is created without a password, and
+   * the welcome email carries a link to set the password while the welcome notification of the business is on.
+   * Ignored when the email is inherited.
+   * `false` or absent to create a login of their own only when {@link EditModel::$text_password} is given.
+   *   </dd>
+   * 
    *   <dt>string `uid_from`</dt>
    *   <dd>
    *     User key of the relative (must be the currently logged-in user).
@@ -307,8 +316,8 @@ class EditByTokenModel extends WlModelAbstract
   public $is_sing_in = false;
 
   /**
-   * <tt>true</tt> - user agreed to receive marketing SMS;
-   * <tt>false</tt> - otherwise.
+   * `true` - user agreed to receive marketing SMS;
+   * `false` - otherwise.
    *
    * Only matters if {@link EditModel::$is_sms_subscription_presented} is `true`.
    *
@@ -318,9 +327,9 @@ class EditByTokenModel extends WlModelAbstract
   public $is_sms_subscription_marketing = false;
 
   /**
-   * <tt>true</tt> - user was shown checkboxes to subscribe to marketing and transactional sms messages.
+   * `true` - user was shown checkboxes to subscribe to marketing and transactional sms messages.
    *   This means we need to modify his subscription based on the values in these fields.
-   * <tt>false</tt> - otherwise. This means we should not change subscription settings.
+   * `false` - otherwise. This means we should not change subscription settings.
    *
    * @post post
    * @var bool
@@ -328,8 +337,8 @@ class EditByTokenModel extends WlModelAbstract
   public $is_sms_subscription_presented = false;
 
   /**
-   * <tt>true</tt> - user agreed to receive transactional SMS;
-   * <tt>false</tt> - otherwise.
+   * `true` - user agreed to receive transactional SMS;
+   * `false` - otherwise.
    *
    * Only matters if {@link EditModel::$is_sms_subscription_presented} is `true`.
    *

@@ -23,7 +23,7 @@ class ComboboxModel extends WlModelAbstract
    *   <dd>The human-readable name of the city, including the state/province and country.</dd>
    * 
    *   <dt>string `s_key`</dt>
-   *   <dd>The <var>k_city</var> value for the city.</dd>
+   *   <dd>The `k_city` value for the city.</dd>
    * </dl>
    * @get result
    * @var array[]

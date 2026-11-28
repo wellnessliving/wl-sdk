@@ -15,7 +15,8 @@ use WellnessLiving\Wl\RsPayActorSid;
  *
  * WARNING: Can be used for Stripe Payment Element only.
  * Currently this API is used to update Payment Intent, that is created to show Stripe Payment Element form, in case of cart
- * changes.
+ * changes, and to attach the payment method of a new card to it and decide the surcharge of the card on the server
+ * ({@link PaymentIntentUpdateModel::$s_payment_method}, SAL-1411).
  * To use for other cases, please consider extending code of this API.
  *
  * @method WlModelRequest post() Updates a `Stripe` Payment Intent.  Adjusts the amount and surcharge of the Payment Intent created for the Stripe Payment Element  form when the cart contents change, keeping the underlying payment transaction in sync.
@@ -92,7 +93,12 @@ class PaymentIntentUpdateModel extends WlModelAbstract
    * Payment amount to set.
    * Required.
    *
-   * @post post
+   * With {@link PaymentIntentUpdateModel::$s_payment_method} for a business that is under the rule of the surcharge it is
+   * the amount without the surcharge, and the answer gives the total with the surcharge decided by the server. A form
+   * that posts the model with the answer again, the total in it and the surcharge, gets the same: the posted surcharge
+   * is taken off the amount first.
+   *
+   * @post post,result
    * @var string
    */
   public $m_amount = '0.00';
@@ -101,7 +107,11 @@ class PaymentIntentUpdateModel extends WlModelAbstract
    * Surcharge amount to set.
    * Required.
    *
-   * @post post
+   * With {@link PaymentIntentUpdateModel::$s_payment_method} for a business that is under the rule of the surcharge the
+   * posted value is not charged: the surcharge is decided by the server and comes in the answer. The value only tells
+   * how much of {@link PaymentIntentUpdateModel::$m_amount} is the surcharge of an earlier answer.
+   *
+   * @post post,result
    * @var string
    */
   public $m_surcharge = '0.00';
@@ -123,6 +133,23 @@ class PaymentIntentUpdateModel extends WlModelAbstract
    * @var string
    */
   public $s_payment_intent = '';
+
+  /**
+   * The payment method of the new card to attach to the Payment Intent, `null` if there is none.
+   *
+   * The card form makes it after the card is entered (`stripe.createPaymentMethod()` of the Payment Element), and the
+   * payment is confirmed in the browser with the client secret alone. Stripe tells whether the card can be surcharged
+   * and the maximum only when a payment method is attached, so the server attaches it, decides the surcharge and sets
+   * the amount and the surcharge on the Payment Intent and on the transaction. A changed card is a new payment
+   * method: the step is repeated, and the amount and the surcharge are put back by the same request. Not for a
+   * Checkout Session, and not for a payment that is not under the rule of the surcharge (the business has no surcharge
+   * of the card, the country is not one of the rule, or the switch of the feature is off): the call is refused with
+   * `payment-method-rule`.
+   *
+   * @post post
+   * @var string|null
+   */
+  public $s_payment_method = null;
 
   /**
    * Payment owner user key.

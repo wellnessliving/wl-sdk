@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Quiz\Variable;
 /**
  * List of variables.
  *
- * Last used ID: 42.
+ * Last used ID: 43.
  */
 class VariableSid
 {
@@ -183,6 +183,14 @@ class VariableSid
    * Scheduled billing amount.
    */
   const PAYMENT_AMOUNT = 35;
+
+  /**
+   * The client's billing day, such as 15th, from the membership bought with this form or contract.
+   * Empty when no membership billed by the month is bought with it.
+   *
+   * @title The client's billing day, such as 15th, from the membership bought with this form or contract. Empty when no membership billed by the month is bought with it.
+   */
+  const PAYMENT_DAY_OF_MONTH = 43;
 
   /**
    * The payment method used for the purchase.

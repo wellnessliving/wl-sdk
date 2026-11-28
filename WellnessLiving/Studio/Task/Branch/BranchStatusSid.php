@@ -33,7 +33,7 @@ class BranchStatusSid
   /**
    * The branch and all related things (catalogs in the repository, site) are ready to use.
    *
-   * This action is triggered from <tt>BranchCreate</tt> build.
+   * This action is triggered from `BranchCreate` build.
    *
    * The branch in this status may be transitioned only to {@link BranchStatusSid::DELETING}.
    */

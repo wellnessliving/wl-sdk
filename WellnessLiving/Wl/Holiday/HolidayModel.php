@@ -32,7 +32,7 @@ class HolidayModel extends WlModelAbstract
   public $dl_work = '';
 
   /**
-   * <tt>true</tt> if the business has a closed day on the date {@link HolidayModel::$dl_work}, <tt>false</tt> if otherwise.
+   * `true` if the business has a closed day on the date {@link HolidayModel::$dl_work}, `false` if otherwise.
    *
    * @get result
    * @var bool

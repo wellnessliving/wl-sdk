@@ -55,12 +55,12 @@ class Sid
   const OTHER = 8;
 
   /**
-   * <tt>QuickPay</tt> Bonus.
+   * `QuickPay` Bonus.
    */
   const QUICKPAY_BONUS = 5;
 
   /**
-   * <tt>QuickPay</tt> Merchant Processing.
+   * `QuickPay` Merchant Processing.
    */
   const QUICKPAY_MERCHANT = 6;
 }

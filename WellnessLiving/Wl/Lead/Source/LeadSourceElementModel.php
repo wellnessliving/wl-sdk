@@ -34,7 +34,7 @@ class LeadSourceElementModel extends WlModelAbstract
    *   <dt>string `k_skin`</dt>
    *   <dd>
    *     Key of the lead skin. 
-   * Will be set only in case if <var>id_lead_source</var> is {@link ModeSid::WIDGET} and
+   * Will be set only in case if `id_lead_source` is {@link ModeSid::WIDGET} and
    * widget can't be used for "Add Lead" form. `false` - otherwise.
    *   </dd>
    * 

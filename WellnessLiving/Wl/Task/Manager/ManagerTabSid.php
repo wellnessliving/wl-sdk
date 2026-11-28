@@ -25,6 +25,11 @@ class ManagerTabSid
   const FUTURE = 2;
 
   /**
+   * Show the tasks that are overdue: not completed, with the due date and time that have passed.
+   */
+  const OVERDUE = 5;
+
+  /**
    * Show tasks for today.
    */
   const TODAY = 1;

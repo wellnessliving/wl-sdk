@@ -18,12 +18,12 @@ class Sid
    * Class pass integration.
    *
    * If value of this constant is changed you must change the triggers:
-   *   - <tt>\Wl\ClassPass\BusinessNumberBusinessDeleteTrigger.sql</tt>
-   *   - <tt>\Wl\ClassPass\BusinessNumberBusinessInsertTrigger.sql</tt>
-   *   - <tt>\Wl\ClassPass\BusinessNumberBusinessUpdateTrigger.sql</tt>
-   *   - <tt>\Wl\ClassPass\BusinessNumberBusinessIntegrationDeleteTrigger.sql</tt>
-   *   - <tt>\Wl\ClassPass\BusinessNumberBusinessIntegrationInsertTrigger.sql</tt>
-   *   - <tt>\Wl\ClassPass\BusinessNumberBusinessIntegrationUpdateTrigger.sql</tt>
+   *   - `\Wl\ClassPass\BusinessNumberBusinessDeleteTrigger.sql`
+   *   - `\Wl\ClassPass\BusinessNumberBusinessInsertTrigger.sql`
+   *   - `\Wl\ClassPass\BusinessNumberBusinessUpdateTrigger.sql`
+   *   - `\Wl\ClassPass\BusinessNumberBusinessIntegrationDeleteTrigger.sql`
+   *   - `\Wl\ClassPass\BusinessNumberBusinessIntegrationInsertTrigger.sql`
+   *   - `\Wl\ClassPass\BusinessNumberBusinessIntegrationUpdateTrigger.sql`
    */
   const CLASS_PASS = 1;
 

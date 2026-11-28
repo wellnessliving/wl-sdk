@@ -31,16 +31,16 @@ class BusinessDesignModel extends WlModelAbstract
    *   <dd>Logo style ID. For more details, see {@link RsBusinessDesignLogoStyleSid}.</dd>
    * 
    *   <dt>bool `is_attend_self`</dt>
-   *   <dd>If <tt>true</tt> clients can check-in using the Client Web App and Achieve Web App.</dd>
+   *   <dd>If `true` clients can check-in using the Client Web App and Achieve Web App.</dd>
    * 
    *   <dt>bool `is_appointment_capacity`</dt>
-   *   <dd>If <tt>true</tt> the capacity and number of clients signed up to the appointment will be shown.</dd>
+   *   <dd>If `true` the capacity and number of clients signed up to the appointment will be shown.</dd>
    * 
    *   <dt>bool `is_class_capacity`</dt>
-   *   <dd>If <tt>true</tt> the capacity and number of clients signed up to the class will be shown.</dd>
+   *   <dd>If `true` the capacity and number of clients signed up to the class will be shown.</dd>
    * 
    *   <dt>bool `is_class_quick`</dt>
-   *   <dd>If <tt>true</tt>, the quick class filter will be shown.</dd>
+   *   <dd>If `true`, the quick class filter will be shown.</dd>
    * 
    *   <dt>bool `is_class_spot_only`</dt>
    *   <dd>
@@ -52,7 +52,7 @@ class BusinessDesignModel extends WlModelAbstract
    *   <dd>Whether Meta Conversion API Access Token is set.</dd>
    * 
    *   <dt>bool `is_show_name`</dt>
-   *   <dd>If <tt>true</tt>, the business name will be shown.</dd>
+   *   <dd>If `true`, the business name will be shown.</dd>
    * 
    *   <dt>string `s_color_background`</dt>
    *   <dd>Background color of frontend.</dd>
@@ -117,7 +117,7 @@ class BusinessDesignModel extends WlModelAbstract
   /**
    * Business key to get design data.
    *
-   * May be <tt>null</tt>. In this case default business design data is returned.
+   * May be `null`. In this case default business design data is returned.
    *
    * @get get
    * @var string

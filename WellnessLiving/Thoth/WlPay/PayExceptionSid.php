@@ -1308,15 +1308,15 @@ class PayExceptionSid
   /**
    * Amount about to refund is larger then the current rest of the transaction.
    *
-   * Current rest is either <tt>rs_pay_transaction.f_amount</tt> for transactions that was not refunded before,
-   * or <tt>rs_pay_transaction_refund.f_amount</tt> for partially refunded transactions.
+   * Current rest is either `rs_pay_transaction.f_amount` for transactions that was not refunded before,
+   * or `rs_pay_transaction_refund.f_amount` for partially refunded transactions.
    */
   const REFUND_REST = 49;
 
   /**
    * Transaction can not be refunded because it is in an invalid status.
    *
-   * Status of the transaction is stored in <tt>rs_pay_transaction.id_pay_transaction_status</tt>.
+   * Status of the transaction is stored in `rs_pay_transaction.id_pay_transaction_status`.
    */
   const REFUND_STATUS = 48;
 

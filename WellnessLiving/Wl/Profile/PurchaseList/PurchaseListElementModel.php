@@ -160,6 +160,21 @@ class PurchaseListElementModel extends WlModelAbstract
   public $dl_start;
 
   /**
+   * The local date in MySQL format when the purchase option first started, before any renewal.
+   * Only available if the item is a promotion.
+   *
+   * For a purchase option that was never renewed, this is the same as {@link PurchaseListElementModel::$dl_start}
+   * unless its start date was moved later.
+   *
+   * `null` if the purchase option has not started yet (for example, a pass before its first visit) or if the item
+   * is not a promotion.
+   *
+   * @get result
+   * @var string|null
+   */
+  public $dl_start_first = null;
+
+  /**
    * The local date of cancellation in MySQL format. Only available if the item is a membership.
    *
    * @get result
@@ -259,7 +274,7 @@ class PurchaseListElementModel extends WlModelAbstract
   public $i_discount_count;
 
   /**
-   * The duration of the promotion. The measurement unit is <var>id_duration</var>. This field is only added for promotions.
+   * The duration of the promotion. The measurement unit is `id_duration`. This field is only added for promotions.
    *
    * @get result
    * @var int
@@ -369,7 +384,7 @@ class PurchaseListElementModel extends WlModelAbstract
   /**
    * The type of duration for the promotion. This is used only for membership-type promotions. This determines
    * whether the promotion lasts indefinitely, has a fixed duration, or ends on a specific date. The measurement unit
-   * for key <var>i_payment_period</var>. One of the {@link WlDurationTypeSid} constants.
+   * for key `i_payment_period`. One of the {@link WlDurationTypeSid} constants.
    *
    * @get result
    * @var int
@@ -378,7 +393,7 @@ class PurchaseListElementModel extends WlModelAbstract
 
   /**
    * The ID of the promotion program. This is used only for promotions.
-   * The measurement unit for key <var>i_payment_period</var>. The ID of promotion program type.
+   * The measurement unit for key `i_payment_period`. The ID of promotion program type.
    * One of the {@link WlProgramTypeSid} constants.
    *
    * @get result
@@ -387,7 +402,7 @@ class PurchaseListElementModel extends WlModelAbstract
   public $id_program_type;
 
   /**
-   * The ID of the purchase item type. The measurement unit for key <var>i_payment_period</var>.
+   * The ID of the purchase item type. The measurement unit for key `i_payment_period`.
    * The ID of purchase item type. One of the {@link WlPurchaseItemSid} constants.
    *
    * @get result

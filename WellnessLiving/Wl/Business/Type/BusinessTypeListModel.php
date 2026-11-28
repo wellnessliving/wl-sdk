@@ -40,7 +40,7 @@ class BusinessTypeListModel extends WlModelAbstract
    *       <dt>bool `is_resize`</dt>
    *       <dd>
    *         Whether thumbnail is a resized variant of original image.
-   *  If set to `false`, value returned in <var>url_thumbnail</var> equals value in <var>url_view</var>.
+   *  If set to `false`, value returned in `url_thumbnail` equals value in `url_view`.
    *       </dd>
    * 
    *       <dt>string `url_thumbnail`</dt>

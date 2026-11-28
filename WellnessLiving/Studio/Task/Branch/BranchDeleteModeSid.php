@@ -3,7 +3,7 @@
 namespace WellnessLiving\Studio\Task\Branch;
 
 /**
- *  List of the available modes for <tt>BranchDelete</tt> build.
+ *  List of the available modes for `BranchDelete` build.
  */
 class BranchDeleteModeSid
 {

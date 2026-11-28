@@ -13,7 +13,7 @@ namespace WellnessLiving\Wl\Field;
 class WlFieldTypeSid
 {
   /**
-   * Checkbox field. The <tt>s_value</tt> for this type of field can be 1 if checkbox is checked and 0 otherwise.
+   * Checkbox field. The `s_value` for this type of field can be 1 if checkbox is checked and 0 otherwise.
    */
   const CHECKBOX = 2;
 

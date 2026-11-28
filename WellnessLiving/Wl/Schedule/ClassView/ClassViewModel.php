@@ -111,7 +111,7 @@ class ClassViewModel extends WlModelAbstract
    * 
    * Each element has `k_ticket_option`, `m_price`, `m_price_early` and `text_title` keys. `m_price_early` is
    * taken from the settings of the event, and is returned even when the early bird period is over:
-   * the client decides whether to apply it, see <var>dt_early</var> and <var>s_timezone_location</var>.
+   * the client decides whether to apply it, see `dt_early` and `s_timezone_location`.
    *     <dl>
    *       <dt>string `k_ticket_option`</dt>
    *       <dd>
@@ -146,11 +146,11 @@ class ClassViewModel extends WlModelAbstract
    *   <dd>
    *     The last date when the early bird price is applied, in MySQL date format, the date itself included. `null`
    * if the event has no early bird. The early bird price applies while the current date in the timezone
-   * <var>s_timezone_location</var> is not later than this date.
+   * `s_timezone_location` is not later than this date.
    *   </dd>
    * 
    *   <dt>string `html_deny_reason`</dt>
-   *   <dd>Reason why client can not book class. Not empty only if <var>can_book</var> is `false`.</dd>
+   *   <dd>Reason why client can not book class. Not empty only if `can_book` is `false`.</dd>
    * 
    *   <dt>string `html_description`</dt>
    *   <dd>Class description.</dd>
@@ -195,7 +195,7 @@ class ClassViewModel extends WlModelAbstract
    *   <dd>Number of usages of promotion required to pay for a single class session.</dd>
    * 
    *   <dt>int|null `i_wait_limit`</dt>
-   *   <dd>Limit of wait list. <tt>null</tt> if limit is not set.</dd>
+   *   <dd>Limit of wait list. `null` if limit is not set.</dd>
    * 
    *   <dt>int `id_deny_reason`</dt>
    *   <dd>ID of deny reason. One of {@link DenyReasonSid} constants.</dd>
@@ -203,7 +203,7 @@ class ClassViewModel extends WlModelAbstract
    *   <dt>bool `is_block`</dt>
    *   <dd>
    *     `true` if the event is a block event: all its sessions are booked together. `false` for a non-block event
-   * and for a class. Makes sense only if <var>is_event</var> is `true`.
+   * and for a class. Makes sense only if `is_event` is `true`.
    *   </dd>
    * 
    *   <dt>bool `is_book`</dt>
@@ -252,8 +252,8 @@ class ClassViewModel extends WlModelAbstract
    *   <dt>string `s_timezone_location`</dt>
    *   <dd>
    *     Identifier of the timezone of the location of the session (for example `America/New_York`). Unlike
-   * <var>text_timezone</var>, it never depends on the timezone of the client. Use it to find out whether the
-   * early bird price is still applied, see <var>dt_early</var>.
+   * `text_timezone`, it never depends on the timezone of the client. Use it to find out whether the
+   * early bird price is still applied, see `dt_early`.
    *   </dd>
    * 
    *   <dt>string `s_title`</dt>
@@ -413,7 +413,7 @@ class ClassViewModel extends WlModelAbstract
    * 
    * Each element has `k_ticket_option`, `m_price`, `m_price_early` and `text_title` keys. `m_price_early` is
    * taken from the settings of the event, and is returned even when the early bird period is over:
-   * the client decides whether to apply it, see <var>dt_early</var> and <var>s_timezone_location</var>.
+   * the client decides whether to apply it, see `dt_early` and `s_timezone_location`.
    *         <dl>
    *           <dt>string `k_ticket_option`</dt>
    *           <dd>
@@ -448,11 +448,11 @@ class ClassViewModel extends WlModelAbstract
    *       <dd>
    *         The last date when the early bird price is applied, in MySQL date format, the date itself included. `null`
    * if the event has no early bird. The early bird price applies while the current date in the timezone
-   * <var>s_timezone_location</var> is not later than this date.
+   * `s_timezone_location` is not later than this date.
    *       </dd>
    * 
    *       <dt>string `html_deny_reason`</dt>
-   *       <dd>Reason why client can not book class. Not empty only if <var>can_book</var> is `false`.</dd>
+   *       <dd>Reason why client can not book class. Not empty only if `can_book` is `false`.</dd>
    * 
    *       <dt>string `html_description`</dt>
    *       <dd>Class description.</dd>
@@ -497,7 +497,7 @@ class ClassViewModel extends WlModelAbstract
    *       <dd>Number of usages of promotion required to pay for a single class session.</dd>
    * 
    *       <dt>int|null `i_wait_limit`</dt>
-   *       <dd>Limit of wait list. <tt>null</tt> if limit is not set.</dd>
+   *       <dd>Limit of wait list. `null` if limit is not set.</dd>
    * 
    *       <dt>int `id_deny_reason`</dt>
    *       <dd>ID of deny reason. One of {@link DenyReasonSid} constants.</dd>
@@ -505,7 +505,7 @@ class ClassViewModel extends WlModelAbstract
    *       <dt>bool `is_block`</dt>
    *       <dd>
    *         `true` if the event is a block event: all its sessions are booked together. `false` for a non-block event
-   * and for a class. Makes sense only if <var>is_event</var> is `true`.
+   * and for a class. Makes sense only if `is_event` is `true`.
    *       </dd>
    * 
    *       <dt>bool `is_book`</dt>
@@ -554,8 +554,8 @@ class ClassViewModel extends WlModelAbstract
    *       <dt>string `s_timezone_location`</dt>
    *       <dd>
    *         Identifier of the timezone of the location of the session (for example `America/New_York`). Unlike
-   * <var>text_timezone</var>, it never depends on the timezone of the client. Use it to find out whether the
-   * early bird price is still applied, see <var>dt_early</var>.
+   * `text_timezone`, it never depends on the timezone of the client. Use it to find out whether the
+   * early bird price is still applied, see `dt_early`.
    *       </dd>
    * 
    *       <dt>string `s_title`</dt>

@@ -5,7 +5,7 @@ namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
 /**
  * A list of customer statuses.
  *
- * Corresponds to <tt>UserStatusType</tt> enumeration in API documentation.
+ * Corresponds to `UserStatusType` enumeration in API documentation.
  */
 class CustomerStatusSid
 {

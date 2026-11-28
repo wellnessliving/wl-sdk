@@ -283,7 +283,7 @@ class SubscribeModel extends WlModelAbstract
    *   <dt>string `uid_actor`</dt>
    *   <dd>Key of the actor.
    * 
-   * <tt>admin</tt> - for WebSocket channel for which admins subscribed.</dd>
+   * `admin` - for WebSocket channel for which admins subscribed.</dd>
    * </dl>
    * 
    * Parameters for `34`:
@@ -400,7 +400,7 @@ class SubscribeModel extends WlModelAbstract
    *   <dt>string|null `k_alert`</dt>
    *   <dd>Key of the alert that was just sent.
    * 
-   * <tt>null</tt> means alert was read.</dd>
+   * `null` means alert was read.</dd>
    * </dl>
    * 
    * Parameters for `1869`:
@@ -535,7 +535,7 @@ class SubscribeModel extends WlModelAbstract
    *       <dd>Date/time of start.</dd>
    * 
    *       <dt>bool `is_cancel`</dt>
-   *       <dd><tt>true</tt> if book was canceled; <tt>false</tt> otherwise.</dd>
+   *       <dd>`true` if book was canceled; `false` otherwise.</dd>
    * 
    *       <dt>string `s_key`</dt>
    *       <dd>Book key. </dd>
@@ -636,18 +636,14 @@ class SubscribeModel extends WlModelAbstract
    *   <dd>Start of change interval.</dd>
    * 
    *   <dt>string|null `k_class_tab_new`</dt>
-   *   <dd>
-   *     New "Book now" tab primary key in {@link TabSid} table.
+   *   <dd>New "Book now" tab primary key in {@link TabSid} table.
    * 
-   * <tt>null</tt> means system default tab.
-   *   </dd>
+   * `null` means system default tab.</dd>
    * 
    *   <dt>string|null `k_class_tab_old`</dt>
-   *   <dd>
-   *     Old "Book now" tab primary key in {@link TabSid} table.
+   *   <dd>Old "Book now" tab primary key in {@link TabSid} table.
    * 
-   * <tt>null</tt> means system default tab.
-   *   </dd>
+   * `null` means system default tab.</dd>
    * </dl>
    * 
    * Parameters for `1834`:
@@ -855,7 +851,7 @@ class SubscribeModel extends WlModelAbstract
    * Parameters for `41`:
    * <dl>
    *   <dt>bool `is_grant`</dt>
-   *   <dd><tt>true</tt> - access is granted; <tt>false</tt> - denied.</dd>
+   *   <dd>`true` - access is granted; `false` - denied.</dd>
    * 
    *   <dt>string `text_full_name`</dt>
    *   <dd>Full name of user-receiver of response.</dd>
@@ -886,7 +882,7 @@ class SubscribeModel extends WlModelAbstract
    *       <dd>Date/time of start.</dd>
    * 
    *       <dt>bool `is_cancel`</dt>
-   *       <dd><tt>true</tt> if book was canceled; <tt>false</tt> otherwise.</dd>
+   *       <dd>`true` if book was canceled; `false` otherwise.</dd>
    * 
    *       <dt>string `s_key`</dt>
    *       <dd>Book key. </dd>
@@ -1108,10 +1104,10 @@ class SubscribeModel extends WlModelAbstract
    *       <dd>Date and time, when SMS messages were sent, in MySQL format.</dd>
    * 
    *       <dt>bool `is_automated`</dt>
-   *       <dd><tt>true</tt> if SMS was sent from task, <tt>false</tt> - if the staff member sent SMS.</dd>
+   *       <dd>`true` if SMS was sent from task, `false` - if the staff member sent SMS.</dd>
    * 
    *       <dt>bool `is_outbound`</dt>
-   *       <dd><tt>true</tt> if staff member sent SMS, <tt>false</tt> - if the client sent the SMS.</dd>
+   *       <dd>`true` if staff member sent SMS, `false` - if the client sent the SMS.</dd>
    * 
    *       <dt>string `k_sms_history`</dt>
    *       <dd>The key of SMS history. </dd>
@@ -1138,7 +1134,7 @@ class SubscribeModel extends WlModelAbstract
    *       <dd>The time when SMS was sent.</dd>
    * 
    *       <dt>string|null `uid_sender`</dt>
-   *       <dd>The UID of the sender, <tt>null</tt> - if SMS sent from task.</dd>
+   *       <dd>The UID of the sender, `null` - if SMS sent from task.</dd>
    *     </dl>
    *   </dd>
    * 

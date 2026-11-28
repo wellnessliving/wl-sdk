@@ -129,9 +129,9 @@ class AddModel extends WlModelAbstract
   /**
    * Defines whether only single session can be booked for block event.
    *
-   * <tt>true</tt> Only current session of the block event will be booked in a case if staff event has appropriate setting to do this action.
+   * `true` Only current session of the block event will be booked in a case if staff event has appropriate setting to do this action.
    *   In this case this session will be considered as session out of event block.
-   * <tt>false</tt> all available event sessions will be booked.
+   * `false` all available event sessions will be booked.
    *   In this case session will be considered as part of event block.
    *
    * @post get

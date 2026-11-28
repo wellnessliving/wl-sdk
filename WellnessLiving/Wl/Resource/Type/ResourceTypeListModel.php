@@ -53,7 +53,7 @@ class ResourceTypeListModel extends WlModelAbstract
 
   /**
    * Whether to return franchisee-created resource types (if business is franchisor).
-   * <tt>true</tt> to include franchisee-created resource types.
+   * `true` to include franchisee-created resource types.
    *
    * @get get
    * @var bool

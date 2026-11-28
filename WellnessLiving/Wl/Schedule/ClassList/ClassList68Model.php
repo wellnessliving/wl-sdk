@@ -143,7 +143,7 @@ class ClassList68Model extends WlModelAbstract
    *   <dt>bool[] `a_staff_quick_substitute`</dt>
    *   <dd>
    *     Whether staff or pay rate changed due quick substitution, for each staff member.
-   * Aligned by index with <var>a_staff_uid</var>.
+   * Aligned by index with `a_staff_uid`.
    *   </dd>
    * 
    *   <dt>string[] `a_staff_uid`</dt>
@@ -182,26 +182,26 @@ class ClassList68Model extends WlModelAbstract
    *   <dt>int|null `i_age_from`</dt>
    *   <dd>
    *     The minimum age restriction. Deprecated and is left only for back compatibility. `null` if
-   * {@link ClassList68Model::$a_session}'s <var>is_age_public</var> is `false` or age is not restricted.
+   * {@link ClassList68Model::$a_session}'s `is_age_public` is `false` or age is not restricted.
    *   </dd>
    * 
    *   <dt>int|null `i_age_from_month`</dt>
-   *   <dd>The minimum age restriction (months). `null` if <var>is_age_public</var> is `false` or age is not restricted.</dd>
+   *   <dd>The minimum age restriction (months). `null` if `is_age_public` is `false` or age is not restricted.</dd>
    * 
    *   <dt>int|null `i_age_from_year`</dt>
-   *   <dd>The minimum age restriction (years). `null` if <var>is_age_public</var> is `false` or age is not restricted.</dd>
+   *   <dd>The minimum age restriction (years). `null` if `is_age_public` is `false` or age is not restricted.</dd>
    * 
    *   <dt>int|null `i_age_to`</dt>
    *   <dd>
    *     The maximum age restriction. Deprecated and is left only for back compatibility. `null` if
-   * <var>is_age_public</var> is `false` or age is not restricted.
+   * `is_age_public` is `false` or age is not restricted.
    *   </dd>
    * 
    *   <dt>int|null `i_age_to_month`</dt>
-   *   <dd>The maximum age restriction (months). `null` if <var>is_age_public</var> is `false` or age is not restricted.</dd>
+   *   <dd>The maximum age restriction (months). `null` if `is_age_public` is `false` or age is not restricted.</dd>
    * 
    *   <dt>int|null `i_age_to_year`</dt>
-   *   <dd>The maximum age restriction (years). `null` if <var>is_age_public</var> is `false` or age is not restricted.</dd>
+   *   <dd>The maximum age restriction (years). `null` if `is_age_public` is `false` or age is not restricted.</dd>
    * 
    *   <dt>int `i_book`</dt>
    *   <dd>Count of visits on this class.</dd>
@@ -218,7 +218,7 @@ class ClassList68Model extends WlModelAbstract
    *   <dt>int|null `i_ticket_attend`</dt>
    *   <dd>
    *     Number of the tickets of the session that are checked in. `null` if the session is not a session of a
-   * ticketed event (see <var>is_ticket</var>).
+   * ticketed event (see `is_ticket`).
    * A visit checked in without a ticket is not counted. The same rule is used by the ticket check-in scanner,
    *
    *   </dd>
@@ -226,9 +226,9 @@ class ClassList68Model extends WlModelAbstract
    *   <dt>int|null `i_ticket_sold`</dt>
    *   <dd>
    *     Number of the tickets of the session that are sold. `null` if the session is not a session of a ticketed
-   * event (see <var>is_ticket</var>).
+   * event (see `is_ticket`).
    * Every ticket that is not cancelled is sold, including a ticket whose holder has not come. A visit without a
-   * ticket is not counted, so unlike <var>i_book</var> this number does not include regular bookings and the
+   * ticket is not counted, so unlike `i_book` this number does not include regular bookings and the
    * wait list.
    *   </dd>
    * 
@@ -240,7 +240,7 @@ class ClassList68Model extends WlModelAbstract
    * 
    *   <dt>int `i_wait_spot`</dt>
    *   <dd>
-   *     Position of the current client (<var>uid</var>) in the wait list for this session. `0` if the client is not
+   *     Position of the current client (`uid`) in the wait list for this session. `0` if the client is not
    * on the wait list, or if the business hides wait list position (fastest-response wait list promotion).
    *   </dd>
    * 
@@ -253,7 +253,7 @@ class ClassList68Model extends WlModelAbstract
    *   <dt>bool `is_block`</dt>
    *   <dd>
    *     `true` if the event is a block event: all its sessions are booked together. `false` for a non-block event
-   * and for a class. Makes sense only if <var>is_event</var> is `true`.
+   * and for a class. Makes sense only if `is_event` is `true`.
    *   </dd>
    * 
    *   <dt>bool|null `is_book`</dt>
@@ -290,7 +290,7 @@ class ClassList68Model extends WlModelAbstract
    *   <dt>bool `is_ticket`</dt>
    *   <dd>
    *     `true` if the event is a ticketed event; `false` otherwise.
-   * Tickets are booked into the same capacity as regular bookings, so <var>i_capacity</var> and <var>i_book</var>
+   * Tickets are booked into the same capacity as regular bookings, so `i_capacity` and `i_book`
    * show how many tickets are sold and whether the event is sold out.
    *   </dd>
    * 
@@ -298,7 +298,7 @@ class ClassList68Model extends WlModelAbstract
    *   <dd>If `true`, this class is virtual. Otherwise, this will be `false`.</dd>
    * 
    *   <dt>bool `is_wait`</dt>
-   *   <dd>`true` if the current client (<var>uid</var>) is on the wait list for this session; `false` otherwise.</dd>
+   *   <dd>`true` if the current client (`uid`) is on the wait list for this session; `false` otherwise.</dd>
    * 
    *   <dt>bool|null `is_wait_list`</dt>
    *   <dd>
@@ -333,7 +333,7 @@ class ClassList68Model extends WlModelAbstract
    *   <dt>string `url_virtual_join`</dt>
    *   <dd>
    *     Link to virtual service. Empty string if the class isn't virtual, or if the current client
-   * (<var>uid</var>) has not booked/waitlisted this session, or joining isn't available yet.
+   * (`uid`) has not booked/waitlisted this session, or joining isn't available yet.
    *   </dd>
    * </dl>
    * @post result
@@ -493,8 +493,8 @@ class ClassList68Model extends WlModelAbstract
 
   /**
    * Whether to compute and add the per-session booking status fields to each element of
-   * {@link ClassList68Model::$a_session}: <var>can_book</var>, <var>is_book</var>, <var>is_wait_list</var>,
-   * <var>id_deny_reason</var>.
+   * {@link ClassList68Model::$a_session}: `can_book`, `is_book`, `is_wait_list`,
+   * `id_deny_reason`.
    *
    *  It requires evaluating the full
    * booking policy (promotions, family accounts, resource availability, etc.) for every returned session, which

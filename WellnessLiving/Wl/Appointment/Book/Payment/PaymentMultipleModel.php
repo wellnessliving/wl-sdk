@@ -61,20 +61,20 @@ class PaymentMultipleModel extends WlModelAbstract
    * 
    *       <dt>bool `is_pay_later`</dt>
    *       <dd>
-   *         This will be <tt>true</tt> if the customer wants to pay upon their visit. Otherwise, this will be <tt>false</tt>
+   *         This will be `true` if the customer wants to pay upon their visit. Otherwise, this will be `false`
    * if the user wants to pay now.
    *       </dd>
    * 
    *       <dt>bool `is_purchase_previous`</dt>
    *       <dd>
-   *         This will be <tt>true</tt> if the Purchase Option that was selected for another appointment from the batch
-   * must be used for this appointment. Otherwise, this will be <tt>false</tt>.
+   *         This will be `true` if the Purchase Option that was selected for another appointment from the batch
+   * must be used for this appointment. Otherwise, this will be `false`.
    *       </dd>
    * 
    *       <dt>bool `is_wait_list_unpaid`</dt>
    *       <dd>
-   *         This will be <tt>true</tt> if the customer is booked into the wait list and doesn't have to pay.
-   * Otherwise, this will be <tt>false</tt> if the customer is booking to an active list (or if the wait list booking
+   *         This will be `true` if the customer is booked into the wait list and doesn't have to pay.
+   * Otherwise, this will be `false` if the customer is booking to an active list (or if the wait list booking
    * should be paid now).
    *       </dd>
    * 
@@ -173,20 +173,20 @@ class PaymentMultipleModel extends WlModelAbstract
    * 
    *       <dt>bool `is_pay_later`</dt>
    *       <dd>
-   *         This will be <tt>true</tt> if the customer wants to pay upon their visit. Otherwise, this will be <tt>false</tt>
+   *         This will be `true` if the customer wants to pay upon their visit. Otherwise, this will be `false`
    * if the user wants to pay now.
    *       </dd>
    * 
    *       <dt>bool `is_purchase_previous`</dt>
    *       <dd>
-   *         This will be <tt>true</tt> if the Purchase Option that was selected for another appointment from the batch
-   * must be used for this appointment. Otherwise, this will be <tt>false</tt>.
+   *         This will be `true` if the Purchase Option that was selected for another appointment from the batch
+   * must be used for this appointment. Otherwise, this will be `false`.
    *       </dd>
    * 
    *       <dt>bool `is_wait_list_unpaid`</dt>
    *       <dd>
-   *         This will be <tt>true</tt> if the customer is booked into the wait list and doesn't have to pay.
-   * Otherwise, this will be <tt>false</tt> if the customer is booking to an active list (or if the wait list booking
+   *         This will be `true` if the customer is booked into the wait list and doesn't have to pay.
+   * Otherwise, this will be `false` if the customer is booking to an active list (or if the wait list booking
    * should be paid now).
    *       </dd>
    * 
@@ -398,7 +398,7 @@ class PaymentMultipleModel extends WlModelAbstract
    *   <dt>array `a_tax`</dt>
    *   <dd>
    *     A list of taxes to apply containing information about taxes.
-   * The array keys are <tt>k_tax</tt> keys. Each element contains the following fields:
+   * The array keys are `k_tax` keys. Each element contains the following fields:
    *     <dl>
    *       <dt>string `m_tax`</dt>
    *       <dd>The tax rate.</dd>
@@ -457,7 +457,7 @@ class PaymentMultipleModel extends WlModelAbstract
    *   <dt>array `a_tax`</dt>
    *   <dd>
    *     A list of taxes to apply containing information about taxes.
-   * The array keys are <tt>k_tax</tt> keys. Each element contains the following fields:
+   * The array keys are `k_tax` keys. Each element contains the following fields:
    *     <dl>
    *       <dt>string `m_tax`</dt>
    *       <dd>The tax rate.</dd>

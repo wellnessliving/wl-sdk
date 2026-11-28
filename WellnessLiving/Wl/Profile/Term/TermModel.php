@@ -14,7 +14,7 @@ class TermModel extends WlModelAbstract
 {
   /**
    * The date/time of the waiver confirmation.
-   * <tt>null</tt> if waiver is not confirmed.
+   * `null` if waiver is not confirmed.
    *
    * @get result
    * @var string|null
@@ -39,7 +39,7 @@ class TermModel extends WlModelAbstract
 
   /**
    * The IP address from which the confirmation was carried out.
-   * <tt>null</tt> if waiver is not confirmed.
+   * `null` if waiver is not confirmed.
    *
    * @get result
    * @var string|null
@@ -48,7 +48,7 @@ class TermModel extends WlModelAbstract
 
   /**
    * Flag of successful saving agreement.
-   * <tt>true</tt> if agreement was sign up successful <tt>false</tt> - otherwise.
+   * `true` if agreement was sign up successful `false` - otherwise.
    *
    * @get result
    * @var bool
@@ -64,12 +64,22 @@ class TermModel extends WlModelAbstract
   public $k_business = '0';
 
   /**
-   * The user's name.
+   * The full name of the user who signed the waiver.
+   * It is the name of the user to show information for, if he signed the waiver himself or has not signed it yet.
    *
    * @get result
    * @var string
    */
   public $s_name;
+
+  /**
+   * The full name of the user to show information for, if a relative signed the waiver on his behalf.
+   * Empty if the user signed the waiver himself or has not signed it yet.
+   *
+   * @get result
+   * @var string
+   */
+  public $text_sign_for = '';
 
   /**
    * The key of the user to show information for.
@@ -81,7 +91,7 @@ class TermModel extends WlModelAbstract
 
   /**
    * The URL to the image with the client's signature.
-   * <tt>false</tt> if waiver is not confirmed.
+   * `false` if waiver is not confirmed.
    *
    * @get result
    * @var string|false

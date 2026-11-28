@@ -262,7 +262,7 @@ class PaymentModel extends WlModelAbstract
    *
    * <dl>
    *   <dt>int `i_index`</dt>
-   *   <dd>The number of asset(s). The actual number is returned for assets with a quantity greater than <tt>1</tt>.</dd>
+   *   <dd>The number of asset(s). The actual number is returned for assets with a quantity greater than `1`.</dd>
    * 
    *   <dt>string `k_resource`</dt>
    *   <dd>The key of the asset. </dd>

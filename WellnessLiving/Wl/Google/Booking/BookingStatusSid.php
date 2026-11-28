@@ -54,15 +54,15 @@ class BookingStatusSid
    * Booking is awaiting confirmation by the user before it can transition into
    *
    * This status has different names in server and client implementations.
-   * In server implementation, it is read as <tt>PENDING_USER_CONFIRMATION</tt>, but in client implementation should
-   * read <tt>PENDING_CLIENT_CONFIRMATION</tt>.
+   * In server implementation, it is read as `PENDING_USER_CONFIRMATION`, but in client implementation should
+   * read `PENDING_CLIENT_CONFIRMATION`.
    *
-   * By email, Google support said that correct reading is <tt>PENDING_CLIENT_CONFIRMATION</tt>, but only
-   * <tt>PENDING_USER_CONFIRMATION</tt> understood by gRPC service. For this reason, <tt>PENDING_USER_CONFIRMATION</tt>
+   * By email, Google support said that correct reading is `PENDING_CLIENT_CONFIRMATION`, but only
+   * `PENDING_USER_CONFIRMATION` understood by gRPC service. For this reason, `PENDING_USER_CONFIRMATION`
    * is selected to name this constant.
    *
    * Be careful when you change this constant. When {@link BookingStatusSid::packGoogle()} is called to form message for
-   * gRPC service, <tt>PENDING_USER_CONFIRMATION</tt> should be returned.
+   * gRPC service, `PENDING_USER_CONFIRMATION` should be returned.
    */
   const PENDING_USER_CONFIRMATION = 3;
 }

@@ -109,7 +109,7 @@ class ListModel extends WlModelAbstract
    * The primary keys of the selected businesses.
    * You can specify this instead of {@link ListModel::$k_business} to load data for many businesses in one call.
    *
-   * This is the same as <var>$a_business</var>, but serialized with JSON (to make the URL shorter).
+   * This is the same as `$a_business`, but serialized with JSON (to make the URL shorter).
    *
    * @get get
    * @var string

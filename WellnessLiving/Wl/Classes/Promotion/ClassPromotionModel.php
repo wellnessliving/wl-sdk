@@ -27,7 +27,7 @@ class ClassPromotionModel extends WlModelAbstract
    *   <dd>One of the {@link WlProgramSid} constants.</dd>
    * 
    *   <dt>bool `is_select`</dt>
-   *   <dd><tt>true</tt> if the promotion is related to the class or event, <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if the promotion is related to the class or event, `false` otherwise.</dd>
    * </dl>
    * @get result
    * @var array[]

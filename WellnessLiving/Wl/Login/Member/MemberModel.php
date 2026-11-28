@@ -19,7 +19,7 @@ class MemberModel extends WlModelAbstract
    * <dl>
    *   <dt>bool `can_enter`</dt>
    *   <dd>
-   *     <tt>true</tt> if the user is allowed to sign in into this business; <tt>false</tt> otherwise.
+   *     `true` if the user is allowed to sign in into this business; `false` otherwise.
    * 
    *   </dd>
    * 

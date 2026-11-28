@@ -77,7 +77,7 @@ class ScheduleListByTokenModel extends WlModelAbstract
    *   <dd>
    *     A list of staff members who will conduct the session.
    * 
-   * Deprecated, use <var>a_staff_list</var> instead.
+   * Deprecated, use `a_staff_list` instead.
    *   </dd>
    * 
    *   <dt>array `a_staff_info`</dt>
@@ -90,7 +90,7 @@ class ScheduleListByTokenModel extends WlModelAbstract
    *       <dd>Staff full name.</dd>
    * 
    *       <dt>bool `is_staff_change`</dt>
-   *       <dd><tt>true</tt> means staff is substituted, <tt>false</tt> simple staff member.</dd>
+   *       <dd>`true` means staff is substituted, `false` simple staff member.</dd>
    * 
    *       <dt>string `k_staff`</dt>
    *       <dd>Staff key. </dd>
@@ -148,29 +148,23 @@ class ScheduleListByTokenModel extends WlModelAbstract
    *   <dd>The ID of the service type. One of {@link WlServiceSid} constants.</dd>
    * 
    *   <dt>bool `is_arrive`</dt>
-   *   <dd>
-   *     For appointments: <tt>true</tt> if user has checked-in; <tt>false</tt> otherwise.
-   * For classes always <tt>null</tt>.
-   *   </dd>
+   *   <dd>For appointments: `true` if user has checked-in; `false` otherwise.
+   * For classes always `null`.</dd>
    * 
    *   <dt>bool `is_pay`</dt>
-   *   <dd>
-   *     For appointments: <tt>true</tt> if appointment is paid; <tt>false</tt> otherwise.
-   * For classes always <tt>null</tt>.
-   *   </dd>
+   *   <dd>For appointments: `true` if appointment is paid; `false` otherwise.
+   * For classes always `null`.</dd>
    * 
    *   <dt>bool `is_phone_call`</dt>
    *   <dd>
-   *     For appointments: <tt>true</tt> if the appointment was booked as a Phone Call; <tt>false</tt> otherwise.
-   * This is the type of the service at the time of booking, so it stays <tt>true</tt> after the service is switched to another type.
-   * For classes and events always <tt>false</tt>.
+   *     For appointments: `true` if the appointment was booked as a Phone Call; `false` otherwise.
+   * This is the type of the service at the time of booking, so it stays `true` after the service is switched to another type.
+   * For classes and events always `false`.
    *   </dd>
    * 
    *   <dt>bool `is_repeat`</dt>
-   *   <dd>
-   *     For appointments: <tt>true</tt> if appointment is recurring; <tt>false</tt> otherwise.
-   * For classes always <tt>null</tt>.
-   *   </dd>
+   *   <dd>For appointments: `true` if appointment is recurring; `false` otherwise.
+   * For classes always `null`.</dd>
    * 
    *   <dt>bool `is_ticket`</dt>
    *   <dd>
@@ -225,7 +219,7 @@ class ScheduleListByTokenModel extends WlModelAbstract
    *   <dd>The border color in hex representation as used on WellnessLiving.</dd>
    * 
    *   <dt>bool `is_virtual_service`</dt>
-   *   <dd><tt>true</tt> - If the business has at least one virtual service, <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - If the business has at least one virtual service, `false` - otherwise.</dd>
    * 
    *   <dt>string `url_image`</dt>
    *   <dd>URL to image. Empty if image not exist.</dd>
@@ -270,7 +264,7 @@ class ScheduleListByTokenModel extends WlModelAbstract
   public $dt_date = '';
 
   /**
-   * <tt>true</tt> - If the business has at least one virtual service, <tt>false</tt> - otherwise.
+   * `true` - If the business has at least one virtual service, `false` - otherwise.
    *
    * @get result
    * @var bool

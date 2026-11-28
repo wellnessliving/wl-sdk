@@ -23,7 +23,7 @@ class ScheduleListClassesModel extends WlModelAbstract
   public $a_class;
 
   /**
-   * <tt>true</tt> - to return events; <tt>false</tt> - to return classes.
+   * `true` - to return events; `false` - to return classes.
    *
    * @get get
    * @var bool

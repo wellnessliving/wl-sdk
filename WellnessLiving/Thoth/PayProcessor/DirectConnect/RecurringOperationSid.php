@@ -5,7 +5,7 @@ namespace WellnessLiving\Thoth\PayProcessor\DirectConnect;
 /**
  * A list of operations in Recurring Web Service.
  *
- * Corresponds to <tt>RecurringTransType</tt> enumeration in API documentation.
+ * Corresponds to `RecurringTransType` enumeration in API documentation.
  */
 class RecurringOperationSid
 {

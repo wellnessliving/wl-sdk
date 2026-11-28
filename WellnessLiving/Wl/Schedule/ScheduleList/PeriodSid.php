@@ -3,7 +3,7 @@
 namespace WellnessLiving\Wl\Schedule\ScheduleList;
 
 /**
- * Possible layouts of the schedule. Exist two main layout types: <tt>List</tt> and <tt>Calendar</tt>.
+ * Possible layouts of the schedule. Exist two main layout types: `List` and `Calendar`.
  * <ul>
  *   <li>
  *     List.

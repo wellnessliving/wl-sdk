@@ -71,7 +71,7 @@ abstract class WlProgramTypeSid
    * Special WellnessLiving promote passes that allow to visit specific classes to get acquainted with the business.
    *
    * Such passes cannot be bought, they can be only components of the special system packages,
-   * packages with <var>k_business</var> = <tt>null</tt>.
+   * packages with `k_business` = `null`.
    *
    * @see WlProgramSid::CLASS_PROSPECT
    */

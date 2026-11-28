@@ -63,10 +63,10 @@ class ProductImageUploadModel extends WlModelAbstract
    *   <dd>The minimum width of image.</dd>
    * 
    *   <dt>bool `is_circular`</dt>
-   *   <dd><tt>true</tt> if image is treated as circular; <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if image is treated as circular; `false` otherwise.</dd>
    * 
    *   <dt>bool `is_delete_allow`</dt>
-   *   <dd><tt>true</tt> if image deleting is allowed; <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if image deleting is allowed; `false` otherwise.</dd>
    * 
    *   <dt>string `s_link`</dt>
    *   <dd>The image link.</dd>
@@ -75,13 +75,13 @@ class ProductImageUploadModel extends WlModelAbstract
    *   <dd>The URL of the image that should be shown in a case image is not uploaded.</dd>
    * 
    *   <dt>string|null `url_thumbnail`</dt>
-   *   <dd>The URL of thumbnail of the image. <tt>null</tt> if image is not uploaded.</dd>
+   *   <dd>The URL of thumbnail of the image. `null` if image is not uploaded.</dd>
    * 
    *   <dt>string `url_upload`</dt>
    *   <dd>The URL the script where new image should be uploaded.</dd>
    * 
    *   <dt>string|null `url_view`</dt>
-   *   <dd>The URL of the full image. <tt>null</tt> if image is not uploaded.</dd>
+   *   <dd>The URL of the full image. `null` if image is not uploaded.</dd>
    * </dl>
    * @post result
    * @var array[]

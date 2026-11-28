@@ -7,7 +7,7 @@ namespace WellnessLiving\Wl;
  *
  * Names of the constants correspond to names in mailchimp.
  *
- * @link http://apidocs.mailchimp.com/api/2.0/lists/merge-var-add.php See a list of values acceptable to <tt>field_type</tt> argument.
+ * @link http://apidocs.mailchimp.com/api/2.0/lists/merge-var-add.php See a list of values acceptable to `field_type` argument.
  */
 abstract class RsEmlMailchimpFieldTagSid
 {

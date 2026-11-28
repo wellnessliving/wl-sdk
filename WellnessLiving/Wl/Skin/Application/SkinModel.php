@@ -32,8 +32,8 @@ class SkinModel extends WlModelAbstract
   /**
    * Whether customization billing is confirmed.
    *
-   * <tt>true</tt> to finish delete process even if customization fee will be billed.
-   * <tt>false</tt> if customization fee should be required for confirmation.
+   * `true` to finish delete process even if customization fee will be billed.
+   * `false` if customization fee should be required for confirmation.
    *
    * @delete get
    * @var bool

@@ -433,7 +433,7 @@ class ResponseModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>bool `is_delete_custom_markup_image`</dt>
-   *   <dd><tt> true </tt> if custom markup image is to be deleted <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if custom markup image is to be deleted `false` otherwise.</dd>
    * 
    *   <dt>bool `is_require`</dt>
    *
@@ -1228,7 +1228,7 @@ class ResponseModel extends WlModelAbstract
    *   <dd>The ID of the purchase item. One of the {@link WlPurchaseItemSid} constants.</dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>The item key. This depends on <var>id_purchase_item</var> of this array.</dd>
+   *   <dd>The item key. This depends on `id_purchase_item` of this array.</dd>
    * </dl>
    * @post post
    * @var string[]

@@ -11,13 +11,13 @@ abstract class CustomTimeSid
 {
   /**
    * 12 hour time format.
-   * <tt>hh:mm:ss (am|pm)</tt>
+   * `hh:mm:ss (am|pm)`
    */
   const TIME_12H = 1;
 
   /**
    * 24 hour time format.
-   * <tt>hh:mm:ss</tt>
+   * `hh:mm:ss`
    */
   const TIME_24H = 2;
 }

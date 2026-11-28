@@ -75,10 +75,10 @@ class ListModel extends WlModelAbstract
   public $id_status = 3;
 
   /**
-   * <tt>true</tt> if exist at least one virtual event
+   * `true` if exist at least one virtual event
    * by specific {@link ListModel::$k_business} and
    * {@link ListModel::$k_class_tab},
-   * <tt>false</tt> otherwise.
+   * `false` otherwise.
    *
    * @get result
    * @var bool

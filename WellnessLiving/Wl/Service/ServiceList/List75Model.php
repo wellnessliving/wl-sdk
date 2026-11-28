@@ -19,7 +19,7 @@ class List75Model extends WlModelAbstract
    *   <dt>bool `hide_application`</dt>
    *   <dd>
    *     Whether service will be hidden in the White Label mobile application.
-   *  <tt>true</tt> means that service will not be displayed, <tt>false</tt> otherwise.
+   *  `true` means that service will not be displayed, `false` otherwise.
    *   </dd>
    * 
    *   <dt>bool `is_active`</dt>
@@ -44,7 +44,7 @@ class List75Model extends WlModelAbstract
 
   /**
    * Whether to return franchisee-created appointment types (if business is franchisor).
-   * <tt>true</tt> to include franchisee-created appointment types.
+   * `true` to include franchisee-created appointment types.
    *
    * @get get
    * @var bool

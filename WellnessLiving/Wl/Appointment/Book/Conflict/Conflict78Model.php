@@ -71,9 +71,9 @@ class Conflict78Model extends WlModelAbstract
 
   /**
    * Data of appointment repeat.
-   * See key <tt>a_repeat</tt> of {@link FinishModel::$a_book_data} for details.
+   * See key `a_repeat` of {@link FinishModel::$a_book_data} for details.
    *
-   * <tt>null</tt> if repeat is not required. Empty array if the appointment is not recurring, otherwise: 
+   * `null` if repeat is not required. Empty array if the appointment is not recurring, otherwise: 
    *
    * <dl>
    *   <dt>int[] `a_week`</dt>

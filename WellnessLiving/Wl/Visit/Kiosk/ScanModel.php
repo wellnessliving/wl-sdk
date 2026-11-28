@@ -8,12 +8,14 @@ use WellnessLiving\WlModelRequest;
 /**
  * Finds the client by a value scanned at the staff check-in kiosk.
  *
- * The value is a member ID, or a dynamic barcode when the business uses them. Works in the session of a staff member
+ * The value is a member ID, or a dynamic barcode when the business uses them. When the business uses QR codes, the
+ * value may also be the QR code of the client, `text_barcode|tu_qr_issued|30`: the member ID or the dynamic barcode,
+ * the Unix time at which the QR code was issued, and its window of 30 seconds. Works in the session of a staff member
  * with access to the location and the privilege to see the profiles of the clients; no key of a kiosk is needed.
  * The value is sent only in the body of the request, so that it does not get into the addresses and the logs of
  * them.
  *
- * @method WlModelRequest post() Finds the client by a scanned value.  The result is one of: <ul>   <li>the client is found: the key, the name and the photo of the client;</li>   <li>no client that the staff member may see matches the value;</li>   <li>the member ID of the client is inactive;</li>   <li>the dynamic barcode has expired;</li>   <li>the business uses QR codes, which the kiosk does not read: every scan gives this result.</li> </ul> Only one client is returned: there is no list of the candidates.
+ * @method WlModelRequest post() Finds the client by a scanned value.  The result is one of: <ul>   <li>the client is found: the key, the name and the photo of the client;</li>   <li>no client that the staff member may see matches the value;</li>   <li>the member ID of the client is inactive;</li>   <li>the dynamic barcode has expired, or the 30 seconds of the QR code have passed;</li>   <li>the business uses QR codes, and the value contains `|` but is not a well-formed QR code.</li> </ul> At a business that uses QR codes, a value without `|` is found as at a business that does not use them. Only one client is returned: there is no list of the candidates.
  */
 class ScanModel extends WlModelAbstract
 {
@@ -66,7 +68,8 @@ class ScanModel extends WlModelAbstract
   /**
    * The scanned value: a member ID or a dynamic barcode, for example `100245`.
    *
-   * The symbols that are not letters or digits are cut from both ends.
+   * When the business uses QR codes, also the QR code of the client, `text_barcode|tu_qr_issued|30`, for example
+   * `100245|1795000000|30`. The symbols that are not letters or digits are cut from both ends.
    *
    * @post post
    * @var string

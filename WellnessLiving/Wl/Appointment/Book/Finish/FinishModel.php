@@ -55,7 +55,7 @@ class FinishModel extends WlModelAbstract
   public $a_appointment;
 
   /**
-   * All data from the provider model <tt>Wl_Appointment_Book_ProviderModel</tt>:
+   * All data from the provider model `Wl_Appointment_Book_ProviderModel`:
    *
    * <dl>
    *   <dt>array `a_conflict`</dt>
@@ -126,13 +126,13 @@ class FinishModel extends WlModelAbstract
    *       <dd>The frequency of the appointment's repeat cycle.</dd>
    * 
    *       <dt>int `id_period`</dt>
-   *       <dd>The measurement unit of <tt>i_period</tt>. One of the {@link ADurationSid} constants.</dd>
+   *       <dd>The measurement unit of `i_period`. One of the {@link ADurationSid} constants.</dd>
    * 
    *       <dt>bool `is_month`</dt>
    *       <dd>
-   *         <tt>true</tt> if the appointment repeats monthly on the same date.
-   * <tt>false</tt> if the appointment repeats monthly on the same day of the week.
-   * <tt>null</tt> if the appointment doesn't repeat monthly.
+   *         `true` if the appointment repeats monthly on the same date.
+   * `false` if the appointment repeats monthly on the same day of the week.
+   * `null` if the appointment doesn't repeat monthly.
    *       </dd>
    *     </dl>
    *   </dd>
@@ -243,7 +243,7 @@ class FinishModel extends WlModelAbstract
    *   <dt>string `k_staff_date`</dt>
    *   <dd>
    *     The staff member conducting the appointment.
-   * The difference between this an <var>k_staff</var> is that this value must be set only in cases
+   * The difference between this an `k_staff` is that this value must be set only in cases
    * when you want to add a customer to an appointment that already exists.
    * Specify this for appointment bookings only.
    * 
@@ -374,7 +374,7 @@ class FinishModel extends WlModelAbstract
 
   /**
    * Data to create new user.
-   * Specify this if <var>uid</var> is empty.
+   * Specify this if `uid` is empty.
    * Must contain the following keys:
    *
    * <dl>

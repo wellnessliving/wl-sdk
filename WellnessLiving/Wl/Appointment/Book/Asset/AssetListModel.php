@@ -191,6 +191,13 @@ class AssetListModel extends WlModelAbstract
    * The asset is blocked for this time before each booking. Whether to show it is up to the client.
    *   </dd>
    * 
+   *   <dt>int `i_quantity`</dt>
+   *   <dd>
+   *     The number of identical units of the asset. One booking takes one unit.
+   * The units booked at {@link AssetListModel::$dtl_date} are listed in {@link AssetListModel::$a_asset_busy}.
+   * 
+   *   </dd>
+   * 
    *   <dt>int|null `id_deny_reason`</dt>
    *   <dd>
    *     The ID of the reason why the client cannot book this asset.

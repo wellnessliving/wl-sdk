@@ -19,6 +19,26 @@ use WellnessLiving\Wl\WlProjectSid;
 class ListBulkModel extends WlModelAbstract
 {
   /**
+   * Programs of Explorer of each location, on or off.
+   *
+   * Keys refer to location primary keys. 
+   * Every location of the result has an entry. Values refer to sub-arrays with the next keys:
+   *
+   * The settings of the programs (the fill mode, the spots and the schedules) are not in the result.
+   *
+   * <dl>
+   *   <dt>bool `is_fit_circle`</dt>
+   *   <dd>Whether the program `FitCircle` is on for the location.</dd>
+   * 
+   *   <dt>bool `is_fit_passport`</dt>
+   *   <dd>Whether the program `FitPassport Discovery Pass` is on for the location.</dd>
+   * </dl>
+   * @get result
+   * @var array<string, array>
+   */
+  public $a_explorer_program = [];
+
+  /**
    * Short-form information about locations.
    *
    * Keys refer to location primary keys. Values refer to sub-arrays with the next keys:

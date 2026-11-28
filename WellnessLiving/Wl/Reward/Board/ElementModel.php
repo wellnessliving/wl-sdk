@@ -37,7 +37,7 @@ class ElementModel extends WlModelAbstract
   /**
    * List of users to get information for.
    *
-   * <tt>null</tt> for mode of single user.
+   * `null` for mode of single user.
    *
    * @get get
    * @var string[]|null

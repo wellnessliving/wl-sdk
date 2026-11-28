@@ -356,7 +356,7 @@ class ResultSid
    * Transaction Type Not Allowed.
    *
    * Valid transaction types are: Authorization, Capture, Credit, {@link TransactionTypeSid::CAPTURE},
-   * <tt>GetStatus</tt>, <tt>PostAuth</tt>, Purged, Receipt, {@link TransactionTypeSid::REPEAT_SALE}, Sale, Void.
+   * `GetStatus`, `PostAuth`, Purged, Receipt, {@link TransactionTypeSid::REPEAT_SALE}, Sale, Void.
    */
   const TRANSACTION_TYPE_NX = 1005;
 
@@ -371,7 +371,7 @@ class ResultSid
    * Transaction Type Not Supported In This Version.
    *
    * Valid transaction types are: Authorization, Capture, Credit, {@link TransactionTypeSid::CAPTURE},
-   * <tt>GetStatus</tt>, <tt>PostAuth</tt>, Purged, Receipt, {@link TransactionTypeSid::REPEAT_SALE}, Sale, Void.
+   * `GetStatus`, `PostAuth`, Purged, Receipt, {@link TransactionTypeSid::REPEAT_SALE}, Sale, Void.
    */
   const TRANSACTION_TYPE_VERSION = 14;
 

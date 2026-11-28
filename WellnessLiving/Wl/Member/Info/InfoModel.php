@@ -67,7 +67,7 @@ class InfoModel extends WlModelAbstract
    *       <dd>HTML text ready to be pasted in browser.</dd>
    * 
    *       <dt>bool `is_flag`</dt>
-   *       <dd><tt>true</tt> if this note has a flag; <tt>false</tt> otherwise.</dd>
+   *       <dd>`true` if this note has a flag; `false` otherwise.</dd>
    *     </dl>
    *   </dd>
    * 
@@ -87,31 +87,31 @@ class InfoModel extends WlModelAbstract
    *   <dd>If a user has a birthday today.</dd>
    * 
    *   <dt>bool `is_contract`</dt>
-   *   <dd><tt>true</tt> if client has some contracts that he should agree.</dd>
+   *   <dd>`true` if client has some contracts that he should agree.</dd>
    * 
    *   <dt>bool `is_family_payer`</dt>
    *   <dd>`true` if the user makes payments for a family member, `false` otherwise.</dd>
    * 
    *   <dt>bool `is_first`</dt>
-   *   <dd><tt>true</tt> if this is a first visit of the client.</dd>
+   *   <dd>`true` if this is a first visit of the client.</dd>
    * 
    *   <dt>bool `is_form`</dt>
    *   <dd>`true` if the client has uncompleted one or more forms.</dd>
    * 
    *   <dt>bool `is_task_active`</dt>
-   *   <dd><tt>true</tt> if for user exists not completed tasks.</dd>
+   *   <dd>`true` if for user exists not completed tasks.</dd>
    * 
    *   <dt>bool `is_task_urgent`</dt>
-   *   <dd><tt>true</tt> if for user exists urgent tasks.</dd>
+   *   <dd>`true` if for user exists urgent tasks.</dd>
    * 
    *   <dt>bool `is_waiver`</dt>
-   *   <dd><tt>true</tt> if client has not agreed with online waiver.</dd>
+   *   <dd>`true` if client has not agreed with online waiver.</dd>
    * 
    *   <dt>string `k_currency`</dt>
    *   <dd>
-   *     Currency of business <var>$k_business</var>.
+   *     Currency of business `$k_business`.
    *    
-   *    It is currency of amount <var>m_credit</var>.
+   *    It is currency of amount `m_credit`.
    *   </dd>
    * 
    *   <dt>string `m_credit`</dt>
@@ -280,7 +280,7 @@ class InfoModel extends WlModelAbstract
    *           <dd>HTML text ready to be pasted in browser.</dd>
    * 
    *           <dt>bool `is_flag`</dt>
-   *           <dd><tt>true</tt> if this note has a flag; <tt>false</tt> otherwise.</dd>
+   *           <dd>`true` if this note has a flag; `false` otherwise.</dd>
    *         </dl>
    *       </dd>
    * 
@@ -300,31 +300,31 @@ class InfoModel extends WlModelAbstract
    *       <dd>If a user has a birthday today.</dd>
    * 
    *       <dt>bool `is_contract`</dt>
-   *       <dd><tt>true</tt> if client has some contracts that he should agree.</dd>
+   *       <dd>`true` if client has some contracts that he should agree.</dd>
    * 
    *       <dt>bool `is_family_payer`</dt>
    *       <dd>`true` if the user makes payments for a family member, `false` otherwise.</dd>
    * 
    *       <dt>bool `is_first`</dt>
-   *       <dd><tt>true</tt> if this is a first visit of the client.</dd>
+   *       <dd>`true` if this is a first visit of the client.</dd>
    * 
    *       <dt>bool `is_form`</dt>
    *       <dd>`true` if the client has uncompleted one or more forms.</dd>
    * 
    *       <dt>bool `is_task_active`</dt>
-   *       <dd><tt>true</tt> if for user exists not completed tasks.</dd>
+   *       <dd>`true` if for user exists not completed tasks.</dd>
    * 
    *       <dt>bool `is_task_urgent`</dt>
-   *       <dd><tt>true</tt> if for user exists urgent tasks.</dd>
+   *       <dd>`true` if for user exists urgent tasks.</dd>
    * 
    *       <dt>bool `is_waiver`</dt>
-   *       <dd><tt>true</tt> if client has not agreed with online waiver.</dd>
+   *       <dd>`true` if client has not agreed with online waiver.</dd>
    * 
    *       <dt>string `k_currency`</dt>
    *       <dd>
-   *         Currency of business <var>$k_business</var>.
+   *         Currency of business `$k_business`.
    *    
-   *    It is currency of amount <var>m_credit</var>.
+   *    It is currency of amount `m_credit`.
    *       </dd>
    * 
    *       <dt>string `m_credit`</dt>

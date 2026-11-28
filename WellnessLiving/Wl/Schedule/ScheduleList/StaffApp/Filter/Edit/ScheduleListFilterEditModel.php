@@ -49,13 +49,11 @@ class ScheduleListFilterEditModel extends WlModelAbstract
    * Constants of {@link WlServiceSid} class.</dd>
    * 
    *   <dt>bool `is_staff_all`</dt>
-   *   <dd>
-   *     <tt>true</tt> to show all staff members.
-   * <tt>false</tt> to show only staff members from <var>a_staff</var> field.
-   *   </dd>
+   *   <dd>`true` to show all staff members.
+   * `false` to show only staff members from `a_staff` field.</dd>
    * 
    *   <dt>bool `is_staff_available`</dt>
-   *   <dd><tt>true</tt> to show only available staff members; <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` to show only available staff members; `false` otherwise.</dd>
    * </dl>
    * @post post
    * @var array
@@ -63,7 +61,7 @@ class ScheduleListFilterEditModel extends WlModelAbstract
   public $a_config = [];
 
   /**
-   * <tt>true</tt> - filter must be default; <tt>false</tt> - otherwise.
+   * `true` - filter must be default; `false` - otherwise.
    *
    * @post post
    * @var bool
@@ -71,7 +69,7 @@ class ScheduleListFilterEditModel extends WlModelAbstract
   public $is_default = false;
 
   /**
-   * <tt>true</tt> - filter must be public; <tt>false</tt> - otherwise.
+   * `true` - filter must be public; `false` - otherwise.
    *
    * @post post
    * @var bool
@@ -99,7 +97,7 @@ class ScheduleListFilterEditModel extends WlModelAbstract
 
   /**
    * ID of saved filter.
-   * <tt>0</tt> to create new filter.
+   * `0` to create new filter.
    *
    * @delete get
    * @post get

@@ -25,7 +25,7 @@ class PaymentIntentStatusSid
 
   /**
    * If the payment requires additional actions, such as authenticating with 3D Secure , the Payment Intent has a status
-   * of <tt>requires_action</tt>.
+   * of `requires_action`.
    */
   const REQUIRES_ACTION = 3;
 
@@ -47,14 +47,14 @@ class PaymentIntentStatusSid
   const REQUIRES_CONFIRMATION = 2;
 
   /**
-   * When the Payment Intent is created, it has a status of <tt>requires_payment_method</tt> until a payment method is
+   * When the Payment Intent is created, it has a status of `requires_payment_method` until a payment method is
    * attached.
    *
    * We recommend creating the Payment Intent as soon as you know how much you want to charge, so that Stripe can record
    * all the attempted payments.
    *
    * If the payment attempt fails (for example due to a decline), the Payment Intent’s status returns to
-   * <tt>requires_payment_method</tt>.
+   * `requires_payment_method`.
    */
   const REQUIRES_PAYMENT_METHOD = 1;
 

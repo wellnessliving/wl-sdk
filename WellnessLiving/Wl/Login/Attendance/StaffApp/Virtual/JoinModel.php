@@ -22,7 +22,7 @@ class JoinModel extends WlModelAbstract
 
   /**
    * Date with time in UTC of class period {@link JoinModel::$k_class_period}.
-   * <tt>null</tt> - If the virtual service wait page is open for another type of service. For example: to the appointment.
+   * `null` - If the virtual service wait page is open for another type of service. For example: to the appointment.
    *
    * @get get
    * @var string|null
@@ -38,7 +38,7 @@ class JoinModel extends WlModelAbstract
   public $dtu_service = '';
 
   /**
-   * <tt>true</tt> if business use FitLIVE, <tt>false</tt> otherwise.
+   * `true` if business use FitLIVE, `false` otherwise.
    *
    * @get result
    * @var bool
@@ -47,7 +47,7 @@ class JoinModel extends WlModelAbstract
 
   /**
    * Key of the virtual appointment.
-   * <tt>null</tt> - If the virtual service wait page is open for another type of service. For example: to the class period.
+   * `null` - If the virtual service wait page is open for another type of service. For example: to the class period.
    *
    * @get get
    * @var string|null
@@ -64,7 +64,7 @@ class JoinModel extends WlModelAbstract
 
   /**
    * Key of the virtual class period.
-   * <tt>null</tt> - If the virtual service wait page is open for another type of service. For example: to the appointment.
+   * `null` - If the virtual service wait page is open for another type of service. For example: to the appointment.
    *
    * @get get
    * @var string|null

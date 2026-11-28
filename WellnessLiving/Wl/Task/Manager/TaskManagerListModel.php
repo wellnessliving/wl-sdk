@@ -6,6 +6,7 @@ use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Report\Filter\TaskLocation\TaskLocationSid;
 use WellnessLiving\Wl\Task\TaskStatusSid;
+use WellnessLiving\Wl\WlPrivilegeRoleSid;
 
 /**
  * The list of the tasks of the Task Manager for the signed-in staff member: one page of the tasks, the counts of the
@@ -13,14 +14,14 @@ use WellnessLiving\Wl\Task\TaskStatusSid;
  *
  * The page asks it on every change of its search, filters, sort or page. The status of a task is changed by
  *
- * @method WlModelRequest get() Returns one page of the tasks of the Task Manager.  Gives the tasks that the signed-in staff member may see in the business, searched, filtered, sorted and cut into pages, with the counts of the tabs and the staff members the staff filter offers. A staff member without the privilege "All tasks" sees only the tasks assigned to them. In a franchise in the flexible travel mode the tasks of every location are listed, and the filter of the location picks the staff of the home location (the default), of the other locations or of every location.
+ * @method WlModelRequest get() Returns one page of the tasks of the Task Manager.  Gives the tasks that the signed-in staff member may see in the business, searched, filtered, sorted and cut into pages, with the counts of the tabs and the staff members the staff filter offers. A staff member without the privilege "All tasks" sees only the tasks assigned to them. In a franchise in the flexible travel mode the tasks of every location are listed, and the filter of the location picks the staff of the home location (the default), of the other locations or of every location. The view of the list narrows the tasks to those of the signed-in staff member or of the staff members who have a staff role, and the counts of the views are given with it.
  */
 class TaskManagerListModel extends WlModelAbstract
 {
   /**
    * How many tasks each tab of the page has: 
    *
-   * A count follows the staff filter and not the search or the other filters.
+   * A count follows the view and not the staff filter, the search or the other filters.
    *
    * <dl>
    *   <dt>int `i_all`</dt>
@@ -31,6 +32,9 @@ class TaskManagerListModel extends WlModelAbstract
    * 
    *   <dt>int `i_future`</dt>
    *   <dd>The tasks that are not completed: to do and in progress.</dd>
+   * 
+   *   <dt>int `i_overdue`</dt>
+   *   <dd>The tasks that are overdue: not completed, with the due date and time that have passed.</dd>
    * 
    *   <dt>int `i_today`</dt>
    *   <dd>The tasks due today, in the time zone of the business.</dd>
@@ -44,6 +48,13 @@ class TaskManagerListModel extends WlModelAbstract
    * The tasks of the page, in the order of the sort: 
    *
    * <dl>
+   *   <dt>bool `can_edit`</dt>
+   *   <dd>
+   *     Whether the signed-in staff member may change the task with the bulk actions of the page and edit it: they have
+   * the privilege to edit tasks, and the privilege for all tasks or the task is assigned to them. The page lets
+   * them select only such tasks. {@link TaskBulkModel} checks the same right again for every task.
+   *   </dd>
+   * 
    *   <dt>string `dtl_add`</dt>
    *   <dd>The date and the time when the task was created, in the time zone of the business, MySQL format.</dd>
    * 
@@ -55,6 +66,12 @@ class TaskManagerListModel extends WlModelAbstract
    * 
    *   <dt>int `id_task_status`</dt>
    *   <dd>The status of the task. One of {@link TaskStatusSid} constants.</dd>
+   * 
+   *   <dt>bool `is_late`</dt>
+   *   <dd>
+   *     Whether the task is overdue: it is not completed, and its due date and time have passed. The row is overdue on
+   * every tab, not only on the tab Overdue.
+   *   </dd>
    * 
    *   <dt>string `k_business`</dt>
    *   <dd>
@@ -89,6 +106,18 @@ class TaskManagerListModel extends WlModelAbstract
    *   <dt>string `text_due`</dt>
    *   <dd>The date and the time when the task is due, as the page shows it: "Fri, Dec 30, 2022 at 3:00 pm".</dd>
    * 
+   *   <dt>string `text_overdue`</dt>
+   *   <dd>
+   *     How late the task is, as the page shows it under the due date: "2 days overdue" for whole days of 24 hours,
+   * "Overdue" when the task is late less than a day. An empty string when the task is not overdue.
+   *   </dd>
+   * 
+   *   <dt>string `text_repeat`</dt>
+   *   <dd>
+   *     Text that tells how the task repeats, such as "Repeats every week on Friday". An empty string if the task
+   * does not repeat.
+   *   </dd>
+   * 
    *   <dt>string `text_staff`</dt>
    *   <dd>
    *     The full name of the staff member the task is assigned to. An empty string when that user is no staff member
@@ -113,7 +142,15 @@ class TaskManagerListModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>string `url_client_profile`</dt>
-   *   <dd>The address of the profile of the client. An empty string when the task has no client.</dd>
+   *   <dd>The address of the page Overview of the profile of the client. An empty string when the task has no
+   * client.</dd>
+   * 
+   *   <dt>string `url_duplicate`</dt>
+   *   <dd>
+   *     The address of the form of a new task that is a copy of the task, filled in from the saved task. It is the
+   * address of `url_edit` with  in the query in place of
+   * `k_task`: `<address>?k_task_duplicate=<key of the task>`.
+   *   </dd>
    * 
    *   <dt>string `url_edit`</dt>
    *   <dd>The address of the form that edits the task.</dd>
@@ -131,7 +168,8 @@ class TaskManagerListModel extends WlModelAbstract
   public $a_row = [];
 
   /**
-   * The staff members that the staff filter offers, sorted by the name: 
+   * The staff members that the staff filter offers, sorted by the name: those of the picked view whom the user may
+   * see, the staff members of the role in a role view. The staff filter does not narrow them. 
    *
    * <dl>
    *   <dt>string `text_name`</dt>
@@ -175,6 +213,49 @@ class TaskManagerListModel extends WlModelAbstract
   public $a_uid_staff = null;
 
   /**
+   * How many open tasks each view of the views panel has: 
+   *
+   * The counts follow neither the picked view nor the filters. An empty array when the user may not see the views
+   * panel ({@link TaskManagerListModel::$can_view}).
+   *
+   * <dl>
+   *   <dt>array[] `a_role`</dt>
+   *   <dd>
+   *     The staff roles of the business that have a staff member whose tasks the user may see, in the order of the
+   * setup of the business. Each element has the following structure:
+   *     <dl>
+   *       <dt>int `i_task`</dt>
+   *       <dd>The tasks that are not completed, of the staff members who have the role now.</dd>
+   * 
+   *       <dt>int|null `id_privilege_role`</dt>
+   *       <dd>
+   *         The system role. One of {@link WlPrivilegeRoleSid} constants. `null` for a role of the business that is
+   * based on no system role.
+   *       </dd>
+   * 
+   *       <dt>string|null `k_business_role`</dt>
+   *       <dd>
+   *         Key of the role of the business.  `null` for a
+   * system role that the business has not changed.
+   *       </dd>
+   * 
+   *       <dt>string `text_title`</dt>
+   *       <dd>Title of the role.</dd>
+   *     </dl>
+   *   </dd>
+   * 
+   *   <dt>int `i_all`</dt>
+   *   <dd>The tasks that are not completed, of every staff member whose tasks the user may see.</dd>
+   * 
+   *   <dt>int `i_mine`</dt>
+   *   <dd>The tasks that are not completed, of the signed-in staff member.</dd>
+   * </dl>
+   * @get result
+   * @var array
+   */
+  public $a_view = [];
+
+  /**
    * Whether the signed-in user may add tasks.
    *
    * @get result
@@ -189,6 +270,15 @@ class TaskManagerListModel extends WlModelAbstract
    * @var bool
    */
   public $can_edit = false;
+
+  /**
+   * Whether the page offers the views panel: the user may see the tasks of every staff member, which is the privilege
+   * "All tasks". Without it the user sees their own tasks only, and every view would show the same ones.
+   *
+   * @get result
+   * @var bool
+   */
+  public $can_view = false;
 
   /**
    * The last day of the due dates of the shown tasks, in the time zone of the business, MySQL format.
@@ -250,12 +340,40 @@ class TaskManagerListModel extends WlModelAbstract
   public $id_column_sort = null;
 
   /**
+   * The system role of the view of a role, a system role that the business has not changed. One of
+   * {@link WlPrivilegeRoleSid} constants. Given for the view {@link TaskManagerViewEnum::ROLE} and for a system role
+   * only. `null` for every other view and for a role of the business ({@link TaskManagerListModel::$k_business_role}).
+   *
+   * @get get
+   * @var int|null
+   */
+  public $id_privilege_role = null;
+
+  /**
    * The tab of the page that the filters of the status and of the date make. One of {@link ManagerTabSid} constants.
    *
    * @get result
    * @var int
    */
   public $id_tab = 0;
+
+  /**
+   * The view of the list: whose tasks it shows. One of {@link TaskManagerViewEnum} cases.
+   * `null` for the view of every staff member the user may see.
+   *
+   * @get get
+   * @var int|null
+   */
+  public $id_view = null;
+
+  /**
+   * Whether to show only the overdue tasks: the tab Overdue. They are the tasks that are not completed and whose due
+   * date and time have passed, and the other filters narrow them. `null` or `false` for the tasks of any due time.
+   *
+   * @get get
+   * @var bool|null
+   */
+  public $is_overdue = null;
 
   /**
    * Whether the list is sorted in the reverse order: Z to A, newest first.
@@ -281,6 +399,16 @@ class TaskManagerListModel extends WlModelAbstract
    * @var string
    */
   public $k_business = '';
+
+  /**
+   * Key of the role of the business of the view of a role. 
+   * Given for the view {@link TaskManagerViewEnum::ROLE} and for a role of the business only. `null` for every other
+   * view and for a system role ({@link TaskManagerListModel::$id_privilege_role}).
+   *
+   * @get get
+   * @var string|null
+   */
+  public $k_business_role = null;
 
   /**
    * The text to search in the names of the tasks and in the names, the emails and the keys of their clients.

@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Contract;
 /**
  * The set of variables that can be represented in the contract.
  *
- * Last used ID: 21
+ * Last used ID: 22
  */
 class VariableSid
 {
@@ -93,6 +93,12 @@ class VariableSid
    * Scheduled billing amount.
    */
   const PAYMENT_AMOUNT = 7;
+
+  /**
+   * The client's billing day, such as 15th, from the membership bought with this form or contract.
+   * Empty when no membership billed by the month is bought with it.
+   */
+  const PAYMENT_DAY_OF_MONTH = 22;
 
   /**
    * Payment method used for the purchase.

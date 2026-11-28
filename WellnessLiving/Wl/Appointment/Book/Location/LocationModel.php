@@ -39,7 +39,7 @@ class LocationModel extends WlModelAbstract
   /**
    * ID of class tab type.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @get get
    * @var int|null
@@ -48,8 +48,8 @@ class LocationModel extends WlModelAbstract
   public $id_class_tab = null;
 
   /**
-   * <tt>true</tt> - return all service categories of certain location;
-   * <tt>false</tt> - return only service categories which has staff members and are bound to certain book tab.
+   * `true` - return all service categories of certain location;
+   * `false` - return only service categories which has staff members and are bound to certain book tab.
    *
    * @get get
    * @var bool
@@ -67,7 +67,7 @@ class LocationModel extends WlModelAbstract
   /**
    * ID of class tab.
    *
-   * <tt>null</tt> if not set yet.
+   * `null` if not set yet.
    *
    * @get get
    * @var string|null

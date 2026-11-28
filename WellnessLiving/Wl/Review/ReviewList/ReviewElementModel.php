@@ -31,7 +31,7 @@ class ReviewElementModel extends WlModelAbstract
    *   <dd>If `true`, the review is featured. Otherwise, this will be `false`.</dd>
    * 
    *   <dt>bool `is_verify`</dt>
-   *   <dd><tt>true</tt> if review is verified, <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if review is verified, `false` otherwise.</dd>
    * 
    *   <dt>string `text_firstname`</dt>
    *   <dd>Client's first name who added review.</dd>

@@ -21,13 +21,13 @@ class ListModel extends WlModelAbstract
    *   <dd>Pay rate type, one of {@link RsStaffPaySid} constants.</dd>
    * 
    *   <dt>bool `is_commission_default`</dt>
-   *   <dd>Whether commission pay rate used as default for staff with <var>k_staff</var>.</dd>
+   *   <dd>Whether commission pay rate used as default for staff with `k_staff`.</dd>
    * 
    *   <dt>bool `is_default`</dt>
-   *   <dd>Whether pay rate used as default for staff with <var>k_staff</var>.</dd>
+   *   <dd>Whether pay rate used as default for staff with `k_staff`.</dd>
    * 
    *   <dt>bool `is_hour_default`</dt>
-   *   <dd>Whether hourly pay rate used as default for staff with <var>k_staff</var>.</dd>
+   *   <dd>Whether hourly pay rate used as default for staff with `k_staff`.</dd>
    * 
    *   <dt>string `k_location`</dt>
    *   <dd>
@@ -35,14 +35,14 @@ class ListModel extends WlModelAbstract
    * 
    * This is a location where pay rate can be used for a staff staff load.
    * If empty then pay rate can be used in any location. Used only for pay
-   * rates with <var>id_staff_pay</var>={@link RsStaffPaySid::HOUR} and <var>is_report</var>=1.
+   * rates with `id_staff_pay`={@link RsStaffPaySid::HOUR} and `is_report`=1.
    *   </dd>
    * 
    *   <dt>string `k_staff`</dt>
    *   <dd>
    *     
    * Staff key. 
-   * <b>Deprecated</b> Returned only for applications from legacy allow-list. Use <var>uid_staff</var>.
+   * <b>Deprecated</b> Returned only for applications from legacy allow-list. Use `uid_staff`.
    *   </dd>
    * 
    *   <dt>string `k_staff_pay`</dt>

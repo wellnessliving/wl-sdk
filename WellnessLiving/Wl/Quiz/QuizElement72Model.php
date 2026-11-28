@@ -436,7 +436,7 @@ class QuizElement72Model extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>bool `is_delete_custom_markup_image`</dt>
-   *   <dd><tt> true </tt> if custom markup image is to be deleted <tt>false</tt> otherwise.</dd>
+   *   <dd>`true` if custom markup image is to be deleted `false` otherwise.</dd>
    * 
    *   <dt>bool `is_require`</dt>
    *
@@ -1211,6 +1211,48 @@ class QuizElement72Model extends WlModelAbstract
   public $a_element = [];
 
   /**
+   * Send rules of the custom confirmation of the form: how many client types and client groups it is sent to.
+   *
+   * Empty for a form of the main business, and for a user who may not manage forms (a client who fills the form).
+   * Otherwise: 
+   *
+   * <dl>
+   *   <dt>int `i_login_type`</dt>
+   *   <dd>Number of selected client types.</dd>
+   * 
+   *   <dt>int `i_login_type_all`</dt>
+   *   <dd>Number of all client types of the business.</dd>
+   * 
+   *   <dt>int `i_member_group`</dt>
+   *   <dd>Number of selected client groups.</dd>
+   * 
+   *   <dt>int `i_member_group_all`</dt>
+   *   <dd>Number of all client groups of the business.</dd>
+   * 
+   *   <dt>bool `is_login_type`</dt>
+   *   <dd>`true` if the confirmation is sent only to specific client types, `false` otherwise.</dd>
+   * 
+   *   <dt>bool `is_login_type_all`</dt>
+   *   <dd>`true` if all client types are selected, `false` otherwise.</dd>
+   * 
+   *   <dt>bool `is_member_group`</dt>
+   *   <dd>`true` if the confirmation is sent only to specific client groups, `false` otherwise.</dd>
+   * 
+   *   <dt>bool `is_member_group_all`</dt>
+   *   <dd>`true` if all client groups are selected, `false` otherwise.</dd>
+   * 
+   *   <dt>bool `is_sms_disable`</dt>
+   *   <dd>`true` if the business cannot send SMS notifications, `false` otherwise.</dd>
+   * 
+   *   <dt>string|null `k_mail_pattern_live`</dt>
+   *   <dd>Key of the pattern of the custom confirmation. `null` if the form has no pattern yet.</dd>
+   * </dl>
+   * @get result
+   * @var array
+   */
+  public $a_notification_custom = [];
+
+  /**
    * Quiz settings.
    *
    * <dl>
@@ -1292,6 +1334,36 @@ class QuizElement72Model extends WlModelAbstract
    * 
    *   <dt>bool `is_notify_client`</dt>
    *   <dd>Whether email notification should be sent to client after quiz submitted.</dd>
+   * 
+   *   <dt>bool|null `is_notify_custom`</dt>
+   *   <dd>
+   *     Whether the custom confirmation of the form is turned on: it is sent instead of the global form submission
+   * notification.
+   * 
+   * `null` if it was not sent: the stored state is then not changed. Never set for the forms of the main business
+   * (`0`), which have no custom confirmation.
+   *   </dd>
+   * 
+   *   <dt>bool|null `is_notify_custom_mail`</dt>
+   *   <dd>
+   *     Whether the email of the custom confirmation is activated.
+   * 
+   * `null` if it was not sent: the stored state is then not changed.
+   *   </dd>
+   * 
+   *   <dt>bool|null `is_notify_custom_push`</dt>
+   *   <dd>
+   *     Whether the push notification of the custom confirmation is activated.
+   * 
+   * `null` if it was not sent: the stored state is then not changed.
+   *   </dd>
+   * 
+   *   <dt>bool|null `is_notify_custom_sms`</dt>
+   *   <dd>
+   *     Whether the SMS of the custom confirmation is activated.
+   * 
+   * `null` if it was not sent: the stored state is then not changed.
+   *   </dd>
    * 
    *   <dt>bool `is_notify_staff`</dt>
    *   <dd>Whether email notification should be sent to staff members after quiz is submitted.</dd>
@@ -1455,7 +1527,7 @@ class QuizElement72Model extends WlModelAbstract
    *   <dd>The ID of the purchase item. One of the {@link WlPurchaseItemSid} constants.</dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>The item key. This depends on <var>id_purchase_item</var> of this array.</dd>
+   *   <dd>The item key. This depends on `id_purchase_item` of this array.</dd>
    * </dl>
    * 
    * <dl>
@@ -1561,6 +1633,16 @@ class QuizElement72Model extends WlModelAbstract
    * @var string
    */
   public $uid_client = '';
+
+  /**
+   * URL of the page of the global form submission notification, which the custom confirmation of the form replaces.
+   *
+   * Empty for a form of the main business, and for a user who may not manage forms.
+   *
+   * @get result
+   * @var string
+   */
+  public $url_notification = '';
 
   /**
    * Direct URL to quiz.

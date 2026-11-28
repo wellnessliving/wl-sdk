@@ -106,7 +106,7 @@ class ScheduleListModel extends WlModelAbstract
    * 
    *   <dt>array[] `a_resource_padding`</dt>
    *   <dd>
-   *     Padding of the assets of <var>a_resource</var>. Keys are asset keys, values are:
+   *     Padding of the assets of `a_resource`. Keys are asset keys, values are:
    * Classes are not padded. Whether to show the padding is up to the application.
    *     <dl>
    *       <dt>int `i_padding_after`</dt>
@@ -218,10 +218,8 @@ class ScheduleListModel extends WlModelAbstract
    *   <dd>The ID of the service type. One of {@link WlServiceSid} constants.</dd>
    * 
    *   <dt>bool `is_arrive`</dt>
-   *   <dd>
-   *     For appointments: <tt>true</tt> if user has checked-in; <tt>false</tt> otherwise.
-   * For classes always <tt>null</tt>.
-   *   </dd>
+   *   <dd>For appointments: `true` if user has checked-in; `false` otherwise.
+   * For classes always `null`.</dd>
    * 
    *   <dt>bool `is_class_view`</dt>
    *   <dd>
@@ -231,23 +229,19 @@ class ScheduleListModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>bool `is_pay`</dt>
-   *   <dd>
-   *     For appointments: <tt>true</tt> if appointment is paid; <tt>false</tt> otherwise.
-   * For classes always <tt>null</tt>.
-   *   </dd>
+   *   <dd>For appointments: `true` if appointment is paid; `false` otherwise.
+   * For classes always `null`.</dd>
    * 
    *   <dt>bool `is_phone_call`</dt>
    *   <dd>
-   *     For appointments: <tt>true</tt> if the appointment was booked as a Phone Call; <tt>false</tt> otherwise.
-   * This is the type of the service at the time of booking, so it stays <tt>true</tt> after the service is switched to another type.
-   * For classes and events always <tt>false</tt>.
+   *     For appointments: `true` if the appointment was booked as a Phone Call; `false` otherwise.
+   * This is the type of the service at the time of booking, so it stays `true` after the service is switched to another type.
+   * For classes and events always `false`.
    *   </dd>
    * 
    *   <dt>bool `is_repeat`</dt>
-   *   <dd>
-   *     For appointments: <tt>true</tt> if appointment is recurring; <tt>false</tt> otherwise.
-   * For classes always <tt>null</tt>.
-   *   </dd>
+   *   <dd>For appointments: `true` if appointment is recurring; `false` otherwise.
+   * For classes always `null`.</dd>
    * 
    *   <dt>bool `is_ticket`</dt>
    *   <dd>
@@ -314,7 +308,7 @@ class ScheduleListModel extends WlModelAbstract
    *   <dd>Title for quiz icon.</dd>
    * 
    *   <dt>bool `is_virtual_service`</dt>
-   *   <dd><tt>true</tt> - If the business has at least one virtual service, <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - If the business has at least one virtual service, `false` - otherwise.</dd>
    * 
    *   <dt>string `url_image`</dt>
    *   <dd>URL to image. Empty if image not exist.</dd>
@@ -359,7 +353,7 @@ class ScheduleListModel extends WlModelAbstract
   public $dt_date = '';
 
   /**
-   * <tt>true</tt> - If the business has at least one virtual service, <tt>false</tt> - otherwise.
+   * `true` - If the business has at least one virtual service, `false` - otherwise.
    *
    * @get result
    * @var bool

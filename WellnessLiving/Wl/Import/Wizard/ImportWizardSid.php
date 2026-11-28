@@ -120,7 +120,7 @@ class ImportWizardSid
   const REIMBURSEMENT_CURVES = 21;
 
   /**
-   * Import of the <tt>MindBody</tt> reports.
+   * Import of the `MindBody` reports.
    */
   const REPORT = 15;
 

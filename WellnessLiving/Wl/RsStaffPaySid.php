@@ -10,32 +10,32 @@ namespace WellnessLiving\Wl;
 abstract class RsStaffPaySid
 {
   /**
-   * <tt>Pay Per Client</tt> pay role.
+   * `Pay Per Client` pay role.
    */
   const CLIENT = 1;
 
   /**
-   * <tt>Commission</tt> pay role.
+   * `Commission` pay role.
    */
   const COMMISSION = 2;
 
   /**
-   * <tt>Pay Per Event</tt> pay role.
+   * `Pay Per Event` pay role.
    */
   const EVENT = 3;
 
   /**
-   * <tt>Hourly</tt> pay role.
+   * `Hourly` pay role.
    */
   const HOUR = 4;
 
   /**
-   * <tt>Pay Per Client Range<tt> pay role.
+   * `Pay Per Client Range` pay role.
    */
   const RANGE = 5;
 
   /**
-   * <tt>Tiered Pay Per Client Range<tt> pay role.
+   * `Tiered Pay Per Client Range` pay role.
    */
   const TIERED_RANGE = 6;
 }

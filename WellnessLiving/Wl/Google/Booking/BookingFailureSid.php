@@ -61,7 +61,7 @@ class BookingFailureSid
   /**
    * An error was encountered while processing the payment because the
    * provided credit card type was not accepted by the merchant. The credit
-   * card type must be supplied in <tt>rejected_card_type</tt>.
+   * card type must be supplied in `rejected_card_type`.
    */
   const PAYMENT_ERROR_CARD_TYPE_REJECTED = 5;
 
@@ -77,7 +77,7 @@ class BookingFailureSid
    * challenge/response.  Note that the current transaction's failure state
    * will stay failed.  The retry will be completely separate.
    *
-   * When this is the failure reason, <tt>payment_failure.3DS1_parameters</tt>
+   * When this is the failure reason, `payment_failure.3DS1_parameters`
    * MUST be set.  If it is not, then the current cause will be treated as
    * if it were PAYMENT_ERROR.
    */

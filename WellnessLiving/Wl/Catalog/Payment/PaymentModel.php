@@ -78,6 +78,12 @@ class PaymentModel extends WlModelAbstract
    *             Discount applied to the event price.
    * Staff-only: ignored when sent by a client.
    *             <dl>
+   *               <dt>string `f_discount_percent`</dt>
+   *               <dd>
+   *                 Discount in percents of the event price, more than `0` and not more than `100`.
+   *   When set, `m_discount` is ignored and calculated from the price.
+   *               </dd>
+   * 
    *               <dt>bool `is_recurrent`</dt>
    *               <dd>Whether the discount should also apply to the recurring membership payments.</dd>
    * 
@@ -180,7 +186,7 @@ class PaymentModel extends WlModelAbstract
    *       <dt>array `a_wellness_program`</dt>
    *       <dd>
    *         "Wellness Program" fields.
-   * <var>k_wellness_program</var> must be passed along with this array. See the description below.
+   * `k_wellness_program` must be passed along with this array. See the description below.
    * 
    * It's recommended to validate the fields using the POST method of the {@link EnrollmentFieldListModel} model.
    *         <dl>
@@ -265,7 +271,7 @@ class PaymentModel extends WlModelAbstract
    *       <dt>string `k_wellness_program`</dt>
    *       <dd>
    *         The "Wellness Program" key. Set this for the insurance membership promotion.
-   * <var>a_wellness_program</var> array must be passed along with the key. See the array description above.
+   * `a_wellness_program` array must be passed along with the key. See the array description above.
    * <p>Use the following models to work with this type of promotion:</p>
    * <ul>
    *   <li>{@link ProgramListModel} to obtain list of active programs.</li>
@@ -283,9 +289,7 @@ class PaymentModel extends WlModelAbstract
    *       </dd>
    * 
    *       <dt>string `m_prorate_custom`</dt>
-   *       <dd>
-   *         The custom prorate price, used only for memberships. This is only used if <var>is_prorate_fix</var> is <tt>true</tt>.
-   *       </dd>
+   *       <dd>The custom prorate price, used only for memberships. This is only used if `is_prorate_fix` is `true`.</dd>
    * 
    *       <dt>string `s_code`</dt>
    *       <dd>The gift card code. This is required for gift cards.</dd>

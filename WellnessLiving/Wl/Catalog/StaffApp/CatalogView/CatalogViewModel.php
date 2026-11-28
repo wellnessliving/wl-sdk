@@ -25,7 +25,7 @@ class CatalogViewModel extends WlModelAbstract
    *   <dd>The amount to prorate the item by.</dd>
    * 
    *   <dt>bool `is_prorate`</dt>
-   *   <dd>If <tt>true</tt>, this item is prorated.</dd>
+   *   <dd>If `true`, this item is prorated.</dd>
    * 
    *   <dt>string `m_prorate_custom`</dt>
    *   <dd>The custom prorate amount.</dd>
@@ -152,7 +152,7 @@ class CatalogViewModel extends WlModelAbstract
   /**
    * The key of the sale item.
    * This can be retrieved with the {@link CatalogListModel} endpoint (see the
-   * <var>a_shop_product</var> parameter).
+   * `a_shop_product` parameter).
    *
    * @get get
    * @var string

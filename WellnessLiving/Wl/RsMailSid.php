@@ -10,13 +10,13 @@ use WellnessLiving\Wl\Pay\Transaction\WlPayTransactionStatusSid;
  *
  * <h2>How to add a new e-mail type</h2>
  * <ol>
- *   <li>Select a new for a new e-mail. Add a constant in <tt>RsMailSid</tt>.</li>
+ *   <li>Select a new for a new e-mail. Add a constant in `RsMailSid`.</li>
  *   <li></li>
  * </ol>
  *
- * Pay attention that all <tt>\MailPrioritySid</tt> must start with backslash.
+ * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 232.
+ * Last used ID: 234.
  */
 abstract class RsMailSid
 {
@@ -230,7 +230,7 @@ abstract class RsMailSid
    * <ol>
    *   <li>Select a user (not a staff, not an administrator). The e-mail you seek to send will be sent to that user.
    *     And you will need to log in under that user.</li>
-   *   <li>Add a book to the user you selected. See <tt>RsMailSid::BOOK_ADD</tt> for details.</li>
+   *   <li>Add a book to the user you selected. See `RsMailSid::BOOK_ADD` for details.</li>
    *   <li>Login as that user. Go to Profile - My Schedule. Find the class there, click "Cancel" button.</li>
    *   <li>Process tasks.</li>
    *   <li>Process cron.</li>
@@ -349,6 +349,15 @@ abstract class RsMailSid
    * Sent to the client reminding about an upcoming enrollment.
    */
   const BOOK_REMIND_ENROLLMENT = 62;
+
+  /**
+   * Multiple Appointment Reminder (Client).
+   *
+   * Sent to remind the client about all of their appointments on the same day, in one message. It is sent instead
+   * of several appointment reminders, when the client has several appointments on the same day. It is off by
+   * default. The time of sending comes from the schedule of {@link RsMailSid::BOOK_REMIND_SERVICE_USER}.
+   */
+  const BOOK_REMIND_SERVICE_LIST_USER = 234;
 
   /**
    * Appointment Reminder - Staff.
@@ -964,7 +973,7 @@ abstract class RsMailSid
    *
    * The class of the email is `Thoth\WlPay\Dispute\Finance\ It is a
    * text here and not a `@see` link: SAL is released after the monolith, and a link to a class that does not exist yet
-   * fails the documentation check of this class. TODO WL-96921: replace the text with the links to this class and to
+   * fails the documentation check of this class. TODO wl-86945: replace the text with the links to this class and to
    * its methods that load the data and the information of the email when SAL is on every production.
    *
    * @link https://wellnessliving.atlassian.net/browse/SAL-1343
@@ -1294,6 +1303,11 @@ abstract class RsMailSid
    * Sends when task assigned to staff.
    */
   const TASK_ASSIGN = 104;
+
+  /**
+   * Sends to a staff member to remind them that a task is due soon.
+   */
+  const TASK_REMIND = 233;
 
   /**
    * Send a copy of waiver.

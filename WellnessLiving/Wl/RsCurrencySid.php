@@ -8,8 +8,8 @@ use WellnessLiving\Core\Locale\CurrencySid;
  * A list of currency codes.
  *
  * When you add a currency, add also the following:<ul>
- *   <li>Image in <tt>rs.pay/html/img/pay-amount-input-*.png</tt></li>
- *   <li>Currency in <tt>rs.pay.amount.input.less</tt></li>
+ *   <li>Image in `rs.pay/html/img/pay-amount-input-*.png`</li>
+ *   <li>Currency in `rs.pay.amount.input.less`</li>
  * </ul>
  *
  * @deprecated Use {@link CurrencySid} instead.

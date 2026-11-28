@@ -137,9 +137,9 @@ class FinishMultipleModel extends WlModelAbstract
    * 
    *           <dt>bool `is_month`</dt>
    *           <dd>
-   *             <tt>true</tt> if the appointment repeats monthly on the same date.
-   * <tt>false</tt> if the appointment repeats monthly on the same day of the week.
-   * <tt>null</tt> if the appointment doesn't repeat monthly.
+   *             `true` if the appointment repeats monthly on the same date.
+   * `false` if the appointment repeats monthly on the same day of the week.
+   * `null` if the appointment doesn't repeat monthly.
    *           </dd>
    *         </dl>
    *       </dd>
@@ -277,7 +277,7 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dd>
    *         The staff member conducting the appointment.
    * Specify this for appointment bookings only.
-   * deprecated Use <var>uid_staff</var>. Available for legacy allow-list only.
+   * deprecated Use `uid_staff`. Available for legacy allow-list only.
    * 
    *       </dd>
    * 
@@ -291,7 +291,7 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dt>string `k_staff_date`</dt>
    *       <dd>
    *         The staff member conducting the appointment.
-   * The difference between this and <var>k_staff</var> is that this value must be set only in cases
+   * The difference between this and `k_staff` is that this value must be set only in cases
    * when you want to add customer to an appointment that already exists.
    * Specify this for appointment bookings only.
    * 
@@ -300,7 +300,7 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dt>string `uid_staff_date`</dt>
    *       <dd>
    *         The staff member conducting the appointment.
-   * The difference between this and <var>uid_staff</var> is that this value must be set only in cases
+   * The difference between this and `uid_staff` is that this value must be set only in cases
    * when you want to add customer to an appointment that already exists.
    * Specify this for appointment bookings only.
    * 
@@ -490,7 +490,7 @@ class FinishMultipleModel extends WlModelAbstract
 
   /**
    * Data to create new users.
-   * Specify this if <var>$uid</var> is empty.
+   * Specify this if `$uid` is empty.
    * The data must contain the next keys:
    *
    * <dl>

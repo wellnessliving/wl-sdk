@@ -93,7 +93,7 @@ abstract class PayTransactionStatusSid
   /**
    * Transaction was refunded fully.
    *
-   * Note that in contrast to REFUND_PARTIAL, there are no items stored in <tt>rs_pay_transaction_refund</tt> table for
+   * Note that in contrast to REFUND_PARTIAL, there are no items stored in `rs_pay_transaction_refund` table for
    * transactions in REFUND_FULL status.
    */
   const REFUND_FULL = 4;

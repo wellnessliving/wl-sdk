@@ -86,8 +86,8 @@ class AddModel extends WlModelAbstract
   /**
    * Whether model works with available working time.
    *
-   * <tt>false</tt> means available working time.
-   * <tt>true</tt> means unavailable working time.
+   * `false` means available working time.
+   * `true` means unavailable working time.
    *
    * @post post
    * @var bool
@@ -97,8 +97,8 @@ class AddModel extends WlModelAbstract
   /**
    * Whether period is eternal.
    *
-   * <tt>true</tt> means on going.
-   * <tt>false</tt> means end date will be used.
+   * `true` means on going.
+   * `false` means end date will be used.
    *
    * @post post
    * @var bool

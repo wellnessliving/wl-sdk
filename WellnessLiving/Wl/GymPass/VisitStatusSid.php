@@ -3,7 +3,7 @@
 namespace WellnessLiving\Wl\GymPass;
 
 /**
- * Possible statuses of <tt>GymPass</tt> visits.
+ * Possible statuses of `GymPass` visits.
  */
 class VisitStatusSid
 {

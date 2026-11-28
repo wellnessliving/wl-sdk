@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * Gets a list of clients whose names match a search string.
  *
- * @method WlModelRequest get() Performs access checks and returns a list of users, depending on the search query.  When a search string is provided, returns clients whose name or email matches the query within the specified business. When the search string is empty, returns recently viewed clients. Each result includes the client's name, email, phone, member ID, and user key.
+ * @method WlModelRequest get() Performs access checks and returns a list of users, depending on the search query.  When a search string is provided, returns clients whose name or email matches the query within the specified business. When the search string is empty, returns recently viewed clients. Each result includes the client's name, email, phone, member ID, and user key.  At a business with Dynamic ID the live dynamic barcode of a client is still matched first. While QUICK Auto Check-In of the current staff member is on, nothing else is matched, unless {@link \Wl\Login\Search\StaffApp\ListApi::$is_auto_check_in_ignore} is `true`.
  */
 class ListModel extends WlModelAbstract
 {
@@ -53,7 +53,19 @@ class ListModel extends WlModelAbstract
   public $can_add;
 
   /**
-   * <tt>true</tt> - search among whole franchise; <tt>false</tt> - search in specified business only.
+   * `true` - the search ignores the setting of QUICK Auto Check-In of the current staff member, so at a business with
+   * Dynamic ID clients are found by name, email, phone or client ID, and not only by the live dynamic barcode.
+   *
+   * `false` - the setting is followed: while QUICK Auto Check-In is on, a business with Dynamic ID finds a client by
+   * the live dynamic barcode only.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_auto_check_in_ignore = false;
+
+  /**
+   * `true` - search among whole franchise; `false` - search in specified business only.
    *
    * @get get
    * @var bool
@@ -70,6 +82,9 @@ class ListModel extends WlModelAbstract
 
   /**
    * The search string. Clients can be matched by name or email.
+   *
+   * At a business with Dynamic ID the live dynamic barcode of a client is still matched first, see
+   * {@link ListModel::$is_auto_check_in_ignore}.
    *
    * @get get
    * @var string

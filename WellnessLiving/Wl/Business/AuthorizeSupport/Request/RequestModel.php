@@ -14,7 +14,7 @@ use WellnessLiving\WlModelRequest;
 class RequestModel extends WlModelAbstract
 {
   /**
-   * <tt>true</tt> - support must wait permission from franchisee. <tt>false</tt> - no need to wait; authorisation is already done.
+   * `true` - support must wait permission from franchisee. `false` - no need to wait; authorisation is already done.
    *
    * @get result
    * @var bool

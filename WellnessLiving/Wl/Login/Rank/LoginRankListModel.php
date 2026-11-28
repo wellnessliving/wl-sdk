@@ -150,7 +150,7 @@ class LoginRankListModel extends WlModelAbstract
   /**
    * Encoded users with rank categories.
    *
-   * <tt>null</tt> if not initialized.
+   * `null` if not initialized.
    *
    * @get get
    * @var string
@@ -160,7 +160,7 @@ class LoginRankListModel extends WlModelAbstract
   /**
    * Users with rank categories and ranks that need to be saved.
    *
-   * <tt>null</tt> if not initialized.
+   * `null` if not initialized.
    *
    * @post post
    * @var string

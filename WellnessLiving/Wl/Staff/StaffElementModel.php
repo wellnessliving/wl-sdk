@@ -180,7 +180,7 @@ class StaffElementModel extends WlModelAbstract
   /**
    * Custom city title.
    *
-   * `null` means to not change the current value of the field or <var>k_city</var> is specified.
+   * `null` means to not change the current value of the field or `k_city` is specified.
    *
    * @post post
    * @var string|null
@@ -284,10 +284,13 @@ class StaffElementModel extends WlModelAbstract
   /**
    * User key of a staff member.
    *
-   * This is the supported request identifier for staff update operations.
-   * Value is normalized into {@link StaffElementModel::$k_staff} in {@link \Wl\Staff\StaffElementApi::post()}.
+   * In the request: the staff member to update. `null` to create a new staff member.
+   * In the result: the user key of the saved staff member. It is returned after every successful save, for a
+   * new staff member too.
    *
-   * @post post
+   * The value of the request is normalized into {@link StaffElementModel::$k_staff} in
+   *
+   * @post post,result
    * @var string|null
    */
   public $uid_staff = null;

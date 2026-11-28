@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl;
 /**
  * A list of skin types.
  *
- * Last used ID: 23.
+ * Last used ID: 24.
  */
 abstract class RsSkinSid
 {
@@ -68,6 +68,11 @@ abstract class RsSkinSid
    * Asset booking wizard.
    */
   const RESOURCE = 16;
+
+  /**
+   * Asset booking widget built by microservice widget team.
+   */
+  const RESOURCE_FOREIGN = 24;
 
   /**
    * Review list widget.

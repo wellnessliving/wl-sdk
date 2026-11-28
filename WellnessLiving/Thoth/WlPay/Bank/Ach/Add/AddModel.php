@@ -35,7 +35,7 @@ class AddModel extends WlModelAbstract
    *     Payment address:
    *     <dl>
    *       <dt>bool `is_new`</dt>
-   *       <dd><tt>true</tt> - add new address; <tt>false</tt> - use existing address.</dd>
+   *       <dd>`true` - add new address; `false` - use existing address.</dd>
    * 
    *       <dt>string `k_geo_country`</dt>
    *       <dd>Country ID.</dd>
@@ -79,7 +79,7 @@ class AddModel extends WlModelAbstract
    *   <dd>Account type. One of {@link RsPayBankAchTypeSid} constants.</dd>
    * 
    *   <dt>bool `is_default`</dt>
-   *   <dd><tt>true</tt> - if a payment method is set as default, <tt>false</tt> - otherwise.</dd>
+   *   <dd>`true` - if a payment method is set as default, `false` - otherwise.</dd>
    * 
    *   <dt>string `k_pay_bank`</dt>
    *   <dd>

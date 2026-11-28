@@ -26,7 +26,7 @@ class EditModel extends WlModelAbstract
   public $a_data = [];
 
   /**
-   * Content additional field of visit note. Format is same as <tt>a_visit_note</tt> field.
+   * Content additional field of visit note. Format is same as `a_visit_note` field.
    *
    * List with a single item: 
    *
@@ -153,7 +153,7 @@ class EditModel extends WlModelAbstract
   public $id_note = 0;
 
   /**
-   * <tt>true</tt> - if visit notes are new, <tt>false</tt> - otherwise.
+   * `true` - if visit notes are new, `false` - otherwise.
    *
    * @get result
    * @var bool

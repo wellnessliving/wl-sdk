@@ -59,7 +59,7 @@ class LogModel extends WlModelAbstract
   /**
    * Progress log local date.
    *
-   * If <tt>null</tt> use the current date.
+   * If `null` use the current date.
    *
    * @get get
    * @post get
@@ -68,7 +68,7 @@ class LogModel extends WlModelAbstract
   public $dt_date = null;
 
   /**
-   * Last local date when the user entered progress values. <tt>null</tt> if the user had not entered progress data before the {@link LogModel::$dt_date} date.
+   * Last local date when the user entered progress values. `null` if the user had not entered progress data before the {@link LogModel::$dt_date} date.
    *
    * @get result
    * @var string|null

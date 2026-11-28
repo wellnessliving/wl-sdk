@@ -28,10 +28,10 @@ class ElementModel extends WlModelAbstract
    *         Schedule repeat options:
    *         <dl>
    *           <dt>int `i_repeat`</dt>
-   *           <dd>A count of the periods specified in <var>id_repeat</var>.</dd>
+   *           <dd>A count of the periods specified in `id_repeat`.</dd>
    * 
    *           <dt>int `id_repeat`</dt>
-   *           <dd>The measuring unit of <var>i_repeat</var>.
+   *           <dd>The measuring unit of `i_repeat`.
    * One of {@link ADurationSid} constants.</dd>
    *         </dl>
    *       </dd>

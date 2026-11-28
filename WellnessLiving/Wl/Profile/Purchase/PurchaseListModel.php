@@ -22,12 +22,12 @@ class PurchaseListModel extends WlModelAbstract
    * <dl>
    *   <dt>bool[] `a_active`</dt>
    *   <dd>
-   *     The value of <var>a_purchase['is_active']</var>. For packages, this also contains the values of <var>a_purchase['is_active']</var> of every component.
+   *     The value of `a_purchase['is_active']`. For packages, this also contains the values of `a_purchase['is_active']` of every component.
    *   </dd>
    * 
    *   <dt>int[] `a_sale`</dt>
    *   <dd>
-   *     The value of <var>a_purchase['id_sale']</var>. For packages, this also contains the values of <var>a_purchase['id_sale']</var> of every component.
+   *     The value of `a_purchase['id_sale']`. For packages, this also contains the values of `a_purchase['id_sale']` of every component.
    *   </dd>
    * 
    *   <dt>string `dt_add`</dt>
@@ -54,7 +54,7 @@ class PurchaseListModel extends WlModelAbstract
    *   <dt>string `k_code`</dt>
    *   <dd>
    *     The redemption code key that was used to make a purchase.
-   * This is used only if <var>k_login_promotion</var> and <var>k_purchase</var> are empty.
+   * This is used only if `k_login_promotion` and `k_purchase` are empty.
    *   </dd>
    * 
    *   <dt>string `k_enrollment_book`</dt>
@@ -64,9 +64,7 @@ class PurchaseListModel extends WlModelAbstract
    *   </dd>
    * 
    *   <dt>string `k_id`</dt>
-   *   <dd>
-   *     The key of the purchase type referring to different types of keys depending on the value of <var>id_sale</var>.
-   *   </dd>
+   *   <dd>The key of the purchase type referring to different types of keys depending on the value of `id_sale`.</dd>
    * 
    *   <dt>string `k_login_product`</dt>
    *   <dd>The key of the purchased product.
@@ -85,7 +83,7 @@ class PurchaseListModel extends WlModelAbstract
    *   <dt>string `k_purchase_item`</dt>
    *   <dd>
    *     The key of a purchase item where no special case rules are in effect.
-   * This is used only if <var>k_code</var> is empty.
+   * This is used only if `k_code` is empty.
    *   </dd>
    * 
    *   <dt>string `k_service`</dt>

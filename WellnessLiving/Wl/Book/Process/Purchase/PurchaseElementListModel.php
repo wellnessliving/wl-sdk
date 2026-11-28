@@ -45,7 +45,7 @@ class PurchaseElementListModel extends WlModelAbstract
    * 
    *   <dt>string `k_id`</dt>
    *   <dd>
-   *     The key of the purchase item in the database. The name of the table in the database depends on <var>id_purchase_item</var>
+   *     The key of the purchase item in the database. The name of the table in the database depends on `id_purchase_item`
    *   </dd>
    * 
    *   <dt>string `k_login_prize`</dt>

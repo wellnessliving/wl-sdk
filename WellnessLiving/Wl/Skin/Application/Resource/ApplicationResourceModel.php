@@ -34,8 +34,8 @@ class ApplicationResourceModel extends \WellnessLiving\Custom\Wl\Skin\Applicatio
    *               <dt>bool `can_transparent`</dt>
    *               <dd>
    *                 Specified if this image can have transparent pixels.
-   * <tt>true</tt> if it is allowed that there be transparent pixels.
-   * <tt>false</tt> if it is required that all pixels be opaque.
+   * `true` if it is allowed that there be transparent pixels.
+   * `false` if it is required that all pixels be opaque.
    *               </dd>
    * 
    *               <dt>int `i_height`</dt>

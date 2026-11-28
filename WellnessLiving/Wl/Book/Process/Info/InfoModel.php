@@ -140,8 +140,8 @@ class InfoModel extends WlModelAbstract
    *   <dd>Total capacity the wait list. `null` if wail list in unlimited. `0` if wait list is disabled.</dd>
    * 
    *   <dt>bool `is_select`</dt>
-   *   <dd><tt>true</tt> if this session should be selected when page is initialized;
-   * <tt>false</tt> if otherwise.</dd>
+   *   <dd>`true` if this session should be selected when page is initialized;
+   * `false` if otherwise.</dd>
    * 
    *   <dt>bool `is_wait`</dt>
    *   <dd>`true` if client is added to a wait list, `false` - to an active list.</dd>

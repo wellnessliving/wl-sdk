@@ -17,9 +17,7 @@ class CategoryModel extends WlModelAbstract
    *
    * <dl>
    *   <dt>bool `hide_application`</dt>
-   *   <dd>
-   *     <tt>true</tt> - all services are hidden in this category for White Label mobile application. <tt>false</tt> - otherwise.
-   *   </dd>
+   *   <dd>`true` - all services are hidden in this category for White Label mobile application. `false` - otherwise.</dd>
    * 
    *   <dt>int `i_sort`</dt>
    *   <dd>Sort key for category. Used to sort categories on category list page.</dd>
@@ -56,7 +54,7 @@ class CategoryModel extends WlModelAbstract
   public $is_backend = false;
 
   /**
-   * <tt>true</tt> - if client has a flag, <tt>false</tt> - otherwise.
+   * `true` - if client has a flag, `false` - otherwise.
    *
    * @get result
    * @var bool

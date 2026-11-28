@@ -13,28 +13,28 @@ class RsReportWidgetSid
   /**
    * A dynamic collection of reports.
    *
-   * <var>rs_report_dashboard_widget.i_report_widget</var> contains <var>k_dynamic_collection</var> - primary key
+   * `rs_report_dashboard_widget.i_report_widget` contains `k_dynamic_collection` - primary key
    */
   const DYNAMIC = 4;
 
   /**
    * Report controllers of the new report generation.
    *
-   * <var>rs_report_dashboard_widget.i_report_widget</var> contains <var>k_report_save</var>.
+   * `rs_report_dashboard_widget.i_report_widget` contains `k_report_save`.
    */
   const GENERATOR_REPORT_SAVE = 6;
 
   /**
    * Report controllers of the new report generation.
    *
-   * <var>rs_report_dashboard_widget.i_report_widget</var> contains <var>cid_controller</var>.
+   * `rs_report_dashboard_widget.i_report_widget` contains `cid_controller`.
    */
   const GENERATOR_REPORT_SYSTEM = 5;
 
   /**
    * A predefined collection of reports.
    *
-   * <var>rs_report_dashboard_widget.i_report_widget</var> contains <var>id_report_page</var> - one of {@link WlReportPageSid}
+   * `rs_report_dashboard_widget.i_report_widget` contains `id_report_page` - one of {@link WlReportPageSid}
    * constants.
    */
   const PAGE = 3;
@@ -42,14 +42,14 @@ class RsReportWidgetSid
   /**
    * Saved reports.
    *
-   * <var>rs_report_dashboard_widget.i_report_widget</var> contains <var>k_report_save</var>.
+   * `rs_report_dashboard_widget.i_report_widget` contains `k_report_save`.
    */
   const SAVE = 2;
 
   /**
    * System individual reports.
    *
-   * <var>rs_report_dashboard_widget.i_report_widget</var> contains <var>id_report</var> - one of {@link WlReportSid} constants.
+   * `rs_report_dashboard_widget.i_report_widget` contains `id_report` - one of {@link WlReportSid} constants.
    */
   const SYSTEM = 1;
 }
