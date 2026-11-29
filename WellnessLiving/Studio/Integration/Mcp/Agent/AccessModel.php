@@ -65,8 +65,7 @@ class AccessModel extends WlModelAbstract
   public $s_network = '';
 
   /**
-   * The title of the agent: who the agent is and what it is for, so that the site names it in its logs (Yuri,
-   * 2026-11-28).
+   * The title of the agent: who the agent is and what it is for, so that the site names it in its logs.
    *
    * @get result
    * @var string
