@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
   title: 'WellnessLiving public API'
-  version: 1.1.20261128174532
+  version: 1.1.20261129002355
   description: |
     WellnessLiving API is a RESTful way to access and manage your business data.
-    Last updated at: 2026-11-28 17:45:32
+    Last updated at: 2026-11-29 00:23:55
 servers:
   - url: https://us.wellnessliving.com
     description: 'WellnessLiving server for businesses served from the United States data center'
@@ -25484,7 +25484,7 @@ paths:
         - Jwt-JwtToken
   '/Studio/Integration/Mcp/Agent/Access.json':
     get:
-      summary: 'Gets the access of an agent to the site that asks. Gives the addresses of the servers of the agent, its public keys, and its scopes and privileges on the site that signs the request. Refuses a request that no bot of a site signs, an agent that is switched off, and an agent that has no rights on the site that asks; the code of a refusal tells the site why. rights on that site.'
+      summary: 'Gets the access of an agent to the site that asks. Gives the title of the agent, the addresses of its servers, its public keys, and its scopes and privileges on the site that signs the request. Refuses a request that no bot of a site signs, an agent that is switched off, and an agent that has no rights on the site that asks; the code of a refusal tells the site why. rights on that site.'
       parameters:
         - name: k_mcp_agent
           in: query
@@ -25513,6 +25513,9 @@ paths:
                       s_network:
                         type: string
                         description: 'The addresses of the servers of the agent, a line per network: the site lets the agent in only from them. Empty if the agent has no servers.'
+                      text_agent:
+                        type: string
+                        description: 'The title of the agent: who the agent is and what it is for, so that the site names it in its logs (Yuri, 2026-11-28).'
       tags:
         - Agent-Access
   '/Wl/Profile/Edit/Email/EditEmail67.json':

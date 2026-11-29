@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * The access of an agent of a server to the site that asks: what the site needs to let the agent in.
  *
- * @method WlModelRequest get() Gets the access of an agent to the site that asks.  Gives the addresses of the servers of the agent, its public keys, and its scopes and privileges on the site that signs the request. Refuses a request that no bot of a site signs, an agent that is switched off, and an agent that has no rights on the site that asks; the code of a refusal tells the site why.
+ * @method WlModelRequest get() Gets the access of an agent to the site that asks.  Gives the title of the agent, the addresses of its servers, its public keys, and its scopes and privileges on the site that signs the request. Refuses a request that no bot of a site signs, an agent that is switched off, and an agent that has no rights on the site that asks; the code of a refusal tells the site why.
  */
 class AccessModel extends WlModelAbstract
 {
@@ -63,6 +63,15 @@ class AccessModel extends WlModelAbstract
    * @var string
    */
   public $s_network = '';
+
+  /**
+   * The title of the agent: who the agent is and what it is for, so that the site names it in its logs (Yuri,
+   * 2026-11-28).
+   *
+   * @get result
+   * @var string
+   */
+  public $text_agent = '';
 }
 
 ?>

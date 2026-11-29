@@ -31,7 +31,7 @@ abstract class ProcessorMerchantSid
   const NUVEI = 3;
 
   /**
-   * PayArc.
+   * `PayArc`.
    *
    * @title PayArc
    */
