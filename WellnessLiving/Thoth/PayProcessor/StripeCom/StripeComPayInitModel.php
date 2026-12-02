@@ -107,7 +107,7 @@ class StripeComPayInitModel extends WlModelAbstract
   /**
    * Items of the sale for the Checkout Session. Every element: 
    *
-   * The total of the items must equal {@link StripeComPayInitModel::$m_amount}.
+   * The total of the items must equal the payment amount, `m_amount`.
    * Empty to send one item for the whole amount. Used only if the payment runs on a Checkout Session.
    *
    * <dl>
@@ -189,7 +189,7 @@ class StripeComPayInitModel extends WlModelAbstract
    * the client secret of a Payment Intent only. A session is created only if this flag is set, the Stripe Payment
    * Element is used ({@link StripeComPayInitModel::$is_stripe_elements}) and the environment allows it. The answer
    * tells which one was created:
-   * {@link StripeComPayInitModel::$s_checkout_session}.
+   * `$s_checkout_session`.
    *
    * @post post
    * @var bool
@@ -211,6 +211,20 @@ class StripeComPayInitModel extends WlModelAbstract
    * @var bool
    */
   public $is_stripe_elements = false;
+
+  /**
+   * `true` if the server did not confirm the payment of a saved card, because the surcharge that it decided is above the
+   * surcharge that the form posted (SAL-1411).
+   *
+   * Nothing is charged then, and no payment can be continued: the payment is canceled. The amount and the surcharge of the
+   * answer (`m_amount` and `m_surcharge`) are the total and the surcharge that the server decided. The form shows them to
+   * the payer, and the payer presses the button again, which posts the surcharge that the server decided: the server
+   * confirms the payment then. The payer is never charged a surcharge above the one that the form showed.
+   *
+   * @post result
+   * @var bool
+   */
+  public $is_surcharge_raised = false;
 
   /**
    * Key of the business which receives the payment.
@@ -286,8 +300,8 @@ class StripeComPayInitModel extends WlModelAbstract
   /**
    * ID of the Checkout Session when the client card form runs on a Checkout Session.
    *
-   * `null` if the form runs on a Payment Intent. In that case {@link StripeComPayInitModel::$s_client_secret} is the
-   * client secret of the session, and {@link StripeComPayInitModel::$s_payment_intent} is empty: Stripe creates the
+   * `null` if the form runs on a Payment Intent. In that case `$s_client_secret` is the
+   * client secret of the session, and `$s_payment_intent` is empty: Stripe creates the
    * Payment Intent when the client confirms the session.
    *
    * @post result

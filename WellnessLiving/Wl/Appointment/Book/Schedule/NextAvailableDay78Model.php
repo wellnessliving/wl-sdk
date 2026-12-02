@@ -5,6 +5,8 @@ namespace WellnessLiving\Wl\Appointment\Book\Schedule;
 use WellnessLiving\Core\a\AGenderSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Service\Bundle\BundleScheduleEnum;
+use WellnessLiving\Wl\Service\Bundle\BundleStaffEnum;
 
 /**
  * Finds the next date with available time for an appointment, with add-ons.
@@ -109,6 +111,22 @@ class NextAvailableDay78Model extends WlModelAbstract
   public $is_back_to_back = false;
 
   /**
+   * `true` if the services of {@link DayTimeModel::$s_appointment} are booked at one time, as the services of a
+   * service bundle of {@link BundleScheduleEnum::SAME_TIME} are: a time is offered only when
+   * every service of the list is free at it.
+   *
+   * `false` if they are booked one after another: every next service starts when the previous one ends, plus its
+   * padding and the gap `i_gap` of {@link DayTimeModel::$s_appointment}.
+   *
+   * Set together with {@link DayTimeModel::$is_back_to_back}, which says that the list is booked as one request at
+   * all.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_same_time = false;
+
+  /**
    * `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * `false` if the request is made by client; booking policy restrictions are applied.
    *
@@ -116,6 +134,20 @@ class NextAvailableDay78Model extends WlModelAbstract
    * @var bool
    */
   public $is_staff = false;
+
+  /**
+   * `true` if one staff member provides every service of {@link DayTimeModel::$s_appointment}, as the setting
+   * {@link BundleStaffEnum::ONE_STAFF} of a service bundle asks: a time is offered only when one
+   * staff member who provides every service of the bundle is free for all of them. `false` if every service takes a
+   * staff member of its own.
+   *
+   * Set together with {@link DayTimeModel::$is_back_to_back}, which says that the list is booked as one request at
+   * all.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_staff_same = false;
 
   /**
    * `true` - search in all tabs.
@@ -197,6 +229,22 @@ class NextAvailableDay78Model extends WlModelAbstract
   public $k_service = '0';
 
   /**
+   * The service bundle whose services are booked by this request. Primary key of the service bundle. An empty
+   * string for a booking that is not a bundle.
+   *
+   * It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is one
+   * for every service of it, the strictest of the windows of its services, and not the window of each service
+   * measured from its own start.
+   *
+   * Set together with {@link DayTimeModel::$is_back_to_back}, which says that the services are booked as one request
+   * at all.
+   *
+   * @get get
+   * @var string
+   */
+  public $k_service_bundle = '';
+
+  /**
    * Key of timezone.
    *
    * `null` if not set then use default timezone client.
@@ -218,6 +266,13 @@ class NextAvailableDay78Model extends WlModelAbstract
    * 
    *   <dt>int `i_duration`</dt>
    *   <dd>Custom duration of the appointment in minutes. Zero in case of service predefined duration.</dd>
+   * 
+   *   <dt>int `i_gap`</dt>
+   *   <dd>
+   *     The gap between this service and the next one of a service bundle, in minutes: the time the client has
+   * between the two services. Zero or absent where there is no gap, which is every booking but a bundle of
+   * {@link BundleScheduleEnum::BACK_TO_BACK}.
+   *   </dd>
    * 
    *   <dt>int `id_gender_staff`</dt>
    *   <dd>Staff gender. One of {@link AGenderSid} constants. Zero mean no limitations on staff gender.</dd>

@@ -22,6 +22,13 @@ class MapLabelSid
   const HIDDEN = 5;
 
   /**
+   * Label "New" of a chapter of the menu, a small yellow badge after the title of the chapter.
+   *
+   * @title New chapter
+   */
+  const NEW_CHAPTER = 6;
+
+  /**
    * Label for new reports.
    *
    * @title New

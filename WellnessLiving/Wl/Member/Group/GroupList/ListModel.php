@@ -8,9 +8,9 @@ use WellnessLiving\WlModelRequest;
 /**
  * Member groups list.
  *
- * @method WlModelRequest delete() Removes groups.  Deletes specified groups and associated search templates.
+ * @method WlModelRequest delete() Removes groups.  Deletes specified groups and associated search templates, deletes the related groups on Brivo and writes the removal of each group into the group log. Requires the privilege to manage client groups.
  * @method WlModelRequest get() Returns all member groups list in the business if `$a_member_group_select` is empty, otherwise filters result according to `$a_member_group_select`.  If `is_return_members` is `true` includes in the result list of members of each groups.
- * @method WlModelRequest put() Updates the order of groups in a list.  Saves the display order of member groups for the business using the positions supplied in `$a_member_group_order`, verifying that all specified group keys belong to the business before writing.
+ * @method WlModelRequest put() Updates the order of groups in a list.  Saves the display order of member groups for the business using the positions supplied in `$a_member_group_order`, verifying that all specified group keys belong to the business before writing. Requires the privilege to manage client groups.
  */
 class ListModel extends WlModelAbstract
 {

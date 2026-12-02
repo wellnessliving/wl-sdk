@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * Api endpoint to get the secret string for Attendance Kiosk requests.
  *
- * @method WlModelRequest get() Gets the secret string for Attendance Kiosk requests.  Requires backend access and validates that the specified location belongs to the given business, then returns the secret token used to authenticate Attendance Kiosk API requests.
+ * @method WlModelRequest get() Gets the secret string for Attendance Kiosk requests.  Requires backend access and validates that the specified location belongs to the given business, then returns the secret token used to authenticate Attendance Kiosk API requests.  The signed-in staff member is linked to the secret: the kiosk then shows only the sessions and the attendance lists that this staff member may see. A new setup of the kiosk links the staff member who makes it.
  */
 class AttendanceSecretModel extends WlModelAbstract
 {

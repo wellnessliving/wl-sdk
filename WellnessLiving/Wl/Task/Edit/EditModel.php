@@ -17,8 +17,8 @@ use WellnessLiving\Wl\Task\TaskStatusSid;
  *
  * @method WlModelRequest delete() Removes task.  Deletes the task record, removes any pending due-date reminder, reindexes search data for  the previously assigned client, logs the removal, and notifies the task channel so that  connected clients refresh their task list.  If the task carries the rule of a repeat, the repeat ends with it. <i>The rule goes with the task, its scheduled task is removed, and the series of the repeat is removed too when no other task is left in it.</i>
  * @method WlModelRequest get() Returns data for task edit form.  Loads the task and fills the response fields the edit form needs: assigned staff, due date  and time, status, location, title, client, and description.
- * @method WlModelRequest post() Adds or changes task.  Validates the submitted task data, saves it in a transaction, reindexes search data for the  previously and newly assigned clients, logs the change, sends an assignment notification  email to newly assigned staff, and notifies the task channel.  When a task is added, every staff member gets a task of their own, all of them saved in one transaction: either  all the tasks are created, or none. When a task is edited, exactly one staff member is given. Inactive staff  members, and staff members the current user may not assign a task to, are refused; a staff member who is  already assigned to the edited task may stay there. The keys of the saved tasks are returned in `a_k_task`.
- * @method WlModelRequest put() Changes task status or assigns a client to the task.  Updates the task status, the client of the task, or both, logs the change, and notifies the task channel so that connected clients refresh their task list. The status is changed when {@link \Wl\Task\Edit\EditApi::$id_task_status} is given, and the client when {@link \Wl\Task\Edit\EditApi::$uid} is given. At least one of them must be given. The client of the task is set when it has none, or replaced; it cannot be cleared. Changing the client sends no alert, no notification and no reminder, and does not touch the reminder or the due date of the task: <i>only the client of the task is written, not the task as {@link \Wl\Task\Edit\EditApi::post()} saves it.</i> The staff member must be allowed to edit the task to change the client.  If the task is set to Completed and repeats "when this one is completed", the next task of the repeat is made, and its staff are notified as of any new task. A status other than Completed, and a task that was Completed already, make nothing. <i>The next task is made in the same transaction as the status.</i>  Access: staff with the privilege to see all tasks and the staff member the task is assigned to; others get `access`.
+ * @method WlModelRequest post() Adds or changes task.  Validates the submitted task data, saves it in a transaction, reindexes search data for the  previously and newly assigned clients, logs the change, sends an assignment notification  email to newly assigned staff, and notifies the task channel.  When a task is added, every staff member gets a task of their own, all of them saved in one transaction: either  all the tasks are created, or none. When a task is edited, exactly one staff member is given. Inactive staff  members, and staff members the current user may not assign a task to, are refused; a staff member who is  already assigned to the edited task may stay there. The keys of the saved tasks are returned in `a_k_task`.  A save that sets the task to Completed, where the task repeats "when this one is completed", makes the next task  of the repeat, and its key is returned in `k_task_next`. The repeat of the saved task as `get()` would show it  is returned in `is_repeat`.
+ * @method WlModelRequest put() Changes task status or assigns a client to the task.  Updates the task status, the client of the task, or both, logs the change, and notifies the task channel so that connected clients refresh their task list. The status is changed when {@link \Wl\Task\Edit\EditApi::$id_task_status} is given, and the client when {@link \Wl\Task\Edit\EditApi::$uid} is given. At least one of them must be given. The client of the task is set when it has none, or replaced; it cannot be cleared. Changing the client sends no alert, no notification and no reminder, and does not touch the reminder or the due date of the task: <i>only the client of the task is written, not the task as {@link \Wl\Task\Edit\EditApi::post()} saves it.</i> The staff member must be allowed to edit the task to change the client.  If the task is set to Completed and repeats "when this one is completed", the next task of the repeat is made, and its staff are notified as of any new task; its key is returned in `k_task_next`. A status other than Completed, and a task that was Completed already, make nothing. <i>The next task is made in the same transaction as the status.</i>  Access: staff with the privilege to see all tasks and the staff member the task is assigned to; others get `access`.
  */
 class EditModel extends WlModelAbstract
 {
@@ -198,8 +198,12 @@ class EditModel extends WlModelAbstract
    * Whether the task repeats. The other properties of the repeat are read only if it is `true`.
    * On a save, `null` leaves the repeat of the task as it is, and `false` turns it off.
    *
+   * After a save it is the repeat of the saved task as {@link \Wl\Task\Edit\EditApi::get()} would show it: `true` if the task or
+   * its series has a rule, `false` otherwise. For a post that adds the task for several staff members, it is the
+   * repeat of the first task, the one of {@link EditModel::$k_task}.
+   *
    * @get result
-   * @post post
+   * @post post,result
    * @var bool|null
    */
   public $is_repeat = null;
@@ -252,6 +256,21 @@ class EditModel extends WlModelAbstract
    * @var string|null
    */
   public $k_task = null;
+
+  /**
+   * Key of the next task of the repeat, made because this request completed a task that repeats "when this one is
+   * completed". 
+   *
+   * `null` if the request completed no task, the task does not repeat that way, or no next task was made (the series
+   * has ended, or the occurrence was skipped). Set by {@link \Wl\Task\Edit\EditApi::post()} and {@link \Wl\Task\Edit\EditApi::put()}; for a post
+   * that adds the task for several staff members, it is the next task of the first of them, the one of
+   * {@link EditModel::$k_task}.
+   *
+   * @post result
+   * @put result
+   * @var string|null
+   */
+  public $k_task_next = null;
 
   /**
    * Task title.

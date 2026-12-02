@@ -16,7 +16,7 @@ use WellnessLiving\Wl\Pay\Transaction\WlPayTransactionStatusSid;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 234.
+ * Last used ID: 235.
  */
 abstract class RsMailSid
 {
@@ -869,6 +869,11 @@ abstract class RsMailSid
    * Billed to Account. Sent to the client when any purchase was billed to their account balance.
    */
   const LOGIN_PURCHASE_ACCOUNT = 159;
+
+  /**
+   * Sent to a staff member when a client has met the criteria for promotion to the next belt.
+   */
+  const LOGIN_RANK_READY_STAFF = 235;
 
   /**
    * Sent to a client when they haven't visited in a set number of days,

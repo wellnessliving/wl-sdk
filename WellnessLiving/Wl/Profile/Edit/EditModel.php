@@ -16,6 +16,9 @@ use WellnessLiving\Wl\Profile\RegisterSourceSid;
 /**
  * Gets information about a client profile. This endpoint can also edit or create a profile.
  *
+ * The POST and PUT methods accept and save the system field Date of birth whatever its level for the entry point,
+ * also when the business does not ask for it there. The other fields hidden for the entry point are not accepted.
+ *
  * The GET method returns the profile fields for a specified user or a blank set of fields for a new user of a
  * given business:
  *
@@ -53,6 +56,9 @@ class EditModel extends WlModelAbstract
    * A list of fields to change. Values are the new field values. Specific values depend on an individual field type.
    * Some fields may be strings while others are arrays. If a composite field is changed, all fields should be specified
    * (for example, if you change your address, you'll need to specify the city). Keys are the `k_field` values.
+   *
+   * The system field Date of birth is accepted and saved whatever its level for the entry point, also when the
+   * business does not ask for it there. The other fields hidden for the entry point are not accepted.
    *
    * @put post
    * @var array
@@ -136,6 +142,9 @@ class EditModel extends WlModelAbstract
   /**
    * A copy of the {@link EditModel::$a_change}.
    * This is used for POST requests when creating a new user.
+   *
+   * The system field Date of birth is accepted and saved whatever its level for the entry point, also when the
+   * business does not ask for it there. The other fields hidden for the entry point are not accepted.
    *
    * @post post
    * @var array

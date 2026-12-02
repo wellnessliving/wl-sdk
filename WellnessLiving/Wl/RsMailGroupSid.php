@@ -2,10 +2,12 @@
 
 namespace WellnessLiving\Wl;
 
+use WellnessLiving\Wl\Marketing\Automation\TriggerSid;
+
 /**
  * Manages mails groups.
  *
- * Last used ID: 47.
+ * Last used ID: 48.
  */
 abstract class RsMailGroupSid
 {
@@ -138,6 +140,15 @@ abstract class RsMailGroupSid
    * Forms group for staff.
    */
   const FORM_STAFF = 33;
+
+  /**
+   * The mails of the automations started by the trigger "Form submitted"
+   * ({@link TriggerSid::FORM_SUBMITTED}).
+   *
+   * A group of its own on the page of the automated marketing: the mails of {@link RsMailGroupSid::FORM_CLIENT} are
+   * client notifications and stay on the page of the client notifications.
+   */
+  const FORM_SUBMITTED = 48;
 
   /**
    * Guest Pass notifications group for clients.

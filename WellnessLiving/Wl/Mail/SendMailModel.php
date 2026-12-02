@@ -3634,6 +3634,27 @@ class SendMailModel extends WlModelAbstract
    *   </dd>
    * </dl>
    * 
+   * login-rank-ready-staff (id_mail 235):
+   * <dl>
+   *   <dt>string `k_business`</dt>
+   *   <dd>Business key. </dd>
+   * 
+   *   <dt>string `k_rank`</dt>
+   *   <dd>
+   *     Key of the next belt of the client, the one the client is ready for. It must belong to the business.
+   * 
+   *   </dd>
+   * 
+   *   <dt>string `uid`</dt>
+   *   <dd>Key of the staff member who gets the mail. </dd>
+   * 
+   *   <dt>string `uid_client`</dt>
+   *   <dd>
+   *     Key of the client who is ready for the belt. The client must be a member of the business.
+   * 
+   *   </dd>
+   * </dl>
+   * 
    * login-retention (id_mail 50):
    * <dl>
    *   <dt>int `i_id`</dt>
@@ -4260,7 +4281,7 @@ class SendMailModel extends WlModelAbstract
    * 
    *   </dd>
    * 
-   *   <dt>\RsPayAmount `o_pay_amount`</dt>
+   *   <dt>object `o_pay_amount`</dt>
    *   <dd>Payment amount.</dd>
    * 
    *   <dt>string `s_message`</dt>
@@ -4281,7 +4302,7 @@ class SendMailModel extends WlModelAbstract
    *   <dt>string `k_login_promotion`</dt>
    *   <dd>ID of the purchased membership. </dd>
    * 
-   *   <dt>\RsPayAmount `o_pay_amount`</dt>
+   *   <dt>object `o_pay_amount`</dt>
    *   <dd>Payment amount.</dd>
    * 
    *   <dt>string `uid_money`</dt>

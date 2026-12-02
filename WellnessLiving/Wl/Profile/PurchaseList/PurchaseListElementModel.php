@@ -143,6 +143,19 @@ class PurchaseListElementModel extends WlModelAbstract
   public $dl_purchase;
 
   /**
+   * The local date in MySQL format when the promotion will be renewed automatically next time.
+   * It is the day after {@link PurchaseListElementModel::$dl_end}, the same date as "Next Auto-Renewal" of the
+   * staff back office.
+   * Only available if the item is a promotion that renews automatically.
+   *
+   * `null` if the item is not a promotion, does not renew automatically or has no end date.
+   *
+   * @get result
+   * @var string|null
+   */
+  public $dl_renew_next = null;
+
+  /**
    * The local date in MySQL format when mail about purchasing was sent (or will be sent) to the user.
    * This won't be empty only for gift cards.
    *

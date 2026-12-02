@@ -82,7 +82,10 @@ class EditModel extends WlModelAbstract
 
   /**
    * Lead conversion type.
-   * `null` if this group is not used for to track lead conversion.
+   *
+   * In a request, `0` turns the conversion tracking off. `null` (not sent) keeps the stored type of an edited
+   * group, and a new group then does not track lead conversion.
+   * In the result, `null` if this group is not used to track lead conversion.
    *
    * @get result
    * @post post
@@ -94,12 +97,14 @@ class EditModel extends WlModelAbstract
   /**
    * Shape of icon. One of {@link ShapeSid} constants.
    *
+   * `null` in a request if the value is not sent: an edited group keeps the stored shape, and a new group gets `0`.
+   *
    * @get result
    * @post post
    * @put post
-   * @var int
+   * @var int|null
    */
-  public $id_member_group_shape = 0;
+  public $id_member_group_shape = null;
 
   /**
    * Type of share option.
@@ -114,50 +119,65 @@ class EditModel extends WlModelAbstract
   /**
    * Whether Facility Access enabled for group.
    *
+   * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+   * `false`.
+   *
    * @get result
    * @post post
-   * @var bool
+   * @var bool|null
    */
-  public $is_brivo_active = false;
+  public $is_brivo_active = null;
 
   /**
    * Whether automatic check-in on Brivo access granted is enabled for the group.
    * When enabled, a successful Brivo door access reported for a client of this group triggers an automatic
    *  check-in attempt in WellnessLiving. When disabled, Brivo access events for these clients are ignored.
    *
+   * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+   * `false`.
+   *
    * @get result
    * @post post
-   * @var bool
+   * @var bool|null
    */
-  public $is_brivo_checkin_active = false;
+  public $is_brivo_checkin_active = null;
 
   /**
    * Whether Brivo invitation feature enabled for the group.
    *
+   * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+   * `false`.
+   *
    * @get result
    * @post post
-   * @var bool
+   * @var bool|null
    */
-  public $is_brivo_invitation_active = false;
+  public $is_brivo_invitation_active = null;
 
   /**
    * `true` to enable group icon. `false` to disable.
    *
+   * `null` in a request if the value is not sent: an edited group keeps the stored icon, and a new group gets no
+   * icon.
+   *
    * @get result
    * @post post
    * @put post
-   * @var bool
+   * @var bool|null
    */
-  public $is_icon = false;
+  public $is_icon = null;
 
   /**
    * Whether auto-update enabled for group.
    *
+   * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+   * `false`.
+   *
    * @get result
    * @post post
-   * @var bool
+   * @var bool|null
    */
-  public $is_update = false;
+  public $is_update = null;
 
   /**
    * Entity in array format.
@@ -204,32 +224,41 @@ class EditModel extends WlModelAbstract
   /**
    * Hexadecimal color of icon background.
    *
+   * `null` in a request if the value is not sent: an edited group keeps the stored color, and a new group gets an
+   * empty string.
+   *
    * @get result
    * @post post
    * @put post
-   * @var string
+   * @var string|null
    */
-  public $s_color_background = '';
+  public $s_color_background = null;
 
   /**
    * Hexadecimal color of icon foreground.
    *
-   * @get result
-   * @post post
-   * @put post
-   * @var string
-   */
-  public $s_color_foreground = '';
-
-  /**
-   * Characters on icon.
+   * `null` in a request if the value is not sent: an edited group keeps the stored color, and a new group gets an
+   * empty string.
    *
    * @get result
    * @post post
    * @put post
-   * @var string
+   * @var string|null
    */
-  public $s_icon = '';
+  public $s_color_foreground = null;
+
+  /**
+   * Characters on icon.
+   *
+   * `null` in a request if the value is not sent: an edited group keeps the stored characters, and a new group gets
+   * an empty string.
+   *
+   * @get result
+   * @post post
+   * @put post
+   * @var string|null
+   */
+  public $s_icon = null;
 
   /**
    * Unique string identifying the name of the search group.

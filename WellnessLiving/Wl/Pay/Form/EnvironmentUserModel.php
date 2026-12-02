@@ -3,6 +3,7 @@
 namespace WellnessLiving\Wl\Pay\Form;
 
 use WellnessLiving\Core\Locale\LocaleSid;
+use WellnessLiving\Core\a\ACardSystemSid;
 use WellnessLiving\Thoth\PayProcessor\DirectConnect\Terminal\DirectConnectReaderModelSid;
 use WellnessLiving\Thoth\PayProcessor\Nuvei\Terminal\NuveiTerminalTypeSid;
 use WellnessLiving\Thoth\PayProcessor\StripeCom\Terminal\StripeReaderModelSid;
@@ -25,7 +26,8 @@ class EnvironmentUserModel extends WlModelAbstract
 {
   /**
    * A list of supported bank card systems.
-   * Keys refer to card types based on card numbers (see {@link \ACardSystemSid}),
+   * Keys refer to card types based on card numbers (see {@link ACardSystemSid}),
+   * and values are IDs of card systems (one of {@link ACardSystemSid} constants).
    *
    * @get result
    * @var array
@@ -598,8 +600,8 @@ class EnvironmentUserModel extends WlModelAbstract
    *
    * It is set only for a business that has the card surcharge on and is under the rule of the surcharge of Stripe (the
    * country of the business and the switch of the feature decide). An empty string for any other business and any other
-   * processor: nothing is shown for them. The wording comes from WL-95032, which is not built, so for now it is
-   * It is a plain text, the widget escapes it.
+   * processor: nothing is shown for them. The wording comes from WL-95032, which is not built, so for now it is a
+   * placeholder text. It is a plain text, the widget escapes it.
    *
    * @get result
    * @var string

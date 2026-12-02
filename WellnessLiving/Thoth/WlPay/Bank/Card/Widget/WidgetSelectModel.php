@@ -19,6 +19,24 @@ use WellnessLiving\Wl\WlPayProcessorSid;
 class WidgetSelectModel extends WlModelAbstract
 {
   /**
+   * Keys of the saved bank cards of {@link WidgetSelectModel::$a_pay_card} for which the payment form has to request a
+   * challenge of 3-D Secure.
+   *
+   * A card is here when the bank is known to decline its payment unless the payer confirms it: the bank has
+   * declined a payment with this card and asked for the confirmation, or the card was not saved by a payment of the
+   * payer that has passed 3-D Secure. For such a card the payment form asks the payer authentication of the
+   * processor for a challenge. 
+   *
+   * Each element is `k_pay_bank` of an element of {@link WidgetSelectModel::$a_pay_card}.
+   *
+   * Empty array if no card needs a challenge.
+   *
+   * @get result
+   * @var string[]
+   */
+  public $a_pay_bank_challenge = [];
+
+  /**
    * List of saved bank cards.
    *
    * <dl>

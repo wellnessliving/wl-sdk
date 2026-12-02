@@ -8,6 +8,11 @@ namespace WellnessLiving\Wl\Quiz\Service;
 class ServiceSid
 {
   /**
+   * Service bundles during booking.
+   */
+  const BOOK_BUNDLE = 9;
+
+  /**
    * Classes during booking.
    */
   const BOOK_CLASSES = 1;

@@ -13,7 +13,7 @@ use WellnessLiving\WlModelRequest;
 class CordovaCalendarStaffModel extends WlModelAbstract
 {
   /**
-   * Events that must be synchronized in calendar.
+   * Events that must be synchronized in calendar. See `data()` for detailed description.
    *
    * <dl>
    *   <dt>string `dtl_end`</dt>

@@ -9,6 +9,20 @@ use WellnessLiving\WlModelRequest;
 /**
  * Overwrites core functionality of the {@link ImageUploadModel} based on the product specification.
  *
+ * Besides the images of the core, {@link ImageUploadModel::$s_class} may name an image of the store of a business:
+ * <ul>
+ *   <li>`RsShopProductImageList`: an image of a store product. {@link ImageUploadModel::$k_id} is the key of the
+ *     product and the position of the image from `0` to `23`, joined by `-`: `123-0`.
+ *     </li>
+ *   <li>`RsCouponImageList`: an image of the gallery of gift card images of a business, from which the client picks
+ *     the image of a gift card at the purchase. {@link ImageUploadModel::$k_id} is the key of the business and the
+ *     index of the image in the gallery, joined by `-`: `123-0`. </li>
+ *   <li>`RsShopCategoryImage`: the image of a store category. {@link ImageUploadModel::$k_id} is the key of the
+ *     category: `123`. </li>
+ * </ul>
+ * These classes need `k_business_backend` of {@link ImageUploadModel::$a_config} set to the business that owns the
+ * product, the gallery or the category, and a staff member of that business who may edit it on the back office.
+ *
  * @method WlModelRequest get() Returns information about the image.  Used to initialize an image upload widget for an existing entity. Returns thumbnail and full-size URLs, upload endpoint, dimension constraints, and whether deletion is allowed, so the frontend can render the current image and offer upload or delete actions.
  * @method WlModelRequest post() Loads image information for a list of IDs. The POST method is used instead of the GET method because the maximum permitted URI length is restricted.  Bulk variant of the GET method for pages that must display many images at once. Accepts a JSON-encoded list of entity IDs and returns the same metadata as the single-item GET, loading all images in one round-trip to avoid N+1 requests.
  * @method WlModelRequest put() Updates the image.  Applies a command (such as delete or replace) to a previously uploaded image, then returns the refreshed image metadata so the frontend can update the widget state without a separate GET call.

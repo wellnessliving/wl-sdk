@@ -794,6 +794,17 @@ class PayExceptionSid
   const CARD_UNSUPPORTED = 190;
 
   /**
+   * The bank has declined the payment and asks for a challenge of 3-D Secure.
+   *
+   * The payment was started by the payer, and the issuer of the card wants the payer to confirm it (a soft decline of
+   * Strong Customer Authentication). No money was taken. The payment may be made once again, and the payer
+   * authentication of that attempt has to request a challenge.
+   *
+   * @title The bank has declined the payment and requires a 3-D Secure verification by the cardholder.
+   */
+  const CHALLENGE_REQUIRED = 10;
+
+  /**
    * Comment for payment method too long.
    */
   const COMMENT_LONG = 99;
@@ -1349,6 +1360,32 @@ class PayExceptionSid
    * Temporary service error. Repeat request.
    */
   const RETRY = 3;
+
+  /**
+   * The sale was approved, but the payment source could not be saved, and the reversal of the sale was not
+   * confirmed.
+   *
+   * The money of the payer may still be held by the payment processor: neither a void nor a refund was confirmed. The
+   * payer must not try again, and the staff of the business must check the sale in the account of the payment
+   * processor.
+   *
+   * The IDs 169-171 belonged to codes of Stripe for one day in trunk (8-9 June 2021, r152926-r153056) and are taken
+   * again: an ID above 255 can not be kept (see the docblock of the interface).
+   */
+  const SAVE_FAIL_CHARGED = 169;
+
+  /**
+   * The sale was approved, but the payment source could not be saved, so the sale was refunded.
+   *
+   * Also given for a bank account payment whose sale was voided: when such a void takes effect is not known, so the
+   * payer is told about a reversal that may take a few business days, never that nothing was charged.
+   */
+  const SAVE_FAIL_REFUNDED = 170;
+
+  /**
+   * The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged.
+   */
+  const SAVE_FAIL_VOIDED = 171;
 
   /**
    * Payment is blocked due security reasons (because payment amount is too large).

@@ -29,6 +29,62 @@ class StaffElementModel extends WlModelAbstract
   public $a_location = null;
 
   /**
+   * The appointment types that this call removed from the staff member in the business, because
+   * {@link StaffElementModel::$is_appointment} was `false`.
+   *
+   * Empty if {@link StaffElementModel::$is_appointment} was not `false`, or if the staff member had no appointment
+   * types in the business. Every element is one removed appointment type: 
+   *
+   * <dl>
+   *   <dt>array[] `a_staff_period`</dt>
+   *   <dd>
+   *     The periods of the working hours of the staff member from which the appointment type was removed. Empty if
+   * no period of the working hours named the appointment type. Every element is one period, as it is stored:
+   *     <dl>
+   *       <dt>string|null `dl_end`</dt>
+   *       <dd>The last date of the period, for example `2026-12-31`. `null` if the period has no end date.</dd>
+   * 
+   *       <dt>string|null `dl_start`</dt>
+   *       <dd>The first date of the period, for example `2026-01-01`. `null` if the period has no start date.</dd>
+   * 
+   *       <dt>string `dt_end_time`</dt>
+   *       <dd>The end time of the period on its day, for example `18:00:00`.</dd>
+   * 
+   *       <dt>string `dt_start_time`</dt>
+   *       <dd>The start time of the period on its day, for example `09:00:00`.</dd>
+   * 
+   *       <dt>int `i_day`</dt>
+   *       <dd>The day of the week of the period: `1` is Monday, `7` is Sunday.</dd>
+   * 
+   *       <dt>string|null `k_location`</dt>
+   *       <dd>
+   *         The key of the location of the period. `null` if the period has no location.
+   * 
+   *       </dd>
+   * 
+   *       <dt>string `k_staff_period`</dt>
+   *       <dd>The key of the period of the working hours.
+   * </dd>
+   *     </dl>
+   *   </dd>
+   * 
+   *   <dt>string `k_service`</dt>
+   *   <dd>The key of the appointment type.
+   * </dd>
+   * 
+   *   <dt>string|null `k_staff_pay`</dt>
+   *   <dd>
+   *     The key of the pay rate that the staff member had for the appointment type. `null` if the staff member had
+   * no pay rate for it.
+   * 
+   *   </dd>
+   * </dl>
+   * @post result
+   * @var array[]
+   */
+  public $a_service_remove = [];
+
+  /**
    * Employment end date.
    *
    * `null` means to not change the current value of the field.
@@ -69,6 +125,34 @@ class StaffElementModel extends WlModelAbstract
   public $id_role = null;
 
   /**
+   * Whether the staff member conducts appointments.
+   *
+   * `false` also removes the appointment types of the staff member in the business: their pay rates for these
+   * appointment types, and these appointment types in the working hours of the staff member. The removed
+   * appointment types are returned in {@link StaffElementModel::$a_service_remove}.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct
+   * appointments then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_appointment = null;
+
+  /**
+   * Whether the staff member conducts classes.
+   *
+   * `false` is refused while the staff member has upcoming classes in the business.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct classes
+   * then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_class = null;
+
+  /**
    * Whether the staff is currently employed.
    *
    * `null` means to not change the current value of the field.
@@ -77,6 +161,19 @@ class StaffElementModel extends WlModelAbstract
    * @var bool|null
    */
   public $is_employ = null;
+
+  /**
+   * Whether the staff member conducts events.
+   *
+   * `false` is refused while the staff member has upcoming events in the business.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct events
+   * then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_event = null;
 
   /**
    * Determines whether the staff member be shown on the directory site of the business.
@@ -221,9 +318,14 @@ class StaffElementModel extends WlModelAbstract
 
   /**
    * The password.
-   * This field is required when creating a new staff member.
    *
-   * If `null`, the current value of the field shouldn't be changed.
+   * A sent password must be equal to {@link StaffElementModel::$text_password_confirm} and follow the password rules
+   * (the length and the required characters).
+   *
+   * `null` if neither this field nor {@link StaffElementModel::$text_password_confirm} is sent. When a staff member
+   * is created with a new email, the staff member is created without a password: a staff member who can sign in
+   * ({@link StaffElementModel::$is_uid}) sets the password later through the password reset. Otherwise the current
+   * password isn't changed.
    *
    * @post post
    * @var string|null
@@ -232,9 +334,13 @@ class StaffElementModel extends WlModelAbstract
 
   /**
    * Confirmation of the password.
-   * This field is required when creating a new staff member.
    *
-   * If `null`, the current value of the field shouldn't be changed.
+   * Must be equal to {@link StaffElementModel::$text_password}.
+   *
+   * `null` if neither this field nor {@link StaffElementModel::$text_password} is sent. When a staff member is
+   * created with a new email, the staff member is created without a password: a staff member who can sign in
+   * ({@link StaffElementModel::$is_uid}) sets the password later through the password reset. Otherwise the current
+   * password isn't changed.
    *
    * @post post
    * @var string|null

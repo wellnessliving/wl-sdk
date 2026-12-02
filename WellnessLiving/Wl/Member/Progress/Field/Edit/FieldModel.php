@@ -12,7 +12,7 @@ use WellnessLiving\Wl\Member\Progress\Field\TypeSid;
  * Manages progress field data.
  *
  * @method WlModelRequest get() Returns field data.  Loads the configuration of the specified progress field for the given business, including its type, measurement unit, visibility settings, and title, and populates the result properties accordingly.
- * @method WlModelRequest post() Saves field data.  Updates the configuration of the specified progress field, validating measurement unit, type, and title constraints before persisting the changes. Logs the change when the field data is modified.
+ * @method WlModelRequest post() Saves field data.  Updates the configuration of the specified progress field, validating measurement unit, type, and title constraints before persisting the changes. Logs the change when the field data is modified.  This is a partial update: only the values that are sent change. A value that is not sent keeps the saved one, so a flag is switched off only by sending `false`.
  */
 class FieldModel extends WlModelAbstract
 {
@@ -45,6 +45,8 @@ class FieldModel extends WlModelAbstract
    *
    * One of the {@link MeasurementSid} constants.
    *
+   * When the field is saved, a unit that is not sent or is empty keeps the saved unit.
+   *
    * @get result
    * @post post
    * @var null|int
@@ -56,6 +58,8 @@ class FieldModel extends WlModelAbstract
    *
    * One of the {@link TypeSid} constants.
    *
+   * When the field is saved, a type that is not sent or is empty keeps the saved type.
+   *
    * @get result
    * @post post
    * @var int
@@ -64,6 +68,8 @@ class FieldModel extends WlModelAbstract
 
   /**
    * Whether field is active and should be displayed on page.
+   *
+   * When the field is saved, a value that is not sent keeps the saved value.
    *
    * @get result
    * @post post
@@ -74,6 +80,8 @@ class FieldModel extends WlModelAbstract
   /**
    * Whether this field is public. If this field is set to `false`, this field is not visible to clients.
    *
+   * When the field is saved, a value that is not sent keeps the saved value.
+   *
    * @get result
    * @post post
    * @var bool
@@ -83,6 +91,8 @@ class FieldModel extends WlModelAbstract
   /**
    * Whether field value is required for clients.
    *
+   * When the field is saved, a value that is not sent keeps the saved value.
+   *
    * @get result
    * @post post
    * @var bool
@@ -91,6 +101,8 @@ class FieldModel extends WlModelAbstract
 
   /**
    * Whether field value is required for staffs.
+   *
+   * When the field is saved, a value that is not sent keeps the saved value.
    *
    * @get result
    * @post post
@@ -120,7 +132,10 @@ class FieldModel extends WlModelAbstract
    * Field title.
    * Only titles of the custom progress fields can be changed.
    *
-   * `null` If default title should be used.
+   * When the field is saved and the title is sent for a custom field, it is required and must not be empty. A title
+   * sent for a standard measurement is ignored.
+   *
+   * `null` if the title is not sent: the saved title is kept.
    *
    * @get result
    * @post post,result

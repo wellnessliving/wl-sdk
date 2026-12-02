@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * Marks the visit as not attended using the Attendance Kiosk.
  *
- * @method WlModelRequest post() Marks the visit as not attended via the Attendance Kiosk.  Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did not attend the session.
+ * @method WlModelRequest post() Marks the visit as not attended via the Attendance Kiosk.  Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did not attend the session. The session must be one that the staff member who set up the Attendance Kiosk may view.
  */
 class AttendanceListNotAttendModel extends WlModelAbstract
 {

@@ -17,6 +17,9 @@ class ListModel extends WlModelAbstract
    * A list of business keys.
    * You can specify this instead of {@link ListModel::$k_business} to load data for many businesses in one call.
    *
+   * Only the listed businesses are used: a franchisor is not expanded into its franchisees here, unlike
+   * {@link ListModel::$k_business}. List the franchisees explicitly, or pass the franchisor in `k_business`.
+   *
    * @get get
    * @var string[]
    */
@@ -53,6 +56,18 @@ class ListModel extends WlModelAbstract
    * 
    *   <dt>int `i_shift`</dt>
    *   <dd>Timezone shift in hours.</dd>
+   * 
+   *   <dt>bool `is_fit_circle`</dt>
+   *   <dd>
+   *     Whether the program `FitCircle` of Explorer is on for the location. It is on only while the Explorer listing
+   * of the location is on too.
+   *   </dd>
+   * 
+   *   <dt>bool `is_fit_passport`</dt>
+   *   <dd>
+   *     Whether the program `FitPassport Discovery Pass` of Explorer is on for the location. It is on only while the
+   * Explorer listing of the location is on too.
+   *   </dd>
    * 
    *   <dt>string `k_business`</dt>
    *   <dd>The business key.</dd>
@@ -110,6 +125,7 @@ class ListModel extends WlModelAbstract
    * You can specify this instead of {@link ListModel::$k_business} to load data for many businesses in one call.
    *
    * This is the same as `$a_business`, but serialized with JSON (to make the URL shorter).
+   * As in `$a_business`, a franchisor is not expanded into its franchisees.
    *
    * @get get
    * @var string

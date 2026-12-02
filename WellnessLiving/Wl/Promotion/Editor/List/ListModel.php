@@ -31,12 +31,34 @@ class ListModel extends WlModelAbstract
    * The types of the Purchase Options that the toolbar can create, in the order of the old page: the session pass, the
    * membership, the package and the guest pass.
    *
-   * It does not depend on the filters of the request. Until the dialog of the creation exists, each type is a link to
-   * its editor.
+   * It does not depend on the filters of the request. The dialog of the creation (WL-97153) chooses the type and then the
+   * service category, so every type has its categories; a type that has none is a link to its editor.
    *
    * <dl>
+   *   <dt>array[] `a_category`</dt>
+   *   <dd>
+   *     The service categories that the dialog offers for the type, in the order of the design. The categories that the
+   * business turned off are not in it. Empty for the type that has no service category (the package).
+   *     <dl>
+   *       <dt>int `id_program`</dt>
+   *       <dd>The program of the new option of the category. One of the {@link WlProgramSid} constants.</dd>
+   * 
+   *       <dt>int `id_program_category`</dt>
+   *       <dd>The service category. One of the {@link WlProgramCategorySid} constants.</dd>
+   * 
+   *       <dt>string `url`</dt>
+   *       <dd>The link to the editor of a new option of the category.</dd>
+   *     </dl>
+   *   </dd>
+   * 
    *   <dt>int `id_program`</dt>
-   *   <dd>The program of the new option. One of the {@link WlProgramSid} constants.</dd>
+   *   <dd>
+   *     The program of the new option when the type has no service category chosen. One of the {@link WlProgramSid}
+   * constants.
+   *   </dd>
+   * 
+   *   <dt>int `id_type`</dt>
+   *   <dd>The type of the Purchase Option. One of the {@link ListCreateTypeEnum} cases.</dd>
    * 
    *   <dt>string `text_title`</dt>
    *   <dd>The title of the type.</dd>
@@ -182,6 +204,12 @@ class ListModel extends WlModelAbstract
    * 
    *   <dt>int `id_program`</dt>
    *   <dd>The program of the Purchase Option. One of the {@link WlProgramSid} constants.</dd>
+   * 
+   *   <dt>int `id_program_category`</dt>
+   *   <dd>
+   *     The service category of the program of the Purchase Option. One of the {@link WlProgramCategorySid}
+   * constants.
+   *   </dd>
    * 
    *   <dt>int `id_program_type`</dt>
    *   <dd>The type of the Purchase Option. One of the {@link WlProgramTypeSid} constants.</dd>

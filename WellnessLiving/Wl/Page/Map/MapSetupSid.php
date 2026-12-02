@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Page\Map;
 /**
  * List of top-level menu items (chapters) in backend setup navigation menu.
  *
- * Last used ID: 21.
+ * Last used ID: 22.
  */
 class MapSetupSid
 {
@@ -48,6 +48,11 @@ class MapSetupSid
    * Events.
    */
   const SETUP_EVENT = 6;
+
+  /**
+   * Explorer programs.
+   */
+  const SETUP_EXPLORER = 22;
 
   /**
    * Franchise.

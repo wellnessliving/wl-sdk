@@ -12,12 +12,12 @@ use WellnessLiving\Wl\Business\Promote\PromoteEnum;
  * It is the raw data of the settings: for each location and program, whether the program is on, how the classes are filled,
  * A business
  * chooses a class, a day of the week and a time for a location, not single schedules, and every schedule of the location
- * that matches the choice is open to the program, those that exist and those made later. The visit value of the staff pay
- * is never given.
+ * that matches the choice is open to the program, those that exist and those made later, except the schedules of events.
+ * The visit value of the staff pay is never given.
  *
- * @link namespace.Wl/Business/Promote/doc/explorer-programs-design.md
+ * @link namespace.Wl/Business/Promote/doc/explorer-programs-intro.md
  *
- * @method WlModelRequest get() Gets the settings and the sets of schedules of the programs of the locations.  Accepts a list of location keys and, optionally, a program, and gives for each location and program the settings that the business made and, as classes, days of the week and start times, the sets of schedules that it chose. A schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. Without a program both are given.
+ * @method WlModelRequest get() Gets the settings and the sets of schedules of the programs of the locations.  Accepts a list of location keys and, optionally, a program, and gives for each location and program the settings that the business made and, as classes, days of the week and start times, the sets of schedules that it chose. A schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. The sets of the classes that are events are not given: a program offers classes only. Without a program both are given. The saved settings are given only for the locations whose Explorer Listing is on; any other location gets the defaults of a program.
  */
 class ProgramGroupListModel extends WlModelAbstract
 {
@@ -33,9 +33,7 @@ class ProgramGroupListModel extends WlModelAbstract
    * The settings and the sets of schedules of the programs, for each requested location.
    *
    * Keys are location keys, as it was requested:  Every requested
-   * location has an entry. The value of an entry is a map of programs: its keys are the programs, as the values of the
-   * cases of {@link PromoteEnum} (`FIT_PASSPORT` and `FIT_CIRCLE`, or only the program that was asked), and each value
-   * has the structure of `ProgramGroupListEntity`, with the defaults of a program that has no settings yet.
+   * location has an entry. 
    *
    * <dl>
    *   <dt>array<string, array<int, string[]>> `a_class`</dt>

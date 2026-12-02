@@ -6,6 +6,8 @@ namespace WellnessLiving\Studio\Amazon\Ec2;
  * List of Amazon EC2 instance states.
  *
  * Last used: 8.
+ *
+ * @link https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-ec2-2016-11-15.html#describeinstancestatus
  */
 class Ec2InstanceStateSid
 {

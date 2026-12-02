@@ -10,11 +10,11 @@ use WellnessLiving\Wl\Visit\VisitDenyReasonSid;
  * Evaluates a gym check-in of a client at the staff check-in kiosk, without checking the client in.
  *
  * Gives the gym visit of the client on the day, every reason why the check-in would be refused (in `a_deny_reason`,
- * the first one also in `id_deny_reason`), the state of the profile of the client and the passes that may pay for the
- * visit. Works in the session of a staff member with access to the location and the privilege to see the profile of
- * the client; no key of a kiosk is needed. Writes nothing.
+ * the first one also in `id_deny_reason`) and the passes that may pay for the visit. Works in the session of a
+ * staff member with access to the location and the privilege to see the profile of the client; no key of a kiosk is
+ * needed. Writes nothing.
  *
- * @method WlModelRequest get() Evaluates a gym check-in of the client.  Finds the gym visit of the client on the local day of the location (at any location of the business), every reason why the check-in would be refused, in the order of the check-in, and the reason why the pass of the client would not pay for the visit. Fills the state of the profile: the balance, the unpaid visits, the waiver, the contract, the required forms, the credit cards, the flag, the passes on hold and expired, and the passes that may pay for the visit. Every reason is given in `a_deny_reason`, and the first one in `id_deny_reason`. Nothing is written: no visit and no failed attempt.
+ * @method WlModelRequest get() Evaluates a gym check-in of the client.  Finds the gym visit of the client on the local day of the location (at any location of the business), every reason why the check-in would be refused, in the order of the check-in, and the reason why the pass of the client would not pay for the visit. Tells whether a pass is on hold or expired, and gives the passes that may pay for the visit. Every reason is given in `a_deny_reason`, and the first one in `id_deny_reason`. Nothing is written: no visit and no failed attempt.
  */
 class EvaluateModel extends WlModelAbstract
 {
@@ -121,54 +121,6 @@ class EvaluateModel extends WlModelAbstract
   public $is_attend = false;
 
   /**
-   * Whether the balance of the account of the client (or of the payer of the client) is negative.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_balance_owing = false;
-
-  /**
-   * Whether the client has only expired credit cards.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_card_expired = false;
-
-  /**
-   * Whether a credit card of the client expires in less than a month.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_card_expiring = false;
-
-  /**
-   * Whether the client has a purchase whose contract is not signed.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_contract = false;
-
-  /**
-   * Whether the client is flagged for booking at the location.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_flag = false;
-
-  /**
-   * Whether the client has a required form that is not completed.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_form_mandatory = false;
-
-  /**
    * Whether the pass that the check-in would take has 2 or fewer visits left.
    *
    * `false` when no pass would be taken or the pass is unlimited.
@@ -193,22 +145,6 @@ class EvaluateModel extends WlModelAbstract
    * @var bool
    */
   public $is_promotion_hold = false;
-
-  /**
-   * Whether the client has unpaid visits.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_unpaid_visit = false;
-
-  /**
-   * Whether the business requires a waiver that the client has not signed.
-   *
-   * @get result
-   * @var bool
-   */
-  public $is_waiver = false;
 
   /**
    * Business key.
@@ -245,16 +181,6 @@ class EvaluateModel extends WlModelAbstract
    * @var string|null
    */
   public $k_visit = null;
-
-  /**
-   * Balance of the account of the client (or of the payer of the client), for example `-25.00`.
-   *
-   * `null` if the staff member may not see the balances of the clients.
-   *
-   * @get result
-   * @var string|null
-   */
-  public $m_balance = null;
 
   /**
    * Key of the client.

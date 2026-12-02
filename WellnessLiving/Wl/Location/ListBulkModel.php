@@ -28,10 +28,15 @@ class ListBulkModel extends WlModelAbstract
    *
    * <dl>
    *   <dt>bool `is_fit_circle`</dt>
-   *   <dd>Whether the program `FitCircle` is on for the location.</dd>
+   *   <dd>
+   *     Whether the program `FitCircle` is on for the location. It is on only while the Explorer listing of the location is on too.
+   *   </dd>
    * 
    *   <dt>bool `is_fit_passport`</dt>
-   *   <dd>Whether the program `FitPassport Discovery Pass` is on for the location.</dd>
+   *   <dd>
+   *     Whether the program `FitPassport Discovery Pass` is on for the location. It is on only while the Explorer
+   * listing of the location is on too.
+   *   </dd>
    * </dl>
    * @get result
    * @var array<string, array>
@@ -170,6 +175,18 @@ class ListBulkModel extends WlModelAbstract
    *     The industry of the business.
    * `null` in case when industry didn't set for chosen business type, or for business types
    * where set value which is absent.
+   *   </dd>
+   * 
+   *   <dt>bool `is_fit_circle`</dt>
+   *   <dd>
+   *     `true` if the program `FitCircle` of Explorer is on for the location, `false` otherwise. It is on only while the
+   * Explorer listing of the location is on too.
+   *   </dd>
+   * 
+   *   <dt>bool `is_fit_passport`</dt>
+   *   <dd>
+   *     `true` if the program `FitPassport Discovery Pass` of Explorer is on for the location, `false` otherwise. It is on
+   * only while the Explorer listing of the location is on too.
    *   </dd>
    * 
    *   <dt>bool `is_phone`</dt>

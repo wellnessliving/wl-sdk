@@ -9,7 +9,7 @@ use WellnessLiving\Wl\WlServiceSid;
 /**
  * Information about saved templates of schedule filters.
  *
- * @method WlModelRequest get() Gets list of schedule filters available for given user.  Returns the user's own filters together with public filters saved for the business, skipping  filters restricted to locations the user cannot access. Filter configurations are stored in  "mirror" format (deselected elements); this method converts them into the actual list of  selected classes, events, locations, assets, services, and staff members expected by the client.
+ * @method WlModelRequest get() Gets list of schedule filters available for given user.  Returns the user's own filters together with public filters saved for the business, skipping  filters restricted to locations the user cannot access. Filter configurations are stored in  "mirror" format (deselected elements); this method converts them into the actual list of  selected classes, events, locations, assets, services, and staff members expected by the client.  The selected staff members are returned in `a_uid_staff` by their user keys, and only those who  are staff members of the business. The deprecated `a_staff` repeats them by their staff keys.
  */
 class ScheduleListFilterModel extends WlModelAbstract
 {
@@ -39,14 +39,23 @@ class ScheduleListFilterModel extends WlModelAbstract
    *       <dd>Appointment services. </dd>
    * 
    *       <dt>string[] `a_staff`</dt>
-   *       <dd>Staff members. </dd>
+   *       <dd>
+   *         Staff members, by their staff keys. Deprecated, use `a_uid_staff` instead.
+   * 
+   *       </dd>
    * 
    *       <dt>int[] `a_type`</dt>
    *       <dd>Service types. Constants of {@link WlServiceSid} class (excluding {@link WlServiceSid::VISIT}).</dd>
    * 
+   *       <dt>string[] `a_uid_staff`</dt>
+   *       <dd>
+   *         Staff members, by their user keys. Only the staff members of the business are listed.
+   * 
+   *       </dd>
+   * 
    *       <dt>bool `is_staff_all`</dt>
    *       <dd>`true` to show all staff members.
-   * `false` to show only staff members from `a_staff` field.</dd>
+   * `false` to show only staff members from `a_uid_staff` field.</dd>
    * 
    *       <dt>bool `is_staff_available`</dt>
    *       <dd>`true` to show only available staff members; `false` to show any staff member.</dd>

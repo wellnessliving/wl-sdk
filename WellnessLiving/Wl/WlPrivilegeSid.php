@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl;
 /**
  * Wellnessliving-wide privileges.
  *
- * Last Used ID: 259.
+ * Last Used ID: 260.
  */
 abstract class WlPrivilegeSid
 {
@@ -757,6 +757,11 @@ abstract class WlPrivilegeSid
    * Receive new quiz notification form staff.
    */
   const NOTIFICATION_QUIZ = 162;
+
+  /**
+   * Staff with this role will receive belt promotion notifications.
+   */
+  const NOTIFICATION_RANK_READY = 260;
 
   /**
    * Staff with this role will receive customer review notifications.

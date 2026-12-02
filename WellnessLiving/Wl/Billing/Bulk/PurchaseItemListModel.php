@@ -2,6 +2,7 @@
 
 namespace WellnessLiving\Wl\Billing\Bulk;
 
+use WellnessLiving\Core\a\ACardSystemSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
@@ -44,7 +45,7 @@ class PurchaseItemListModel extends WlModelAbstract
    *     <dl>
    *       <dt>int|null `id_card_system`</dt>
    *       <dd>
-   *         The card system ({@link \ACardSystemSid}) of the client's default payment method when it is a card,
+   *         The card system ({@link ACardSystemSid}) of the client's default payment method when it is a card,
    * `null` for a stored bank account or when `text_pay_method` is `Account`.
    *       </dd>
    * 

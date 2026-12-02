@@ -323,6 +323,16 @@ class ServiceList52Model extends WlModelAbstract
   public $is_backend = false;
 
   /**
+   * Whether a client flagged for booking at the location is allowed to retrieve the list of services.
+   * `true` - allowed, the list is returned as for a client without the flag.
+   * `false` - not allowed, the request fails with the `criteria-failure` error.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_flag_ignore = false;
+
+  /**
    * Whether services allow multiple appointment booking.
    *
    * @get result

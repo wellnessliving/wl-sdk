@@ -157,6 +157,24 @@ class ViewModel extends WlModelAbstract
   public $id_industry = 0;
 
   /**
+   * `true` if the program `FitCircle` of Explorer is on for the location, `false` otherwise. It is on only while the
+   * Explorer listing of the location is on too.
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_fit_circle = false;
+
+  /**
+   * `true` if the program `FitPassport Discovery Pass` of Explorer is on for the location, `false` otherwise. It is on
+   * only while the Explorer listing of the location is on too.
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_fit_passport = false;
+
+  /**
    * `true` if to display phone number on location page. `false` otherwise.
    *
    * @get result

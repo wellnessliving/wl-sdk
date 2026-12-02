@@ -5,10 +5,17 @@ namespace WellnessLiving\Wl\Discount;
 /**
  * Discount types.
  *
- * Last used ID: 6.
+ * Last used ID: 7.
  */
 class DiscountRuleSid
 {
+  /**
+   * Discount of the service bundle a service is booked as a part of.
+   *
+   * @title Discount of a service bundle
+   */
+  const BUNDLE = 7;
+
   /**
    * Discount for catalog cart.
    *

@@ -154,6 +154,14 @@ class ReceptionRosterDesignModel extends WlModelAbstract
   public $k_business = '';
 
   /**
+   * Code of the background color of the attendance web app: a hex code without `#`, for example `b3d2e3`.
+   *
+   * @get result
+   * @var string
+   */
+  public $s_color = '';
+
+  /**
    * `true` - show business name on attendance web app; `false` - do not show.
    *
    * @get result
