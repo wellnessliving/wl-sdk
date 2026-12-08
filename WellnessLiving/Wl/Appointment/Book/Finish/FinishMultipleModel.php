@@ -37,11 +37,41 @@ class FinishMultipleModel extends WlModelAbstract
   public $a_answer = [];
 
   /**
-   * The booked appointments. Every element has the key:
+   * The booked appointments. Every element has the keys:
+   * 
+   * An element may hold other keys, which depend on the way of the booking and are not a part of the contract.
    *
    * <dl>
+   *   <dt>string[] `a_uid_staff_list`</dt>
+   *   <dd>
+   *     The staff members who conduct the appointment, in their order, the main one first. Every element is the
+   * user key of a staff member. 
+   * One element for an appointment of one staff member, the same as its `uid_staff`. Empty for an asset booking.
+   *   </dd>
+   * 
+   *   <dt>string `dt_date`</dt>
+   *   <dd>The date and time of the visit of the appointment, in MySQL format in UTC.</dd>
+   * 
    *   <dt>string `k_appointment`</dt>
    *   <dd>The appointment key. </dd>
+   * 
+   *   <dt>string|null `k_appointment_repeat`</dt>
+   *   <dd>
+   *     The recurring series of the appointment. 
+   * `null` if the appointment is not booked recurringly.
+   *   </dd>
+   * 
+   *   <dt>string `k_location`</dt>
+   *   <dd>The location of the appointment. </dd>
+   * 
+   *   <dt>string|null `k_service`</dt>
+   *   <dd>The appointment type, or `null` for an asset booking. </dd>
+   * 
+   *   <dt>string `k_visit`</dt>
+   *   <dd>The visit of the client. </dd>
+   * 
+   *   <dt>string `uid`</dt>
+   *   <dd>The client of the visit. </dd>
    * </dl>
    * @post result
    * @var array[]
@@ -182,6 +212,25 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dt>string `dt_date`</dt>
    *       <dd>The date/time for the booking in MySQL format in the location's time zone.</dd>
    * 
+   *       <dt>string[] `a_uid_staff_list`</dt>
+   *       <dd>
+   *         The staff members who conduct the appointment together, in their order, the main one first.
+   * 
+   * For an appointment type with several staff members on one appointment. Given, it decides the staff
+   * members of the appointment, and `uid_staff`, if it is given too, must be the first of it. A client may
+   * give fewer staff members than the appointment type has: the free staff members fill the other places.
+   * A staff member may give any number of them, up to 6. Every staff member of the list must provide the
+   * appointment type, otherwise the booking is refused with the error `staff-not-service`.
+   * A list of 2 or more staff members is refused with the error `staff-multiple-off` while the business
+   * cannot book several staff members on one appointment yet.
+   * Specify this for appointment bookings only, not for an add-on (`i_provider_parent`), a service bundle,
+   * a back-to-back booking, a booking into an existing appointment (`uid_staff_date`) or a reschedule of
+   * a range of a recurring series.
+   * Omitted or empty if `uid_staff` decides the staff member.
+   * An appointment with 2 or more staff members can be rescheduled only with this list: a request with
+   * `uid_staff` alone is refused with the error `staff-multiple`.
+   *       </dd>
+   * 
    *       <dt>int `i_duration`</dt>
    *       <dd>The duration for the asset booking in minutes. Specify this for separate asset bookings only.</dd>
    * 
@@ -222,6 +271,26 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dt>int `id_purchase_item`</dt>
    *       <dd>Type of the purchase item. One of the {@link WlPurchaseItemSid} constants.</dd>
    * 
+   *       <dt>bool `is_pay_now`</dt>
+   *       <dd>
+   *         `true` if the staff member books and then pays for the booking in the store right after it (Quick Buy).
+   * Then a staff member without the privilege to book clients unpaid for a recurring booking gets the
+   * sessions of a series of less than 25 sessions that stay unpaid as requests, which are removed after an
+   * hour unless they are paid.
+   * `false` for a plain booking: then a staff member without the privilege to book clients unpaid for a
+   * recurring booking is refused a recurring series that would leave any session that is not free unpaid:
+   * with the `recurring-promotion-nx` error for a series of less than 25 sessions, and with the
+   * `recurring-visit-count` error for a series of 25 sessions or more, even when the Purchase Option would
+   * cover it in full, unless every session is free.
+   * For a series of 25 sessions or more only the first session, which is booked at once, can become such
+   * a request. 
+   * What happens when the field is not sent depends on the mode. In the Elevate staff app
+   * ({@link ModeSid::SPA_BACKEND}) it is the same as `true`. In the back office web mode
+   * ({@link ModeSid::WEB_BACKEND}) the privilege is not checked at all, and both `true` and `false` work as
+   * in the Elevate staff app only when the field is sent. In the other modes the field does not change the
+   * booking.
+   *       </dd>
+   * 
    *       <dt>bool `is_unpaid_force`</dt>
    *       <dd>
    *         If `true`, the appointment is booked as unpaid. Otherwise, this will be `false` to select an available Purchase Option.
@@ -251,6 +320,8 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dd>
    *         The user's Purchase Option.
    * Specify this if you want to use a specific Purchase Option to pay for the booking.
+   * For a recurring booking, the Purchase Option must cover the first session; it pays the sessions it
+   * covers, and the other sessions are booked unpaid.
    * 
    *       </dd>
    * 

@@ -19,6 +19,20 @@ use WellnessLiving\Wl\WlPrivilegeRoleSid;
 class StaffElementModel extends WlModelAbstract
 {
   /**
+   * The keys of the locations of the business whose classes are in the class attendance report email.
+   *
+   * Not used when the report covers all locations ({@link StaffElementModel::$is_attendance_location_all}) or only
+   * the own classes of the staff member ({@link StaffElementModel::$is_attendance_own}). Otherwise at least one
+   * location is required while the report is sent.
+   *
+   * `null` means to not change the current value of the field. A new staff member has no locations then.
+   *
+   * @post post
+   * @var string[]|null
+   */
+  public $a_attendance_location = null;
+
+  /**
    * The list of locations where the staff member works.
    *
    * `null` means to not change the current value of the field.
@@ -125,6 +139,30 @@ class StaffElementModel extends WlModelAbstract
   public $id_role = null;
 
   /**
+   * Whether the staff member is active in the business.
+   *
+   * `false` deactivates the staff member in the business, the same way as the profile page of the staff member does:
+   * this is how a staff member is removed from the business. The end date of the employment becomes today, unless
+   * {@link StaffElementModel::$dl_end} or the saved end date names a date. Unless the staff member is active in another
+   * business, the staff member is also removed from the videos of the business. The deactivation is refused while the
+   * staff member has upcoming events, classes, bookings of the classes or appointments in the business.
+   *
+   * `true` activates an inactive staff member again. The end date of the employment is cleared, whatever
+   * {@link StaffElementModel::$dl_end} is. The activation is refused when the plan of the business allows no more
+   * staff members.
+   *
+   * A change of the state is refused while the staff members of the business are imported. A refused change saves
+   * nothing of the request. A new staff member is always active, so `false` is refused when a staff member is
+   * created. A value equal to the current state changes nothing.
+   *
+   * `null` means to not change the current value of the field.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_active = null;
+
+  /**
    * Whether the staff member conducts appointments.
    *
    * `false` also removes the appointment types of the staff member in the business: their pay rates for these
@@ -138,6 +176,104 @@ class StaffElementModel extends WlModelAbstract
    * @var bool|null
    */
   public $is_appointment = null;
+
+  /**
+   * Whether the class attendance report email covers the classes of all locations of the business.
+   *
+   * `false` limits the report to {@link StaffElementModel::$a_attendance_location}.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `true` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_attendance_location_all = null;
+
+  /**
+   * Whether the class attendance report email is sent to the staff member in the business.
+   *
+   * `true` requires the time {@link StaffElementModel::$tl_attendance}, sent now or stored before. `false` removes
+   * the report of the business; the other fields of the report are not stored then.
+   *
+   * `null` means to not change the current value of the field. A new staff member gets no report then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_attendance_mail = null;
+
+  /**
+   * Whether the class attendance report email is about the classes of the next day. `false` if it is about the
+   * classes of the day when it is sent.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_attendance_next = null;
+
+  /**
+   * Whether the class attendance report email covers only the classes that the staff member conducts.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_attendance_own = null;
+
+  /**
+   * Whether the staff member gets an email when a client books a session.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_book_mail = null;
+
+  /**
+   * Whether the booking email is sent only for the sessions that the staff member conducts.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_book_own = null;
+
+  /**
+   * Whether the staff member gets an email when a client cancels a session.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_cancel_mail = null;
+
+  /**
+   * Whether the cancellation email is sent only for the sessions that the staff member conducts.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_cancel_own = null;
 
   /**
    * Whether the staff member conducts classes.
@@ -186,6 +322,19 @@ class StaffElementModel extends WlModelAbstract
   public $is_microsite = null;
 
   /**
+   * Whether the staff member has own settings of the notification emails.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_notification_custom = null;
+
+  /**
    * Whether password set is disabled. `true` - if the email is associated to a client profile which has a password set,
    *   `false` - otherwise.
    *
@@ -193,6 +342,32 @@ class StaffElementModel extends WlModelAbstract
    * @var bool
    */
   public $is_password_set_disable = false;
+
+  /**
+   * Whether the staff member gets an email when a client leaves a review.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_review_mail = null;
+
+  /**
+   * Whether the staff member gets an email about a sale.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @var bool|null
+   */
+  public $is_sale_mail = null;
 
   /**
    * Whether the staff member can to sign in.
@@ -386,6 +561,19 @@ class StaffElementModel extends WlModelAbstract
    * @var string|null
    */
   public $text_postal = null;
+
+  /**
+   * The time of the day when the class attendance report email is sent, local in the business, in the form
+   * `HH:MM:SS`, for example `18:30:00`.
+   *
+   * A time from `12:00:00` sends the next report on the day of the save, an earlier time on the next day.
+   *
+   * `null` means to not change the current value of the field.
+   *
+   * @post post
+   * @var string|null
+   */
+  public $tl_attendance = null;
 
   /**
    * User key of a staff member.

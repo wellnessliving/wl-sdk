@@ -163,6 +163,9 @@ class PageElementModel extends WlModelAbstract
 
   /**
    * A list of staff members involved in the visit.
+   *
+   * For an appointment of several staff members, the main staff member comes first, then the others in their order.
+   *
    * Each element is an array with the following elements:
    *
    * <dl>

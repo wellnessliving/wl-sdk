@@ -89,6 +89,14 @@ class QuizModel extends WlModelAbstract
   public $k_service = null;
 
   /**
+   * Key of the service bundle the service is booked in. `null` if the service is booked on its own.
+   *
+   * @get get
+   * @var string|null
+   */
+  public $k_service_bundle = null;
+
+  /**
    * User key.
    * Empty if guest.
    *

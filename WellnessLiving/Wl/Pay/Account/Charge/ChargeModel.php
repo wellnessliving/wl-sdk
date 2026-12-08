@@ -141,6 +141,17 @@ class ChargeModel extends WlModelAbstract
   public $is_staff = false;
 
   /**
+   * Whether the refill waits for a payment by a Stripe bank account (EFT) that the bank has not confirmed yet.
+   *
+   * The client is told that the refill is pending: the bank can take several business days to confirm it.
+   * Always `false` for a card, for the ACH of other processors and for a manual credit or debit.
+   *
+   * @post result
+   * @var bool
+   */
+  public $is_wait_bank = false;
+
+  /**
    * The ID of the business the user account belongs to.
    *
    * This shouldn't be passed if a user account has already been created.

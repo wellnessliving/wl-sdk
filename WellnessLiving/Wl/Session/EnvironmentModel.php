@@ -390,6 +390,17 @@ class EnvironmentModel extends WlModelAbstract
   public $is_location_geo;
 
   /**
+   * `true` if a guest of a custom application has selected a location and `k_location` is that selected location;
+   * `false` if `k_location` was chosen by the server, because nothing is selected, or if the user is signed in.
+   *
+   * A client uses this flag to show a location as selected only when the guest has really selected it.
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_location_guest = false;
+
+  /**
    * `true` - in backend application user must be redirected to location selection; `false` - otherwise.
    *
    * @get result

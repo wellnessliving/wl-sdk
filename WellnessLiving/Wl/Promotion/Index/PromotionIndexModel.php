@@ -255,6 +255,13 @@ class PromotionIndexModel extends WlModelAbstract
    * See more information here: {@link WlProgramTypeSid}.
    *   </dd>
    * 
+   *   <dt>bool `is_booking_only`</dt>
+   *   <dd>
+   *     If `true`, clients can buy the pricing option only while booking a service that it pays for. This means it
+   * shouldn't be shown in the store or explorer, but it is offered during booking. Otherwise, this will be
+   * `false`.
+   *   </dd>
+   * 
    *   <dt>bool `is_direct_buy_only`</dt>
    *   <dd>
    *     If `true`, the pricing option can be sold only by direct link. This means it shouldn't be shown in the store or

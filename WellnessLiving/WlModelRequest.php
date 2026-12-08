@@ -12,7 +12,7 @@ class WlModelRequest
   /**
    * SDK version number.
    */
-  const VERSION='20261202.515798';
+  const VERSION='20261208.519432';
 
   /**
    * A list of headers for the API request. See {@link CURLOPT_HTTPHEADER}.

@@ -4,6 +4,7 @@ namespace WellnessLiving\Wl\Log\Service;
 
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Mode\ModeSid;
 
 /**
  * Adds an entry of Edit Log that a microservice writes about one of its entities.
@@ -27,6 +28,24 @@ class LogServiceElementModel extends WlModelAbstract
    * structure: 
    *
    * <dl>
+   *   <dt>array<string, array> `a_label`</dt>
+   *   <dd>
+   *     The words that the values of the field are shown by. The key is the identifier of a word: lowercase Latin
+   * letters, digits and underscores, begins with a letter, 64 characters at most. The value is: 
+   * The words are stored for the field and merged by the identifier: a word is added or overwritten, and never
+   * removed. The identifiers that a type takes: `on` and `off` for {@link LogServiceTypeEnum::BOOL} ("On" and
+   * "Off" without them), `empty` for {@link LogServiceTypeEnum::TEXT_LIST} (the text of an empty list, nothing
+   * without it), and any identifier for {@link LogServiceTypeEnum::OPTION}, one for each option; the other types
+   * take none.
+   *     <dl>
+   *       <dt>array<string, string> `a_title_translation`</dt>
+   *       <dd>Translations of the word, as `a_title_translation` of the request describes them.</dd>
+   * 
+   *       <dt>string `text_label`</dt>
+   *       <dd>The word in English, 1 to 255 characters.</dd>
+   *     </dl>
+   *   </dd>
+   * 
    *   <dt>array<string, string> `a_title_translation`</dt>
    *   <dd>Translations of the title of the field, as `a_title_translation` of the request describes them.</dd>
    * 
@@ -83,6 +102,27 @@ class LogServiceElementModel extends WlModelAbstract
    * @var int
    */
   public $cid_log = 0;
+
+  /**
+   * The source of the change. One of {@link ModeSid} constants: the Source column of Edit Log shows it.
+   *
+   * `0` (the default): {@link ModeSid::API} for a change of a user, {@link ModeSid::SYSTEM} for a change without an
+   * actor.
+   *
+   * @post post
+   * @var int
+   */
+  public $id_mode = 0;
+
+  /**
+   * The IP address, IPv4 or IPv6, of the person who made the change: the IP column of Edit Log shows it.
+   *
+   * Empty (the default): the address of the server that sends the request.
+   *
+   * @post post
+   * @var string
+   */
+  public $ip_actor = '';
 
   /**
    * Key of the business whose entity has changed. 

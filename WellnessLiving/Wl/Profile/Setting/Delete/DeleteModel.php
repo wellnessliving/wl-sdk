@@ -125,6 +125,17 @@ class DeleteModel extends WlModelAbstract
   public $is_backend = false;
 
   /**
+   * Whether the client can redirect the whole window to the address from {@link DeleteModel::$url_sign_out}.
+   *
+   * A user who has signed in through `FusionAuth` is signed out of it only by the browser. If this is `true`, and the
+   * deleted user has signed in so, the API gives the address of `FusionAuth` that signs the user out.
+   *
+   * @post post
+   * @var bool
+   */
+  public $is_redirect = false;
+
+  /**
    * The application ID.
    *
    * When set, the Apple Sign-in tokens of the user are revoked when the account is deleted from all the businesses.
@@ -143,6 +154,17 @@ class DeleteModel extends WlModelAbstract
    * @var string
    */
   public $text_reason = '';
+
+  /**
+   * The address to which the whole window must be redirected to sign the deleted user out of `FusionAuth`.
+   *
+   * Empty string if the user has not signed in through `FusionAuth`, was not deleted completely, or the client cannot
+   * redirect ({@link DeleteModel::$is_redirect}). The user returns to the sign-in page after that.
+   *
+   * @post result
+   * @var string
+   */
+  public $url_sign_out = '';
 }
 
 ?>

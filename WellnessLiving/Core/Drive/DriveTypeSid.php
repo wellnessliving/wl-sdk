@@ -26,6 +26,13 @@ class DriveTypeSid
    * Png image.
    */
   const PNG = 3;
+
+  /**
+   * Svg image.
+   *
+   * A file of this type is stored only when a save asks for it by the parameter `can_svg_image`.
+   */
+  const SVG = 5;
 }
 
 ?>

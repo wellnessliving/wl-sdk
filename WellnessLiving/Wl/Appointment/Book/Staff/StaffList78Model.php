@@ -5,6 +5,7 @@ namespace WellnessLiving\Wl\Appointment\Book\Staff;
 use WellnessLiving\Core\a\AGenderSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Appointment\Book\Schedule\DayTime79Model;
 use WellnessLiving\Wl\Login\LoginRoleSid;
 
 /**
@@ -13,7 +14,7 @@ use WellnessLiving\Wl\Login\LoginRoleSid;
  * With the selected add-ons the list has only the staff members who are listed for the service and for every add-on,
  * and who are free for the combined duration of the service and the add-ons.
  *
- * @method WlModelRequest get() Retrieves an information about staff members for the current service.  Returns the list of staff members who can perform the specified service at the given location  on the specified date and time. Each entry includes the staff member's name, image, gender,  and availability. An 'any staff' option is included when the service allows random staff assignment.  When {@link \Wl\Appointment\Book\Staff\ListApi::$is_dt_next} is `true` and {@link \Wl\Appointment\Book\Staff\ListApi::$dt_date} is passed, the list holds the staff  members who can perform the service at the location, whatever {@link \Wl\Appointment\Book\Staff\ListApi::$is_unavailable} says, and no  staff member is left out for being unavailable. Each entry then gets `dt_next`, the next time when the staff  member can be booked, found with the add-ons of {@link \Wl\Appointment\Book\Staff\ListApi::$s_product}. That search ignores  {@link \Wl\Appointment\Book\Staff\ListApi::$i_duration_custom} and {@link \Wl\Appointment\Book\Staff\ListApi::$k_appointment_ignore}.
+ * @method WlModelRequest get()
  */
 class StaffList78Model extends WlModelAbstract
 {
@@ -139,6 +140,22 @@ class StaffList78Model extends WlModelAbstract
   public $i_duration_custom = null;
 
   /**
+   * The number of the staff members who conduct one appointment of the service together.
+   *
+   * `1` for an appointment of one staff member, and while the business cannot book several staff members on one
+   * appointment yet. For 2 or more, the client picks a staff member for every place of the appointment, or leaves a
+   * place to any free staff member: the list {@link StaffList78Model::$a_staff} gives the availability of every staff
+   * member alone at {@link StaffList78Model::$dt_date}, the same for every place, and the picker of a place leaves out
+   * the staff members already picked for the other places. The picked staff members are sent to the next steps in
+   * the order of the places, as `a_uid_staff_list` of
+   * {@link DayTime79Model::$a_uid_staff_list} and of the finish.
+   *
+   * @get result
+   * @var int
+   */
+  public $i_staff_appointment = 1;
+
+  /**
    * User role by whom this api called.
    * For different roles different results might be generated.
    *
@@ -192,6 +209,10 @@ class StaffList78Model extends WlModelAbstract
 
   /**
    * Key of appointment which must be ignored when searches available staff.
+   *
+   * The appointment that is rescheduled. A staff member who sees the own appointments only gets the list of the
+   * staff member alone, except for an appointment of several staff members where the staff member is one of them
+   * (WL-27036): then every staff member can be picked for every row of the Reschedule drawer.
    *
    * @get get
    * @var string

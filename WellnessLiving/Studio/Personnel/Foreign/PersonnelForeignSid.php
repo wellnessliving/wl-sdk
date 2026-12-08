@@ -13,6 +13,11 @@ class PersonnelForeignSid
   const FISHEYE = 1;
 
   /**
+   * `GitHub` system. The alias of a staff member is the numeric identifier of the account in `GitHub`
+   */
+  const GITHUB = 3;
+
+  /**
    * Jira system.
    */
   const JIRA = 2;

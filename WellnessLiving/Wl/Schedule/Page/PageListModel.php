@@ -30,7 +30,11 @@ class PageListModel extends WlModelAbstract
    *   <dd>Key of a book/visit. </dd>
    * 
    *   <dt>int `id_visit`</dt>
-   *   <dd>Visit status ID. One of {@link WlVisitSid} constants.</dd>
+   *   <dd>
+   *     Visit status ID. One of {@link WlVisitSid} constants.
+   * {@link WlVisitSid::CANCEL_MAKEUP} is returned only when {@link PageListModel::$is_cancel_makeup}
+   * is `true`.
+   *   </dd>
    * 
    *   <dt>bool `is_phone_call`</dt>
    *   <dd>
@@ -70,6 +74,18 @@ class PageListModel extends WlModelAbstract
    * @var string|null
    */
   public $dtu_start = null;
+
+  /**
+   * `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the session has not
+   * ended, to the previous visits after it has ended. Their `id_visit` is
+   * {@link WlVisitSid::CANCEL_MAKEUP}.
+   *
+   * `false` to leave these visits out. Then `id_visit` is never {@link WlVisitSid::CANCEL_MAKEUP}.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_cancel_makeup = false;
 
   /**
    * If `true`, then all the client previous visits will be retrieved.

@@ -20,6 +20,20 @@ class ReviewListModel extends WlModelAbstract
    * List of reviews. If passed {@link ReviewListModel::$i_page} then the result will be full, otherwise in result will be keys: `k_review`, `uid`.
    *
    * <dl>
+   *   <dt>array[] `a_review_staff`</dt>
+   *   <dd>
+   *     The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location.
+   * A staff member of the business or an administrator gets the full names, anybody else the names as the
+   * business shows the staff members to the clients. Each element:
+   *     <dl>
+   *       <dt>string `text_staff`</dt>
+   *       <dd>The name of the staff member. Empty if the staff member no longer exists.</dd>
+   * 
+   *       <dt>string `uid_staff`</dt>
+   *       <dd>Key of the user of the staff member. </dd>
+   *     </dl>
+   *   </dd>
+   * 
    *   <dt>bool `can_reply`</dt>
    *   <dd>`true` if can reply to review, `false` otherwise.</dd>
    * 
@@ -38,11 +52,23 @@ class ReviewListModel extends WlModelAbstract
    *   <dt>bool `is_verify`</dt>
    *   <dd>`true` if review is verify, `false` otherwise.</dd>
    * 
+   *   <dt>string|null `k_class`</dt>
+   *   <dd>
+   *     The class or the event of the visit of the review.  `null` if
+   * the review is not of a class or an event.
+   *   </dd>
+   * 
    *   <dt>string `k_location`</dt>
    *   <dd>The location key for where the review was left/assigned. </dd>
    * 
    *   <dt>string `k_review`</dt>
    *   <dd>Review key. </dd>
+   * 
+   *   <dt>string|null `k_service`</dt>
+   *   <dd>
+   *     The appointment service of the visit of the review.  `null`
+   * if the review is not of an appointment service.
+   *   </dd>
    * 
    *   <dt>string `s_firstname`</dt>
    *   <dd>First name of user who wrote review.</dd>
@@ -67,6 +93,9 @@ class ReviewListModel extends WlModelAbstract
    * 
    *   <dt>string `text_role`</dt>
    *   <dd>Staff role who replied of review. Can be empty string if no one replied.</dd>
+   * 
+   *   <dt>string `text_service`</dt>
+   *   <dd>The title of the class, the event or the appointment service of the review. Empty if the review has none.</dd>
    * 
    *   <dt>string `uid`</dt>
    *   <dd>User key who wrote review.</dd>

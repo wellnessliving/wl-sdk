@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * The access of an agent of a server to the site that asks: what the site needs to let the agent in.
  *
- * @method WlModelRequest get() Gets the access of an agent to the site that asks.  Gives the title of the agent, the addresses of its servers, its public keys, and its scopes and privileges on the site that signs the request. Refuses a request that no bot of a site signs, an agent that is switched off, and an agent that has no rights on the site that asks; the code of a refusal tells the site why.
+ * @method WlModelRequest get() Gets the access of an agent to the site that asks.  Gives the title of the agent, the addresses of its servers, its public keys, and its scopes and privileges on the site that signs the request. Refuses a request that no bot of a site signs, an agent that has no rights on the site that asks, and an agent that is switched off, in this order; the code of a refusal tells the site why. A removed bot is refused before, by the signature.
  */
 class AccessModel extends WlModelAbstract
 {

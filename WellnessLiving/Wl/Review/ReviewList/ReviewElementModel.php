@@ -18,6 +18,20 @@ class ReviewElementModel extends WlModelAbstract
    * Review data:
    *
    * <dl>
+   *   <dt>array[] `a_review_staff`</dt>
+   *   <dd>
+   *     The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location.
+   * A staff member of the business or an administrator gets the full names, anybody else the names as the
+   * business shows the staff members to the clients. Each element:
+   *     <dl>
+   *       <dt>string `text_staff`</dt>
+   *       <dd>The name of the staff member. Empty if the staff member no longer exists.</dd>
+   * 
+   *       <dt>string `uid_staff`</dt>
+   *       <dd>Key of the user of the staff member. </dd>
+   *     </dl>
+   *   </dd>
+   * 
    *   <dt>string `dt_add`</dt>
    *   <dd>Date when review was added by user.</dd>
    * 
@@ -32,6 +46,18 @@ class ReviewElementModel extends WlModelAbstract
    * 
    *   <dt>bool `is_verify`</dt>
    *   <dd>`true` if review is verified, `false` otherwise.</dd>
+   * 
+   *   <dt>string|null `k_class`</dt>
+   *   <dd>
+   *     The class or the event of the visit of the review.  `null` if
+   * the review is not of a class or an event.
+   *   </dd>
+   * 
+   *   <dt>string|null `k_service`</dt>
+   *   <dd>
+   *     The appointment service of the visit of the review.  `null`
+   * if the review is not of an appointment service.
+   *   </dd>
    * 
    *   <dt>string `text_firstname`</dt>
    *   <dd>Client's first name who added review.</dd>
@@ -50,6 +76,9 @@ class ReviewElementModel extends WlModelAbstract
    * 
    *   <dt>string `text_response`</dt>
    *   <dd>Word "response".</dd>
+   * 
+   *   <dt>string `text_service`</dt>
+   *   <dd>The title of the class, the event or the appointment service of the review. Empty if the review has none.</dd>
    * 
    *   <dt>string `uid`</dt>
    *   <dd>User key.</dd>

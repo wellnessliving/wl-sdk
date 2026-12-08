@@ -417,6 +417,20 @@ class PurchaseReceiptModel extends WlModelAbstract
   public $is_url_public = false;
 
   /**
+   * Whether the payment of the purchase is a bank payment that the bank has not confirmed yet.
+   *
+   * `true` if the purchase is paid by a bank transfer (EFT) that waits for the confirmation of the bank, which can
+   * take up to 5 business days, or by a US bank debit (ACH) of Stripe, up to 4 business days. The money is not
+   * collected yet, so the receipt is not a proof of payment: a client
+   * that draws the receipt by itself from the properties of this API shows a note about it. The same note is already
+   * at the top of {@link PurchaseReceiptModel::$html_receipt}. `false` for every other purchase.
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_wait_bank = false;
+
+  /**
    * The key of the purchase.
    *
    * @get get

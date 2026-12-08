@@ -12,7 +12,7 @@ use WellnessLiving\Wl\RsMailSid;
  * This endpoint is available only for user with a special privilege. If you want to use this endpoint, contact
  * with WellnessLiving support first.
  *
- * @method WlModelRequest post() Schedules or immediately sends a notification to clients of the specified business or location.  Validates the business, optional location, and notification ID, then either dispatches the notification immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days). Optionally restricts recipients to specific UIDs via `$s_uid`. Requires the `rs.profile` privilege.
+ * @method WlModelRequest post() Schedules or immediately sends a notification to clients of the specified business or location.  Validates the business, optional location, and notification ID, then either dispatches the notification immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days). Optionally restricts recipients to specific UIDs via `$s_uid`. Requires the `rs.profile` privilege.  <p>Besides, API returns an error (`sid_exception`) when:</p> <ul>   <li>`uid-conflict`: {@link \Wl\Notification\Send\NotificationSendApi::$s_uid} is empty, but {@link \Wl\Notification\Send\NotificationSendApi::$a_data} has     `uid`;</li>   <li>`notification-unavailable`: the notification cannot be sent for the business (it is disabled, the business     is a lost customer, or no delivery channel works);</li>   <li>`recipient-empty`: {@link \Wl\Notification\Send\NotificationSendApi::$s_uid} is empty and the business or location has no active     clients;</li>   <li>`recipient-invalid`: a UID of {@link \Wl\Notification\Send\NotificationSendApi::$s_uid} is not a key or is not an active client     of the business.</li> </ul>
  */
 class NotificationSendModel extends WlModelAbstract
 {
@@ -20,6 +20,8 @@ class NotificationSendModel extends WlModelAbstract
    * Custom array with information which can be used to generate notification.
    *
    * Use {@link NotificationInfoModel} for more information about available fields.
+   *
+   * The field `uid` must be empty when {@link NotificationSendModel::$s_uid} is empty: recipients are set by {@link NotificationSendModel::$s_uid}.
    *
    * @post post
    * @var array
@@ -67,6 +69,8 @@ class NotificationSendModel extends WlModelAbstract
   /**
    * List of UIDs joined with comma, if notification should be sent to certain recipients.
    * Empty string means to send to all clients of the business or location with proper subscription level.
+   *
+   * Every UID must be an active client of the business, otherwise API returns an error.
    *
    * @post post
    * @var string

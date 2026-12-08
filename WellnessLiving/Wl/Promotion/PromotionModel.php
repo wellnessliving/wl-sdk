@@ -6,6 +6,7 @@ use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\Core\a\AFlagSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Promotion\Pay\PromotionPayHoldSid;
 use WellnessLiving\Wl\WlDurationTypeSid;
 use WellnessLiving\Wl\WlProgramSid;
 
@@ -172,6 +173,14 @@ class PromotionModel extends WlModelAbstract
    * For more information, see {@link WlDurationTypeSid}.
    *   </dd>
    * 
+   *   <dt>int `id_hold`</dt>
+   *   <dd>
+   *     The scheme of processing of on-hold periods of the purchases of this Purchase Option.
+   * One of {@link PromotionPayHoldSid} constants for a membership, `0` for the other types that can be put on
+   * hold. Present only for a user with access to the backend of the business and only for a Purchase Option
+   * that can be put on hold; for a type other than a membership, only when its hold settings were saved.
+   *   </dd>
+   * 
    *   <dt>int `id_program`</dt>
    *   <dd>The Purchase Option type. For more information, see {@link WlProgramSid}.</dd>
    * 
@@ -185,6 +194,13 @@ class PromotionModel extends WlModelAbstract
    *   <dd>
    *     Whether this promotion is available for all locations of the business.
    * 
+   *   </dd>
+   * 
+   *   <dt>bool `is_hold`</dt>
+   *   <dd>
+   *     `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise.
+   * Present only for a user with access to the backend of the business and only for a Purchase Option that can
+   * be put on hold: a membership, a pass, a limited pass or a duration pass.
    *   </dd>
    * 
    *   <dt>bool `is_introductory`</dt>

@@ -21,8 +21,6 @@ abstract class RsPayRefundMethodSid
 
   /**
    * Payment source should be used as refund destination.
-   *
-   * <b>Be attentive!</b>
    */
   const SELF = 1;
 

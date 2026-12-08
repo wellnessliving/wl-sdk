@@ -7,6 +7,7 @@ use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Appointment\WlAppointmentPaySid;
+use WellnessLiving\Wl\RsAppointmentRequestSid;
 use WellnessLiving\Wl\RsRepeatEndSid;
 use WellnessLiving\Wl\Virtual\VirtualProviderSid;
 
@@ -169,6 +170,35 @@ class InfoModel extends WlModelAbstract
   public $a_repeat = [];
 
   /**
+   * How the request of the appointment was answered and who answered it, or `null` if the appointment was not
+   * requested or its request is not answered yet: 
+   *
+   * The first answer counts for every staff member of an appointment of several staff members, so this tells a
+   * staff member who answers later that the request was answered already, by whom and how. It is given to a staff
+   * member of the business or an administrator only, `null` for a client.
+   *
+   * <dl>
+   *   <dt>int `id_request_status`</dt>
+   *   <dd>
+   *     How the request was answered: accepted or denied. One of {@link RsAppointmentRequestSid} constants,
+   * `APPROVE` or `DENY`.
+   *   </dd>
+   * 
+   *   <dt>string|null `text_name`</dt>
+   *   <dd>Full name of the user who answered, `null` if the answer came without a user.</dd>
+   * 
+   *   <dt>string|null `uid_answer`</dt>
+   *   <dd>
+   *     Key of the user who answered, a staff member of the appointment as a rule, `null` if the answer came
+   * without a user. 
+   *   </dd>
+   * </dl>
+   * @get result
+   * @var array|null
+   */
+  public $a_request_answer = null;
+
+  /**
    * List of assets used by this appointment. Each element contains: 
    *
    * <dl>
@@ -235,6 +265,15 @@ class InfoModel extends WlModelAbstract
   public $a_shop_product_option;
 
   /**
+   * Staff members who conduct this appointment: the main staff member first (the one of `uid_staff`), then the
+   * others in their order. Empty if no staff member conducts it (an asset is booked).
+   *
+   * @get result
+   * @var string[]
+   */
+  public $a_uid_staff_list = [];
+
+  /**
    * Date/time of appointment in location timezone.
    *
    * @get result
@@ -296,6 +335,21 @@ class InfoModel extends WlModelAbstract
    * @see VirtualProviderSid
    */
   public $id_virtual_provider;
+
+  /**
+   * Whether a user marked the appointment as cancelled or as a no-show.
+   *
+   * `true` if a user marked it: a staff member, or a user who is not an active staff member of the business (then
+   * `text_cancel_name` is `Admin`). `false` if no user marked it, and the automatic attendance tracking did. The
+   * schedule shows the first case as "Marked as ... by ..." and the second one as "Marked as ... via ...".
+   *
+   * Also `false` if the appointment is not marked as cancelled (early or late) or as a no-show, and if the current
+   * user has no staff access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_cancel_staff = false;
 
   /**
    * Whether the booking was made as a Phone Call.
@@ -394,6 +448,32 @@ class InfoModel extends WlModelAbstract
   public $k_staff = null;
 
   /**
+   * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
+   *
+   * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff member
+   * of the business. `automatic attendance tracking` if no user marked it (see `is_cancel_staff`).
+   *
+   * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
+   * current user has no staff access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @var string
+   */
+  public $text_cancel_name = '';
+
+  /**
+   * The reason of the cancel, as it was entered when the appointment was cancelled.
+   *
+   * An empty string if no reason was given, if the appointment is not marked as cancelled (early or late) or as a
+   * no-show, and if the current user has no staff access to the appointment (a client who reads their
+   * own appointment).
+   *
+   * @get result
+   * @var string
+   */
+  public $text_cancel_reason = '';
+
+  /**
    * Phone number the staff calls for this Phone Call booking.
    *
    * The number in the international E.164 format, for example `+15550101001`.
@@ -428,6 +508,19 @@ class InfoModel extends WlModelAbstract
    * @var string|null
    */
   public $uid_staff;
+
+  /**
+   * The absolute URL of the profile of the staff member named in `text_cancel_name`, for example
+   * `https://example.com/rs/staff-edit.html?k_staff=12345`.
+   *
+   * An empty string if `text_cancel_name` is not the name of an active staff member of the business, if the
+   * appointment is not marked as cancelled (early or late) or as a no-show, and if the current user has no staff
+   * access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @var string
+   */
+  public $url_cancel_staff = '';
 }
 
 ?>

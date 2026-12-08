@@ -16,6 +16,8 @@ use WellnessLiving\Wl\Mode\ModeSid;
  *   <dd>The staff member has no attendance privilege for the class of the session.</dd>
  *   <dt>`access-backend`</dt>
  *   <dd>No staff session, or no access to the business.</dd>
+ *   <dt>`access-location`</dt>
+ *   <dd>The staff member has no access to the location of the session.</dd>
  *   <dt>`class-period-nx`</dt>
  *   <dd>The session does not exist in the business.</dd>
  *   <dt>`ticket-code-invalid`</dt>

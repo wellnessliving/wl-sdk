@@ -1239,6 +1239,9 @@ class ResponseModel extends WlModelAbstract
    * Data for Quick Buy. Empty array if this is not a Quick Buy session.
    *
    * <dl>
+   *   <dt>array `a_visit`</dt>
+   *   <dd>Visits of a group booking to pay for, the keys of the array. </dd>
+   * 
    *   <dt>int `id_table`</dt>
    *   <dd>Quick purchase type.
    * One of {@link QuickPurchaseTypeSid} constant.</dd>

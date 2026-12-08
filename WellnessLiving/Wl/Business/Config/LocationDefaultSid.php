@@ -3,6 +3,8 @@
 namespace WellnessLiving\Wl\Business\Config;
 
 /**
+ * Actual only for staff's account view when staff members must select a location at checkout
+ * .
  * Location to be selected in the online store by default.
  * It is used in Setup -> Store configuration -> Store Settings.
  *

@@ -489,10 +489,10 @@ class AttendanceListModel extends WlModelAbstract
    *       </dd>
    * 
    *       <dt>string `pending`</dt>
-   *       <dd>A background task is queued and waiting to be processed.</dd>
+   *       <dd>A background task is queued, waiting to be processed, or is being processed now.</dd>
    * 
    *       <dt>string `failed`</dt>
-   *       <dd>A background task exists but has no scheduled date, indicating a failure.</dd>
+   *       <dd>A background task has stopped with an error and is not being processed.</dd>
    *     </dl>
    *   </dd>
    * 
@@ -1060,10 +1060,10 @@ class AttendanceListModel extends WlModelAbstract
    *       </dd>
    * 
    *       <dt>string `pending`</dt>
-   *       <dd>A background task is queued and waiting to be processed.</dd>
+   *       <dd>A background task is queued, waiting to be processed, or is being processed now.</dd>
    * 
    *       <dt>string `failed`</dt>
-   *       <dd>A background task exists but has no scheduled date, indicating a failure.</dd>
+   *       <dd>A background task has stopped with an error and is not being processed.</dd>
    *     </dl>
    *   </dd>
    * 
@@ -1631,10 +1631,10 @@ class AttendanceListModel extends WlModelAbstract
    *       </dd>
    * 
    *       <dt>string `pending`</dt>
-   *       <dd>A background task is queued and waiting to be processed.</dd>
+   *       <dd>A background task is queued, waiting to be processed, or is being processed now.</dd>
    * 
    *       <dt>string `failed`</dt>
-   *       <dd>A background task exists but has no scheduled date, indicating a failure.</dd>
+   *       <dd>A background task has stopped with an error and is not being processed.</dd>
    *     </dl>
    *   </dd>
    * 

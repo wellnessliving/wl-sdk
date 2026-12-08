@@ -9,7 +9,7 @@ use WellnessLiving\WlModelRequest;
  * Reads and saves the online waiver of a business: the rules of signing it, its text and the instructions shown with
  * it.
  *
- * @method WlModelRequest get() Returns the online waiver of a business.  Returns the rules of signing the waiver, its text in the current language, the instructions shown with it, and the number of the clients who signed the saved text. A franchisee whose franchisor makes the clients sign one waiver across all the locations gets the waiver of the franchisor.
+ * @method WlModelRequest get() Returns the online waiver of a business.  Returns the rules of signing the waiver, its text in the current language, the instructions shown with it, and the number of the clients who signed the saved text. A franchisee whose franchisor makes the clients sign one waiver across all the locations gets the waiver of the franchisor, without the number of the signed waivers.
  * @method WlModelRequest post() Saves the online waiver of a business.  Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if a sent field is invalid. A new text of the waiver makes the current signed waivers old, so that the clients sign the new text; the same text, or a text that is not sent, keeps them. Returns the saved values, as the GET request does.
  */
 class WaiverSettingModel extends WlModelAbstract
@@ -18,7 +18,9 @@ class WaiverSettingModel extends WlModelAbstract
    * Number of the current signed waivers of the business: the waivers that the clients signed for the saved text.
    * A new text makes them old, and then the clients sign the waiver again.
    *
-   * `0` if no client signed the saved text.
+   * `0` if no client signed the saved text. `0` also for a franchisee whose franchisor makes the clients sign one
+   * waiver across all the locations: the signatures belong to the franchisor, and the franchisee can not change the
+   * text, so no change of its own makes a client sign again.
    *
    * @get result
    * @post result

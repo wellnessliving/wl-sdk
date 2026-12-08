@@ -5,6 +5,7 @@ namespace WellnessLiving\Wl\Login\Attendance;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Schedule\Page\WlVisitNoteSid;
+use WellnessLiving\Wl\WlPrivilegeSid;
 use WellnessLiving\Wl\WlSaleSid;
 use WellnessLiving\Wl\WlServiceSid;
 
@@ -138,6 +139,22 @@ class AttendanceInfoModel extends WlModelAbstract
    *   <dt>string `k_staff`</dt>
    *   <dd>deprecated Legacy staff key. Returned only for applications from allow-list.</dd>
    * 
+   *   <dt>string|null `k_staff_pay`</dt>
+   *   <dd>
+   *     Key of the pay rate that pays the staff member for the session: the pay rate of the staff member in the
+   * session, otherwise the default pay rate of the staff member in the business.
+   * 
+   * `null` if the staff member has neither, or if the pay rate is not found in the business.
+   * Returned only for a class session and only when the current user has the
+   * {@link WlPrivilegeSid::STAFF_PAY_ALL} privilege in the business.
+   *   </dd>
+   * 
+   *   <dt>string `text_staff_pay`</dt>
+   *   <dd>
+   *     Title of the pay rate `k_staff_pay`. An empty string if `k_staff_pay` is `null`.
+   * Returned only together with `k_staff_pay`.
+   *   </dd>
+   * 
    *   <dt>string `uid_staff`</dt>
    *   <dd>Staff user key. </dd>
    * 
@@ -232,6 +249,30 @@ class AttendanceInfoModel extends WlModelAbstract
    * @var int
    */
   public $id_service;
+
+  /**
+   * Whether the schedule of this class or event session is offered on `ClassPass`.
+   *
+   * `true` if the schedule is offered on `ClassPass`, `false` if it is not. The value is the setting of the schedule
+   * and does not depend on the `ClassPass` integration of the business: whether the integration is active is told by
+   * {@link AttendanceInfoModel::$is_class_pass_available}.
+   * `null` for an appointment or an asset booking.
+   *
+   * @get result
+   * @var bool|null
+   */
+  public $is_class_pass = null;
+
+  /**
+   * Whether the `ClassPass` integration of the business is active now.
+   *
+   * `true` if the integration is active, `false` if the business has no `ClassPass` integration or it is turned off.
+   * `null` for an appointment or an asset booking.
+   *
+   * @get result
+   * @var bool|null
+   */
+  public $is_class_pass_available = null;
 
   /**
    * Whether the booking was made as a Phone Call.

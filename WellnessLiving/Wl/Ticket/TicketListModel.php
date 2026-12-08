@@ -55,6 +55,14 @@ class TicketListModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
+   *   <dt>string|null `dtl_contract`</dt>
+   *   <dd>
+   *     Time of the decision on the contract, in the local time of the location like `dtl_purchase`, MySQL
+   * format. For an agreed contract, the time when the buyer agreed. For a skipped contract, the time when the
+   * order was bought: the contract is skipped at the sale, and the time of the skip is not kept. `null` if the
+   * contract is not required.
+   *   </dd>
+   * 
    *   <dt>string `dtl_purchase`</dt>
    *   <dd>Time when the order was bought, in the local time of the location, MySQL format.</dd>
    * 
@@ -69,6 +77,14 @@ class TicketListModel extends WlModelAbstract
    * 
    *   <dt>int `i_ticket`</dt>
    *   <dd>Number of tickets in the order, cancelled ones included.</dd>
+   * 
+   *   <dt>int `id_contract_status`</dt>
+   *   <dd>
+   *     Status of the contract of the order: the terms and conditions of the event that the order was sold with.
+   * One of {@link TicketContractStatusEnum} cases: `1` the buyer agreed, `2` the staff member who made the sale
+   * skipped the contract, `3` the event had no terms when the order was sold, so the contract is not required.
+   * A contract skipped at the sale and agreed later is agreed. A refund does not change the status.
+   *   </dd>
    * 
    *   <dt>bool `is_email`</dt>
    *   <dd>`true` if the buyer has an email address on file. `false` for a guest.</dd>
@@ -118,12 +134,26 @@ class TicketListModel extends WlModelAbstract
    * {@link TicketListModel::$k_currency}. Decimal string.
    *   </dd>
    * 
+   *   <dt>string|null `text_contract_skip_staff`</dt>
+   *   <dd>
+   *     Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read from the
+   * account of the staff member when the list is loaded, so it follows a later change of the name. `null` if the
+   * contract is not skipped, or if the account of the staff member is deleted.
+   *   </dd>
+   * 
    *   <dt>string `text_name`</dt>
    *   <dd>Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave
    * none.</dd>
    * 
    *   <dt>string|null `uid`</dt>
    *   <dd>Key of the buyer, for the link to the profile. `null` for a guest.</dd>
+   * 
+   *   <dt>string|null `uid_contract_skip`</dt>
+   *   <dd>
+   *     Key of the staff member who skipped the contract: the user who was signed in at the sale. `null` if the
+   * contract is not skipped, or if the account of the staff member is deleted.
+   * 
+   *   </dd>
    * 
    *   <dt>string `url_pdf`</dt>
    *   <dd>
@@ -272,6 +302,27 @@ class TicketListModel extends WlModelAbstract
   public $a_ticket_option = [];
 
   /**
+   * Whether the current user may refund a purchase in the business, by the same check as the refund panel. A staff
+   * member needs access to the business and the privilege to refund transactions. A WL admin needs the
+   * `wl.pay.refund` privilege.
+   *
+   * @get result
+   * @var bool
+   */
+  public $can_refund = false;
+
+  /**
+   * Whether the current user may sell in the store of the business for staff, where tickets of the session are
+   * sold. A staff member needs the privilege to sell in the store. A WL admin always may.
+   *
+   * Unlike {@link TicketListModel::$is_sell}, it does not depend on free seats or on the time of the session.
+   *
+   * @get result
+   * @var bool
+   */
+  public $can_sell = false;
+
+  /**
    * End of the session, in the local time of the location, MySQL format.
    *
    * @get result
@@ -330,8 +381,9 @@ class TicketListModel extends WlModelAbstract
   public $is_past = false;
 
   /**
-   * Whether the current staff member can see the sales report. Money fields are always returned, the client hides
-   * them when this is `false`.
+   * Whether the current user can see the sales report, by the same check as the page of the sales report: a WL admin
+   * always can, a staff member needs the privilege to view the sales report. Money fields are always returned, the
+   * client hides them when this is `false`.
    *
    * @get result
    * @var bool

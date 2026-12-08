@@ -10,7 +10,7 @@ namespace WellnessLiving\Wl;
 abstract class RsPayTransactionProcessSid
 {
   /**
-   * Money {@link http://en.wikipedia.org/wiki/Authorization_hold authorization}.
+   * Money authorization. 
    */
   const AUTHORIZE = 6;
 

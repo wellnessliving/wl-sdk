@@ -267,6 +267,12 @@ class EditModel extends WlModelAbstract
    * * If the client is already authorized, the field value will not be used.
    * * If the client is not authorized and no value is set, {@link RegisterSourceSid::SELF} will be used.
    *
+   * {@link RegisterSourceSid::KIOSK} is the Self Registration Kiosk. It is used also when a staff member or an
+   * administrator is signed in: the fields, their order and whether they are required follow the sign-up settings
+   * for every role, and the Email is always asked. When nobody is signed in and a new main contact is registered
+   * (no relative and no existing account is given), the Email and {@link EditModel::$text_password} are required.
+   * A staff member is asked for no password, and the GET method returns no short form for a staff member.
+   *
    * @get get
    * @post get
    * @put get
@@ -473,6 +479,9 @@ class EditModel extends WlModelAbstract
 
   /**
    * The password to be set for a new user.
+   *
+   * Required when {@link EditModel::$id_register_source} is {@link RegisterSourceSid::KIOSK}, nobody is signed in and
+   * a new main contact is registered: without it the request is refused with the code `password-empty`.
    *
    * @post post
    * @var string

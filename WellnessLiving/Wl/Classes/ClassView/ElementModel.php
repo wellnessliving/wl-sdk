@@ -7,6 +7,7 @@ use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Business\Config\BusinessConfigModel;
 use WellnessLiving\Wl\Family\Relation\WlFamilyRelationSid;
+use WellnessLiving\Wl\Service\BookableSid;
 
 /**
  * Retrieves information about a class element.
@@ -98,6 +99,24 @@ class ElementModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
+   *   <dt>array<string, string> `a_login_type_restriction`</dt>
+   *   <dd>
+   *     Keys are client type keys. 
+   * Values are the titles of the client types.
+   * The active client types that can book the class online when `id_bookable` is
+   * {@link BookableSid::CUSTOM}. Empty otherwise.
+   * Returned only to staff members with backend access to the business, absent for other users.
+   *   </dd>
+   * 
+   *   <dt>array<string, string> `a_member_group_restriction`</dt>
+   *   <dd>
+   *     Keys are client group keys. 
+   * Values are the titles of the client groups.
+   * The client groups that can book the class online when `id_bookable` is {@link BookableSid::CUSTOM}.
+   * Empty otherwise.
+   * Returned only to staff members with backend access to the business, absent for other users.
+   *   </dd>
+   * 
    *   <dt>array[] `a_search_tag`</dt>
    *   <dd>
    *     Tags for quick search.
@@ -162,6 +181,12 @@ class ElementModel extends WlModelAbstract
    * 
    *   <dt>int `i_age_to_year`</dt>
    *   <dd>The maximum age restriction (years).</dd>
+   * 
+   *   <dt>int `id_bookable`</dt>
+   *   <dd>
+   *     How the class can be booked online by clients. One of {@link BookableSid} constants.
+   * Returned only to staff members with backend access to the business, absent for other users.
+   *   </dd>
    * 
    *   <dt>bool `is_age_public`</dt>
    *   <dd>Determines whether age restriction exist and should be taken into account prior to booking this class/event.</dd>

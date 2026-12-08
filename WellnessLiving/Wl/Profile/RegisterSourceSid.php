@@ -36,6 +36,16 @@ class RegisterSourceSid
   const GUEST = 6;
 
   /**
+   * Source when a user registers on the Self Registration Kiosk.
+   *
+   * The kiosk asks the sign-up field set: the same fields, levels and order as {@link RegisterSourceSid::SELF}.
+   * Unlike {@link RegisterSourceSid::SELF}, the levels hold for every role, a staff member and an administrator
+   * among them, and the Email is always asked. A registration through the kiosk is told apart from a sign-up by
+   * this value.
+   */
+  const KIOSK = 9;
+
+  /**
    * Source when a user registers while making a purchase.
    *
    * <b>Don't use to edit existing user profile.</b>

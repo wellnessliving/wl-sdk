@@ -23,6 +23,9 @@ use WellnessLiving\Wl\RsMailSid;
  *     in another session, or more than an hour ago).</dd>
  *   <dt>`access-purchase`</dt>
  *   <dd>No access to the purchase, or it was made by an anonymous user. For a guest: the guest gave no email.</dd>
+ *   <dt>`access-sales-report`</dt>
+ *   <dd>The user acts as staff on the purchase (the user is neither the buyer nor a relative of the buyer who is not
+ *     staff of the business) and has no access to the sales report of the business of the purchase.</dd>
  *   <dt>`mail-disable`</dt>
  *   <dd>The email pattern is turned off in the business.</dd>
  *   <dt>`mail-error`</dt>
@@ -41,7 +44,7 @@ use WellnessLiving\Wl\RsMailSid;
  *   <dd>The purchase is not a purchase of tickets.</dd>
  * </dl>
  *
- * @method WlModelRequest post() Sends the confirmation of the purchase with the tickets.  Checks the access to the purchase, finds the order of tickets of the purchase, and sends the email with the tickets and their QR codes to the buyer, or to `text_mail` if it is given. The email is not sent if the pattern is turned off in the business, or if the buyer has turned it off in the notification settings and no address is given. A guest, who is not signed in, gets the email at the address of the order. <i>See {@link \Wl\Ticket\Purchase\TicketPurchaseMailApi::guestSend()}.</i> The codes of the errors are listed in the description of the class.
+ * @method WlModelRequest post() Sends the confirmation of the purchase with the tickets.  Checks the access to the purchase, finds the order of tickets of the purchase, and sends the email with the tickets and their QR codes to the buyer, or to `text_mail` if it is given. The email is not sent if the pattern is turned off in the business, or if the buyer has turned it off in the notification settings and no address is given. A guest, who is not signed in, gets the email at the address of the order. <i>See {@link \Wl\Ticket\Purchase\TicketPurchaseMailApi::guestSend()}.</i> Staff also need access to the sales report of the business of the purchase. The codes of the errors are listed in the description of the class.
  */
 class TicketPurchaseMailModel extends WlModelAbstract
 {

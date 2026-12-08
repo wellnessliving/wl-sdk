@@ -70,6 +70,17 @@ class QuestionModel extends WlModelAbstract
    * @var string
    */
   public $k_service = '0';
+
+  /**
+   * The bundle the service is booked from. While the bundle asks its own questions, they are returned in place of the
+   * questions of the service: the client answers them once for the booking.
+   *
+   * Optional. It is used together with {@link QuestionModel::$k_service}, which gives the business of the bundle.
+   *
+   * @get get
+   * @var string
+   */
+  public $k_service_bundle = '0';
 }
 
 ?>

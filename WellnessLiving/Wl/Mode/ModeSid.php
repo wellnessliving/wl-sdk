@@ -152,6 +152,8 @@ class ModeSid
 
   /**
    * Sale made automatically on wait list promotion.
+   *
+   * @title Wait list promotion
    */
   const WAIT_LIST_PROMOTION = 34;
 

@@ -16,7 +16,7 @@ use WellnessLiving\Wl\Pay\Transaction\WlPayTransactionStatusSid;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 235.
+ * Last used ID: 236.
  */
 abstract class RsMailSid
 {
@@ -971,6 +971,19 @@ abstract class RsMailSid
   const PAY_AUTOMATIC_SUCCESS = 116;
 
   /**
+   * A bank payment of a client to the studio failed.
+   *
+   * Sent to the staff of the studio when a waiting bank payment of Stripe (the Canadian pre-authorized debit or the
+   * US bank debit) fails after the purchase, so that the studio knows that the client owes the amount again.
+   *
+   * The class of the email is `Thoth\WlPay\Bank\Fail\Studio\ It is a
+   * text and not a `@see` link for the reason told at {@link RsMailSid::PAY_DISPUTE_FUNDS_FAIL}.
+   *
+   * @link https://wellnessliving.atlassian.net/browse/SAL-1419
+   */
+  const PAY_BANK_FAIL_STUDIO = 236;
+
+  /**
    * Funds of a Stripe dispute must be moved by hand.
    *
    * Sent to Finance when the recovery of the amount from the studio (the transfer reversal) or the repayment to the
@@ -990,7 +1003,7 @@ abstract class RsMailSid
    *
    * Sent to the owners of the studio when a client's bank takes back a payment (a chargeback).
    *
-   * The class of the email is `Thoth\WlPay\Dispute\Studio\ TODO WL-96921:
+   * The class of the email is `Thoth\WlPay\Dispute\Studio\ TODO wl-86945:
    * replace the text with the links when SAL is on every production, as in {@link RsMailSid::PAY_DISPUTE_FUNDS_FAIL}.
    *
    * @link https://wellnessliving.atlassian.net/browse/SAL-1343
@@ -1003,7 +1016,7 @@ abstract class RsMailSid
    * Sent to the group mailbox of Support when a client's bank takes back a payment and Stripe does not submit the
    * evidence itself, with the response deadline. The mail to the studio says that Support contests such a dispute.
    *
-   * The class of the email is `Thoth\WlPay\Dispute\Support\ TODO WL-96921:
+   * The class of the email is `Thoth\WlPay\Dispute\Support\ TODO wl-86945:
    * replace the text with the links when SAL is on every production, as in {@link RsMailSid::PAY_DISPUTE_FUNDS_FAIL}.
    *
    * @link https://wellnessliving.atlassian.net/browse/SAL-1343

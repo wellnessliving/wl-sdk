@@ -13,7 +13,7 @@ use WellnessLiving\Wl\StudioRepositoryServerTypeSid;
  *   called from other places.
  *
  * @method WlModelRequest delete() Deletes a branch from the database.  `BranchDelete` build calls at the end of the executing.
- * @method WlModelRequest post() Sets build that creates a branch and information about paths into which catalogs are cloned.  `BranchCreate` build calls at the start of the executing.
+ * @method WlModelRequest post() Sets build that creates a branch and information about paths into which catalogs are cloned.  `BranchCreate` build calls at the start of the executing.  The paths of the build are the paths of SVN; the items of `GitHub` of the branch, written by {@link \Studio\Task\Branch\BranchApi::post()}, are kept.
  * @method WlModelRequest put() Changes branch status as {@link \Studio\Task\Branch\BranchStatusSid::READY}.  `BranchCreate`> build calls at the end of the executing.
  */
 class BranchBuildModel extends WlModelAbstract

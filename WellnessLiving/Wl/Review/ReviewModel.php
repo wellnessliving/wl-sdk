@@ -18,6 +18,17 @@ use WellnessLiving\WlModelRequest;
 class ReviewModel extends WlModelAbstract
 {
   /**
+   * The staff members of the visit whom the review is about, as the client picked them.
+   *
+   * Empty if the client picked nobody: then the review is about every staff member of the visit. Each picked staff
+   * member must be a staff member of the visit. Ignored without `k_visit`, where only an empty list is accepted.
+   *
+   * @post post
+   * @var string[]
+   */
+  public $a_uid_staff = [];
+
+  /**
    * The rating given to the location (1 to 5 stars).
    *
    * This will be `null` if not set yet.

@@ -214,7 +214,7 @@ class StripeComPayInitModel extends WlModelAbstract
 
   /**
    * `true` if the server did not confirm the payment of a saved card, because the surcharge that it decided is above the
-   * surcharge that the form posted (SAL-1411).
+   * surcharge that the form posted .
    *
    * Nothing is charged then, and no payment can be continued: the payment is canceled. The amount and the surcharge of the
    * answer (`m_amount` and `m_surcharge`) are the total and the surcharge that the server decided. The form shows them to

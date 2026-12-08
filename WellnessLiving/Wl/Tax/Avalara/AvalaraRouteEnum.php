@@ -10,7 +10,7 @@ namespace WellnessLiving\Wl\Tax\Avalara;
  * state of the register that Finance changes, a foreign business is permanent, and an exempt business is a
  * decision somebody recorded. A single boolean would make all three unreadable in a report and in a log.
  *
- * Last used ID: 6.
+ * Last used ID: 7.
  *
  * @method static AvalaraRouteEnum classEid(string $s_class, ?string $s_prefix = null)
  * @method static AvalaraRouteEnum constantEid(string $s_constant)
@@ -31,6 +31,14 @@ class AvalaraRouteEnum
    * Evaluated first, as the ticket requires. The Canadian path is not touched by this feature.
    */
   const CANADA = 1;
+
+  /**
+   * No tax and no call: the charge is in a currency other than US dollars.
+   *
+   * Avalara is asked about dollars only, the request always says `USD`, so the amounts of another currency would be
+   * quoted and filed as dollars.
+   */
+  const CURRENCY = 7;
 
   /**
    * The switch is the way to stop the whole feature at once, so a charge made while it is off goes through with no

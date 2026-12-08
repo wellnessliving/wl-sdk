@@ -11,7 +11,7 @@ use WellnessLiving\Wl\WlSaleSid;
 /**
  * Displays information about store items.
  *
- * @method WlModelRequest get() Retrieves a list of all sale items.  Used to render the full client-facing store catalog for a business. Returns all purchasable items - promotions, products, events, and coupons - merged across the business's categories. The separate de-duplicated list and category list support both the flat and category-tabbed views.  In the paged mode, when `i_last` is set or `a_item` is not empty, the items are read from a list cached for 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the sidebar; or the items of `a_item` are looked up.
+ * @method WlModelRequest get() Retrieves a list of all sale items.  Used to render the full client-facing store catalog for a business. Returns all purchasable items - promotions, products, events, and coupons - merged across the business's categories. The separate de-duplicated list and category list support both the flat and category-tabbed views.  With `is_visitor` and without `uid`, the events are the ones a visitor who is not signed in gets.  In the paged mode, when `i_last` is set or `a_item` is not empty, the items are read from a list cached for 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the sidebar; or the items of `a_item` are looked up.
  */
 class ListModel extends WlModelAbstract
 {
@@ -466,6 +466,20 @@ class ListModel extends WlModelAbstract
    * @var bool
    */
   public $is_load_more = false;
+
+  /**
+   * Whether to return the events as the store shows them to a visitor who is not signed in.
+   *
+   * `true` to not check the events against the signed-in user: the card on file, the booking rules, the flag of
+   *   the location and the restrictions are checked as for a visitor. Used only when {@link ListModel::$uid} is
+   *   empty; a given {@link ListModel::$uid} is still used.
+   * `false` to check the events against {@link ListModel::$uid}, or against the signed-in user when
+   *   {@link ListModel::$uid} is empty.
+   *
+   * @get get
+   * @var bool
+   */
+  public $is_visitor = false;
 
   /**
    * The business key.

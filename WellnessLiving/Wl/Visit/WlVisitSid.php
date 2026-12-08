@@ -2,6 +2,8 @@
 
 namespace WellnessLiving\Wl\Visit;
 
+use WellnessLiving\Wl\Schedule\Page\PageListModel;
+
 /**
  * Possible states of the visit: book, attended, cancelled, etc.
  *
@@ -32,7 +34,8 @@ class WlVisitSid
    * the reservation stays on the schedule and on the client's Upcoming Schedule, the same way a
    * {@link WlVisitSid::PENALTY} visit does, and the time slot is open for a new booking. No late-cancel fee is
    * charged. A client-facing or an external (API, SDK, integration) output must show this status as
-   * {@link WlVisitSid::CANCEL}. 
+   * {@link WlVisitSid::CANCEL}. The one exception is {@link PageListModel}, which returns this status
+   * to a caller that asks for it by {@link PageListModel::$is_cancel_makeup}.
    *
    * @title Early Cancel (Make-up)
    */

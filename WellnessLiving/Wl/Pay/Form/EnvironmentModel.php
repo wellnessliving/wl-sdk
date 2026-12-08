@@ -598,12 +598,11 @@ class EnvironmentModel extends WlModelAbstract
   public $m_surcharge_ach = null;
 
   /**
-   * The disclosure that the payer sees at the checkout next to the surcharge line (SAL-1411).
+   * The disclosure that the payer sees at the checkout next to the surcharge line .
    *
    * It is set only for a business that has the card surcharge on and is under the rule of the surcharge of Stripe (the
    * country of the business and the switch of the feature decide). An empty string for any other business and any other
-   * processor: nothing is shown for them. The wording comes from WL-95032, which is not built, so for now it is a
-   * placeholder text. It is a plain text, the widget escapes it.
+   * processor: nothing is shown for them.  It is a plain text, the widget escapes it.
    *
    * @get result
    * @var string

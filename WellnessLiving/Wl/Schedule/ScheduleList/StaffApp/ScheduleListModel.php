@@ -132,6 +132,8 @@ class ScheduleListModel extends WlModelAbstract
    *   <dt>string[] `a_uid_staff`</dt>
    *   <dd>
    *     A list of staff members who will conduct the session.
+   * For an appointment of several staff members, every one of them: the main staff member first, then the
+   * others in their order.
    * 
    *   </dd>
    * 

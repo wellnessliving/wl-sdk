@@ -136,6 +136,26 @@ class Conflict78Model extends WlModelAbstract
   public $a_uid = [];
 
   /**
+   * The staff members who conduct the appointment together, in their order, the main one first.
+   *
+   * For an appointment type with several staff members on one appointment. Every staff member of the list is
+   * checked, and every one who is not free is a conflict of his own, which names him by `uid_staff` and
+   * `text_staff`, so one date may have several conflicts. A holiday and the assets do not depend on the staff
+   * member, and come once, in the conflict of the main staff member. If {@link Conflict78Model::$uid_staff} is given
+   * too, it must be the first of the list.
+   *
+   * Every staff member of the list must provide the appointment type, otherwise the request is refused with the
+   * error `staff-not-service`. A list of 2 or more staff members is refused with the error `staff-multiple-off`
+   * while the business cannot book several staff members on one appointment yet.
+   *
+   * Not for an asset booking. Empty to search for {@link Conflict78Model::$uid_staff} alone.
+   *
+   * @get get
+   * @var string[]
+   */
+  public $a_uid_staff_list = [];
+
+  /**
    * New weekdays for a weekly forward reschedule, constants of {@link ADateWeekSid}.
    * Empty to keep the current weekdays.
    *

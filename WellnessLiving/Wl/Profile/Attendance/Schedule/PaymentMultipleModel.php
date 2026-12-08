@@ -119,6 +119,14 @@ class PaymentMultipleModel extends WlModelAbstract
    *         </dl>
    *       </dd>
    * 
+   *       <dt>string[] `a_uid_staff_list`</dt>
+   *       <dd>
+   *         The staff members of the appointment, the main one first, for the tip rows of a shared appointment
+   * (WL-27036): one tip row for each. One element for an appointment of one staff member and while the feature
+   *
+   * 
+   *       </dd>
+   * 
    *       <dt>bool `has_unpaid_addon`</dt>
    *       <dd>`true` if appointment has unpaid add-ons, otherwise `false`.</dd>
    * 
@@ -190,6 +198,24 @@ class PaymentMultipleModel extends WlModelAbstract
    * <dl>
    *   <dt>string[] `a_shop_product_option`</dt>
    *   <dd>Selected for payment products options keys. </dd>
+   * 
+   *   <dt>array[] `a_tip_share`</dt>
+   *   <dd>
+   *     Shares of the tip of a shared appointment, one for each staff member of
+   * `a_uid_staff_list` of the service (Unpaid services, WL-27036). The tip is one item, and each staff
+   * member gets the share. No staff member gets two shares, and the shares sum to `m_tip`. Absent for a
+   * tip of one staff member, given by `uid_staff`. Each element:
+   *     <dl>
+   *       <dt>string `m_amount`</dt>
+   *       <dd>Amount of the share.</dd>
+   * 
+   *       <dt>string `uid_staff`</dt>
+   *       <dd>
+   *         User key of the staff member of the share: a staff member of the appointment or an active staff member
+   * of the business. 
+   *       </dd>
+   *     </dl>
+   *   </dd>
    * 
    *   <dt>string `k_visit`</dt>
    *   <dd>The visit key. </dd>

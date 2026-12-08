@@ -20,13 +20,17 @@ class BranchListModel extends WlModelAbstract
    *   <dd>
    *     Information about paths into which catalogs are cloned/copied.
    *    
+   *    The paths of SVN alone: the items of `GitHub` are left out, so a branch of `GitHub` alone has none.
    *   </dd>
    * 
    *   <dt>string `dtu_create`</dt>
    *   <dd>Date when branch was created.</dd>
    * 
-   *   <dt>string `k_deploy_instance`</dt>
-   *   <dd>Key of deployment instance. </dd>
+   *   <dt>string|null `k_deploy_instance`</dt>
+   *   <dd>
+   *     Key of deployment instance. 
+   * `null` for a branch of `GitHub` alone, which needs no deployment instance.
+   *   </dd>
    * 
    *   <dt>string `k_task`</dt>
    *   <dd>Task key. </dd>

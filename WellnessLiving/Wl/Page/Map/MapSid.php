@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Page\Map;
 /**
  * List of possible left navigation panels.
  *
- * Last used ID: 18.
+ * Last used ID: 19.
  */
 class MapSid
 {
@@ -68,6 +68,11 @@ class MapSid
    * Different report categories and reports.
    */
   const REPORT = 2;
+
+  /**
+   * Pages of Review Manager.
+   */
+  const REVIEW = 19;
 
   /**
    * List of pages to reward program.
