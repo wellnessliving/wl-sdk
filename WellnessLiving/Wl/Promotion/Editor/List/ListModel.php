@@ -31,7 +31,7 @@ class ListModel extends WlModelAbstract
    * The types of the Purchase Options that the toolbar can create, in the order of the old page: the session pass, the
    * membership, the package and the guest pass.
    *
-   * It does not depend on the filters of the request. The dialog of the creation (WL-97153) chooses the type and then the
+   * It does not depend on the filters of the request. The dialog of the creation  chooses the type and then the
    * service category, so every type has its categories; a type that has none is a link to its editor.
    *
    * <dl>
@@ -217,6 +217,12 @@ class ListModel extends WlModelAbstract
    *   <dt>bool `is_active`</dt>
    *   <dd>Whether the Purchase Option is active now: it is switched on and has not expired.</dd>
    * 
+   *   <dt>bool `is_expired`</dt>
+   *   <dd>
+   *     Whether the Purchase Option is switched on but has expired. It is not active, and it can not be made active
+   * here: its expiration date is changed in the editor.
+   *   </dd>
+   * 
    *   <dt>bool `is_introductory`</dt>
    *   <dd>Whether the Purchase Option is an introductory offer.</dd>
    * 
@@ -299,8 +305,9 @@ class ListModel extends WlModelAbstract
   /**
    * The keys of the store categories to show. `null` to show every store category.
    *
-   * Each item is the key of a store category of the business. The Purchase Options that are in no store category are
-   * added by {@link ListModel::$is_shop_category_none}.
+   * Each item is the key of a store category of the business. A key of a category that is not active, or that belongs to
+   * another business, is ignored. The Purchase Options that are in no store category are added by
+   * {@link ListModel::$is_shop_category_none}.
    *
    * @get get
    * @var array<string>|null

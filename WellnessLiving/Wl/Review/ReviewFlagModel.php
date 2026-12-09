@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * Flags a review or removes the flag of a review.
  *
- * A staff member flags a review to draw the attention of WellnessLiving to it. The flag is set by a staff member who
+ * A staff member flags a review to draw the attention of `WellnessLiving` to it. The flag is set by a staff member who
  * has the privilege to flag reviews and access to the location of the review.
  *
  * @method WlModelRequest post() Flags the review or removes its flag.  The current user must have the privilege to flag reviews and access to the location of the review.

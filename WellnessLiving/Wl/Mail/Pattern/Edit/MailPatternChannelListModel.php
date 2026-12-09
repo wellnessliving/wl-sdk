@@ -2,7 +2,6 @@
 
 namespace WellnessLiving\Wl\Mail\Pattern\Edit;
 
-use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\RsMailGroupSid;
@@ -23,8 +22,7 @@ class MailPatternChannelListModel extends WlModelAbstract
   /**
    * The notifications of the page.
    *
-   * One item for a notification type without variants. For a notification type with variants, one item for each
-   * variant of the business; one item for the system variant when the business has none.
+   * One item for each notification type of the page.
    *
    * Every element has the following keys: 
    *
@@ -37,15 +35,6 @@ class MailPatternChannelListModel extends WlModelAbstract
    * 
    *   <dt>bool `has_sms`</dt>
    *   <dd>Whether the notification type has the SMS channel.</dd>
-   * 
-   *   <dt>int `i_delay`</dt>
-   *   <dd>Delay of the variant, in the units of `id_duration_delay`. Only for a notification type with variants.</dd>
-   * 
-   *   <dt>int|null `id_duration_delay`</dt>
-   *   <dd>
-   *     Unit of the delay of the variant. One of {@link ADurationSid} constants. `null` for a variant without a
-   * delay. Only for a notification type with variants.
-   *   </dd>
    * 
    *   <dt>int `id_mail`</dt>
    *   <dd>The notification type. One of {@link RsMailSid} constants.</dd>
@@ -73,9 +62,8 @@ class MailPatternChannelListModel extends WlModelAbstract
    * 
    *   <dt>string `k_mail_pattern`</dt>
    *   <dd>
-   *     Key of the settings of the notification: of the business, or of the system variant that the business
-   * sends. Pass it to {@link MailPatternChannelModel} for a notification type with variants. Empty when the
-   * business has no settings of its own for a notification type without variants.
+   *     Key of the settings of the notification of the business. Empty when the business has no settings of its
+   * own for the notification.
    * 
    *   </dd>
    * 

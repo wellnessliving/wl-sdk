@@ -15,12 +15,13 @@ use WellnessLiving\Wl\WlProgramSid;
  *
  * @method WlModelRequest delete() Soft-deletes the specified promotion if it has no associated sales.  Validates staff privileges, refuses staff when the business prevents staff from removing Purchase Options, and checks that the promotion has not been sold before marking it as removed. Writes an entry to the Purchase Option edit log.
  * @method WlModelRequest get() Returns promotion by the specified business and promotion keys.  Returns full promotion details including access restrictions, image, pricing, duration, tags, locations, and guest pass settings if applicable. {@inheritdoc}
- * @method WlModelRequest post() Saves promotion data.  Accepts the full promotion configuration including title, description, access rules, duration, tags, and guest pass settings, then validates and persists the changes.
+ * @method WlModelRequest post() Saves promotion data.  Accepts the full promotion configuration including title, description, access rules, duration, tags, and guest pass settings, then validates and persists the changes. When an existing promotion is edited (`k_promotion` is set), a key of `a_promotion` that is not sent keeps the stored value, and the type of the promotion is the stored one.
  */
 class PromotionModel extends WlModelAbstract
 {
   /**
    * Promotion information.
+   * When an existing promotion is edited (`k_promotion` is set), a key that is not sent keeps the stored value.
    *
    * <dl>
    *   <dt>array `a_access`</dt>

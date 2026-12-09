@@ -99,6 +99,31 @@ class ElementModel extends WlModelAbstract
    *     </dl>
    *   </dd>
    * 
+   *   <dt>array[] `a_resource_type`</dt>
+   *   <dd>
+   *     The asset categories that the class needs. An empty array if the class needs none.
+   * Returned only to the staff of the business in `k_business`; absent for the other users.
+   * Each element has the next structure:
+   *     <dl>
+   *       <dt>bool `is_client`</dt>
+   *       <dd>
+   *         `true` if the client selects the asset when booking the class.
+   * `false` if the asset is selected automatically.
+   *       </dd>
+   * 
+   *       <dt>bool `is_share`</dt>
+   *       <dd>`true` if one asset is used for the whole session.
+   * `false` if one asset is used for each client.</dd>
+   * 
+   *       <dt>string `k_resource_type`</dt>
+   *       <dd>The asset category key.
+   * </dd>
+   * 
+   *       <dt>string `text_title`</dt>
+   *       <dd>The title of the asset category.</dd>
+   *     </dl>
+   *   </dd>
+   * 
    *   <dt>array<string, string> `a_login_type_restriction`</dt>
    *   <dd>
    *     Keys are client type keys. 

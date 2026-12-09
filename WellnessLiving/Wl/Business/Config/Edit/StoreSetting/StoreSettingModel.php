@@ -16,8 +16,8 @@ use WellnessLiving\Wl\WlPayMethodSid;
  * apply to, the selection of a location at checkout, the list of the discount codes at staff checkout and the purchases
  * as a guest. Also reads the list of the standard payment methods and the name of the currency of the business.
  *
- * @method WlModelRequest get() Returns the payment settings of the store of a business.  Returns the list of the standard payment methods with the accepted ones, the accepted card types, the settings of the tips with the preset tip percentages, the commissions of the staff members, the surcharges of credit card and ACH payments, the sales taxes with their locations, the kinds of items the taxes apply to, the selection of a location at checkout with the location selected by default, the list of the discount codes at staff checkout, the purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the fields of the client profile and of the staff members. A business that has not chosen its payment methods gets the default ones.
- * @method WlModelRequest post() Saves the payment settings of the store of a business.  Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The change is written to the log of the store settings. Returns the saved settings, as the GET request does.
+ * @method WlModelRequest get() Returns the payment settings of the store of a business.  Returns the list of the standard payment methods with the accepted ones, the accepted card types, the settings of the tips with the preset tip percentages, the commissions of the staff members, the surcharges of credit card and ACH payments, the sales taxes with their locations, the active locations of the business itself, the kinds of items the taxes apply to, the selection of a location at checkout with the location selected by default, the list of the discount codes at staff checkout, the purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the fields of the client profile and of the staff members. A business that has not chosen its payment methods gets the default ones.
+ * @method WlModelRequest post() Saves the payment settings of the store of a business.  Saves only the fields that are sent: a field that is not sent keeps the value of the row that is locked for the saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The change is written to the log of the store settings. Returns the saved settings, as the GET request does.
  */
 class StoreSettingModel extends WlModelAbstract
 {
@@ -25,7 +25,9 @@ class StoreSettingModel extends WlModelAbstract
    * The card types that the business accepts. Each is one of {@link ACardSystemSid} constants.
    *
    * In a POST request: the new list, which replaces the saved one. It may not be empty, and each card type must be
-   * one that a business may accept. `null` if it is not sent: the list is kept.
+   * one that a business may accept: {@link ACardSystemSid::VISA}, {@link ACardSystemSid::MASTERCARD},
+   * {@link ACardSystemSid::AMERICAN_EXPRESS} or {@link ACardSystemSid::DISCOVER}. `null` if it is not sent: the
+   * list is kept.
    *
    * In the result: the saved list.
    *
@@ -34,6 +36,28 @@ class StoreSettingModel extends WlModelAbstract
    * @var int[]|null
    */
   public $a_card_system = null;
+
+  /**
+   * The active locations of the business itself, in the order of the business. The locations of its franchisees are
+   * not in this list: a business may apply a tax only to its own locations, and the page offers these.
+   *
+   * Read only.
+   *
+   * Each element: 
+   *
+   * <dl>
+   *   <dt>string `k_location`</dt>
+   *   <dd>The key of the location.
+   * </dd>
+   * 
+   *   <dt>string `text_title`</dt>
+   *   <dd>The name of the location.</dd>
+   * </dl>
+   * @get result
+   * @post result
+   * @var array[]
+   */
+  public $a_location = [];
 
   /**
    * The standard payment methods that the business accepts. Each is one of {@link WlPayMethodSid} constants. The
@@ -131,9 +155,11 @@ class StoreSettingModel extends WlModelAbstract
    * The preset tip percentages that are offered at checkout, for example `15.00`.
    *
    * In a POST request: the new list, which replaces the saved one while preset tips are on
-   * ({@link StoreSettingModel::$is_tip_predefine}). Each percentage is a number above `0` and at most `1000000.00`,
-   * with at most 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the
-   * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept.
+   * ({@link StoreSettingModel::$is_tip_predefine}). Each percentage is a number from `0.01` to `100.00`, with at most
+   * 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the sent list is
+   * ignored. `null` if it is not sent: the list is kept. An empty list can not be
+   * sent by a form, so the list is cleared by turning the preset percentages off
+   * ({@link StoreSettingModel::$is_tip_predefine} `false`): that is the only way to clear it.
    *
    * In the result: the saved list.
    *
@@ -393,9 +419,9 @@ class StoreSettingModel extends WlModelAbstract
   /**
    * Whether the preset tip percentages ({@link StoreSettingModel::$a_tip_percent}) are offered at checkout.
    *
-   * In a POST request: the new value. When it is `false`, the list of the preset tip percentages is cleared. It is
-   * saved as `false` while tips are off ({@link StoreSettingModel::$is_tip}). `null` if it is not sent: the value is
-   * kept.
+   * In a POST request: the new value. When `false` is sent, the list of the preset tip percentages is cleared. It is
+   * saved as `false` while tips are off ({@link StoreSettingModel::$is_tip}), and the list is then kept. `null` if it
+   * is not sent: the value is kept.
    *
    * In the result: the saved value.
    *

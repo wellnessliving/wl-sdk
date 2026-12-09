@@ -17,6 +17,7 @@ use WellnessLiving\Wl\Classes\Tab\TabSid;
 use WellnessLiving\Wl\Mode\ModeSid;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
 use WellnessLiving\Wl\RsAppointmentEditConflictSid;
+use WellnessLiving\Wl\Visit\WlVisitSid;
 
 /**
  * Pays for an appointment or appointment Purchase Option for a client.
@@ -51,6 +52,12 @@ class FinishMultipleModel extends WlModelAbstract
    * 
    *   <dt>string `dt_date`</dt>
    *   <dd>The date and time of the visit of the appointment, in MySQL format in UTC.</dd>
+   * 
+   *   <dt>bool `is_wait`</dt>
+   *   <dd>
+   *     `true` if the visit of the client is on the wait list of the appointment ({@link WlVisitSid::WAIT}), `false`
+   * otherwise. Also `false` for a visit that is removed before the answer is made.
+   *   </dd>
    * 
    *   <dt>string `k_appointment`</dt>
    *   <dd>The appointment key. </dd>
@@ -310,6 +317,43 @@ class FinishMultipleModel extends WlModelAbstract
    * The errors in the entries are reported for `a_conflict`, as for the entries of `a_conflict` itself.
    * Use it for a long recurring series: every entry of `a_conflict` costs several POST variables, and the
    * number of the POST variables of one request is limited.
+   *       </dd>
+   * 
+   *       <dt>string `k_appointment_over`</dt>
+   *       <dd>
+   *         The answer "Book anyway" to a session that another client has already booked: the appointment of that
+   * session that the conflict check returned. 
+   * The client is booked as an active visit past the capacity of the session, even when the wait list of the
+   * appointment type is on. A client of the wait list who is offered a free spot and has not confirmed it yet
+   * keeps the offer. The staff member needs both the privilege to book unavailable staff members and the
+   * privilege to book over the capacity, otherwise the booking is refused with the error `over-access`.
+   * The booking is refused with the error `session-changed` when the appointment is no longer an appointment
+   * of the session with an active visit: it was cancelled or moved, or it has another staff member,
+   * appointment type, location or start time.
+   * Works only in the staff modes, for a new booking of one appointment: not with `a_repeat`, `k_resource`,
+   * `i_provider_parent`, a service bundle, a back-to-back booking or a reschedule (the top-level
+   * `k_appointment`), and not together with `k_appointment_wait`. Such a request is refused with the
+   * error `session-answer-unsupported`, and a request with both keys with the error `session-answer-double`.
+   * A value that is not a key is refused with the error `session-answer-invalid`.
+   * Omitted or empty if the staff member does not book the client past the capacity.
+   *       </dd>
+   * 
+   *       <dt>string `k_appointment_wait`</dt>
+   *       <dd>
+   *         The answer "Add to wait list" to a session that another client has already booked: the appointment of
+   * that session that the conflict check returned. 
+   * The client is added to the wait list of the session whatever the number of the booked clients is, even
+   * when the session still has a free spot. A client of the wait list who is offered a free spot and has not
+   * confirmed it yet keeps the offer. The booking is refused with the error:
+   * `session-changed` when the appointment is no longer an appointment of the session with an active visit;
+   * `wait-off` when the appointment type has no wait list;
+   * `wait-client` when the client is already on the wait list of the session;
+   * `wait-booked` when the client is already booked for the session;
+   * `wait-full` when the wait list of the session has reached its limit, the clients who are offered a free
+   * spot included.
+   * The client checks are skipped for a walk-in. Works in the same cases as `k_appointment_over`, with the
+   * same errors `session-answer-unsupported`, `session-answer-double` and `session-answer-invalid`.
+   * Omitted or empty if the staff member does not add the client to the wait list on purpose.
    *       </dd>
    * 
    *       <dt>string `k_login_prize`</dt>

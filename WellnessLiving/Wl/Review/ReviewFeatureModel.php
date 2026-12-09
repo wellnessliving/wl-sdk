@@ -8,7 +8,7 @@ use WellnessLiving\WlModelRequest;
 /**
  * Changes the status of a featured review.
  *
- * @method WlModelRequest post() Updates the featured status of the given review for the business.  If featuring the review, unfeatures the currently featured review of the business and marks the specified review as featured; if unfeaturing, clears the featured flag of the given review alone. Only a published review can be featured. The current user must have the privilege to manage client reviews and access to the location of the review.
+ * @method WlModelRequest post() Updates the featured status of the given review for the business.  If featuring the review, unfeatures the currently featured review of the business and marks the specified review as featured; if unfeaturing, clears the featured flag of the given review alone. Only a published review can be featured, besides the one that is featured already, for which nothing is written. The current user must have the privilege to manage client reviews and access to the location of the review.  A business has one featured review, not a location: a staff member who may manage the reviews of one location alone replaces the featured review of another location as well and gets its key in {@link \Wl\Review\ReviewFeatureApi::$k_review_replace}.
  */
 class ReviewFeatureModel extends WlModelAbstract
 {

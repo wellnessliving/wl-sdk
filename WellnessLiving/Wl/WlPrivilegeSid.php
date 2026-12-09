@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl;
 /**
  * Wellnessliving-wide privileges.
  *
- * Last Used ID: 260.
+ * Last Used ID: 262.
  */
 abstract class WlPrivilegeSid
 {
@@ -762,6 +762,20 @@ abstract class WlPrivilegeSid
    * Staff with this role will receive belt promotion notifications.
    */
   const NOTIFICATION_RANK_READY = 260;
+
+  /**
+   * Staff with this role will receive notifications that a recurring appointment series is about to end.
+   *
+   * @title Receive recurring appointment ending notification
+   */
+  const NOTIFICATION_RECURRING_ENDING = 262;
+
+  /**
+   * Staff with this role will receive notifications that some visits of a recurring appointment could not be booked.
+   *
+   * @title Receive recurring appointment not booked notification
+   */
+  const NOTIFICATION_RECURRING_NOT_BOOKED = 261;
 
   /**
    * Staff with this role will receive customer review notifications.

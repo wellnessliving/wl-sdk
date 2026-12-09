@@ -9,6 +9,7 @@ use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Appointment\WlAppointmentPaySid;
 use WellnessLiving\Wl\RsAppointmentRequestSid;
 use WellnessLiving\Wl\RsRepeatEndSid;
+use WellnessLiving\Wl\Schedule\Design\StaffNameSid;
 use WellnessLiving\Wl\Virtual\VirtualProviderSid;
 
 /**
@@ -44,7 +45,12 @@ class InfoModel extends WlModelAbstract
    *   <dd>Title of next appointment.</dd>
    * 
    *   <dt>string `text_staff_name`</dt>
-   *   <dd>Full staff name or empty if no staff assigned.</dd>
+   *   <dd>
+   *     Name of the staff member. For a request from the back office of the business, the full first and last name,
+   *   for example `Anne Smith`. Otherwise in the form that the business shows to clients (the setting of the
+   *   business, one of {@link StaffNameSid} constants).
+   * <p>Empty if no staff assigned.</p>
+   *   </dd>
    * </dl>
    * @get result
    * @var array
@@ -77,7 +83,12 @@ class InfoModel extends WlModelAbstract
    *   <dd>Title of previous appointment.</dd>
    * 
    *   <dt>string `text_staff_name`</dt>
-   *   <dd>Full staff name or empty if no staff assigned.</dd>
+   *   <dd>
+   *     Name of the staff member. For a request from the back office of the business, the full first and last name,
+   *   for example `Anne Smith`. Otherwise in the form that the business shows to clients (the setting of the
+   *   business, one of {@link StaffNameSid} constants).
+   * <p>Empty if no staff assigned.</p>
+   *   </dd>
    * </dl>
    * @get result
    * @var array

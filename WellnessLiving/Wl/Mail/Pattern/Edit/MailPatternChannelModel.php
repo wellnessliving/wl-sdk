@@ -123,15 +123,11 @@ class MailPatternChannelModel extends WlModelAbstract
   public $k_business = '';
 
   /**
-   * Key of the settings of the notification.
+   * Key of the settings of the notification of the business.
    *
-   * On the input: key of the variant of the notification, as {@link MailPatternChannelListModel} gives it. Required
-   * for a notification type with variants and not read for other types.
+   * Empty when the business has no settings of its own for the notification, because nothing was saved.
    *
-   * On the output: key of the settings of the notification of the business. Empty when the business has no
-   * settings of its own for the notification, because nothing was saved.
-   *
-   * @post post,result
+   * @post result
    * @var string
    */
   public $k_mail_pattern = '';

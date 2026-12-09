@@ -6,6 +6,7 @@ use WellnessLiving\Core\a\AGenderSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Login\LoginRoleSid;
+use WellnessLiving\Wl\Schedule\Design\StaffNameSid;
 
 /**
  * Retrieves information about staff members for the current service.
@@ -72,7 +73,13 @@ class ListModel extends WlModelAbstract
    *   <dd>Position of the staff member in the business.</dd>
    * 
    *   <dt>string `s_staff`</dt>
-   *   <dd>Name of the staff member.</dd>
+   *   <dd>
+   *     Name of the staff member, in the form that the business shows to clients (the setting of the business, one
+   *   of {@link StaffNameSid} constants).
+   * <p>When {@link ListModel::$id_role} is {@link LoginRoleSid::STAFF} and the current user has the access to the
+   *   back office of the business, the full first and last name of the staff member, for example
+   *   `Anne Smith`.</p>
+   *   </dd>
    * 
    *   <dt>string `uid`</dt>
    *   <dd>UID of the staff member. </dd>
@@ -130,6 +137,8 @@ class ListModel extends WlModelAbstract
   /**
    * User role by whom this api called.
    * For different roles different results might be generated.
+   * {@link LoginRoleSid::STAFF} also gives the full names of the staff in `s_staff` of {@link ListModel::$a_staff} to
+   * a user who has the access to the back office of the business.
    *
    * @get get
    * @var int

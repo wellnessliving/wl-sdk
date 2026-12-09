@@ -20,22 +20,38 @@ use WellnessLiving\WlModelRequest;
  * `text_address` and `text_title` are required.
  *
  * The page of the location is filled by the description, the contact person, the second line of the address, the flag
- * to show the phone, the listing in Explorer with the name of the page, and the links to the social networks. An
- * empty string sent in a text field of them clears it. Changing the second line of the address of an existing location
- * needs the privilege to manage the general information of locations too. The flag to show the phone needs the
- * privilege of `WellnessLiving` staff to edit locations, whatever its value. A location listed in Explorer needs the
- * name of its page. The links are taken only while the links to the social networks are on, and turning them off
+ * to show the phone, the contract, the listing in Explorer with the name of the page, and the links to the social
+ * networks. An empty string sent in a text field of them clears it. Changing the second line of the address of an
+ * existing location needs the privilege to manage the general information of locations too. A location listed in
+ * Explorer needs the name of its page. The links are taken only while the links to the social networks are on, and turning them off
  * clears all of them.
  *
  * A GET request returns every field that a POST request takes, in the same form. It takes the keys in
  * {@link LocationModel::$k_business_get} and {@link LocationModel::$k_location_get}, and returns them in
  * {@link LocationModel::$k_business} and {@link LocationModel::$k_location}, so its answer can be posted back as it is.
  *
- * @method WlModelRequest get() Returns the fields of a location that a POST request takes.  Takes the keys in {@link \Wl\Location\LocationApi::$k_business_get} and {@link \Wl\Location\LocationApi::$k_location_get}, and returns every field that a POST request takes, in the same form, so the answer can be posted back as it is: the keys in {@link \Wl\Location\LocationApi::$k_business} and {@link \Wl\Location\LocationApi::$k_location}, the stored values of the location, and an empty string for a text that the location does not have. The links to the social networks are empty strings while the links are off. {@link \Wl\Location\LocationApi::$is_phone} is `null` for a user without the privilege of `WellnessLiving` staff to edit locations, so that a POST request of the answer does not send it. The current user must have the access to edit the location.  A user without the privilege to manage the general information of locations must leave the city, the address, the mail address, the phone, the postal code, the title and the second line of the address out of the answer before posting it back.
- * @method WlModelRequest post() Creates new location or edits the existing location.  When {@link \Wl\Location\LocationApi::$k_location} is omitted, creates a new location requiring {@link \Wl\Location\LocationApi::$k_city},  {@link \Wl\Location\LocationApi::$text_address}, and {@link \Wl\Location\LocationApi::$text_title}. When {@link \Wl\Location\LocationApi::$k_location} is provided, updates only the supplied fields of the existing location.  Returns the key of the created or updated location. An empty string in {@link \Wl\Location\LocationApi::$text_email}, {@link \Wl\Location\LocationApi::$text_phone} or {@link \Wl\Location\LocationApi::$text_postal} removes the stored value of that field. Changing or clearing the city, address, mail address, phone, postal code or title of an existing location needs the privilege to manage the general information of locations.  An empty string in a field of the page of the location clears it: the description, the first name, the last name and the job title of the contact person, the second line of the address and the name of the page. Changing or clearing the second line of the address of an existing location needs the privilege to manage the general information of locations too. {@link \Wl\Location\LocationApi::$is_phone} needs the privilege of `WellnessLiving` staff to edit locations, whatever its value. A location listed in Explorer needs the name of its page: the error `alias-empty` otherwise. A sent name of the page wins over a sent title. The links to the social networks are taken only while {@link \Wl\Location\LocationApi::$is_social} is on: a link that is not empty gives the error `social-off` otherwise. {@link \Wl\Location\LocationApi::$is_social} sent as `false` clears all the links. A link that is sent replaces the stored one, and the other links are kept.  When {@link \Wl\Location\LocationApi::$k_timezone} of an existing location changes, the dates of its visits, appointments  and staff and resource busy times are converted to the new time zone, so that their local time stays the same.  This can take long for a big business. If the dates cannot be converted, the error `timezone-change-fail` is  returned and nothing is changed.
+ * @method WlModelRequest get() Returns the fields of a location that a POST request takes.  Takes the keys in {@link \Wl\Location\LocationApi::$k_business_get} and {@link \Wl\Location\LocationApi::$k_location_get}, and returns every field that a POST request takes, in the same form, so the answer can be posted back as it is: the keys in {@link \Wl\Location\LocationApi::$k_business} and {@link \Wl\Location\LocationApi::$k_location}, the stored values of the location, and an empty string for a text that the location does not have. The links to the social networks are empty strings while the links are off. The current user must have the access to edit the location.  A user without the privilege to manage the general information of locations must leave the city, the address, the mail address, the phone, the postal code, the title and the second line of the address out of the answer before posting it back.
+ * @method WlModelRequest post() Creates new location or edits the existing location.  When {@link \Wl\Location\LocationApi::$k_location} is omitted, creates a new location requiring {@link \Wl\Location\LocationApi::$k_city}, {@link \Wl\Location\LocationApi::$text_address}, and {@link \Wl\Location\LocationApi::$text_title}. When {@link \Wl\Location\LocationApi::$k_location} is provided, updates only the supplied fields of the existing location. Returns the key of the created or updated location. An empty string in {@link \Wl\Location\LocationApi::$text_email}, {@link \Wl\Location\LocationApi::$text_phone} or {@link \Wl\Location\LocationApi::$text_postal} removes the stored value of that field. Changing or clearing the city, address, mail address, phone, postal code or title of an existing location needs the privilege to manage the general information of locations.  An empty string in a field of the page of the location clears it: the description, the contract, the first name, the last name and the job title of the contact person, the second line of the address and the name of the page. Changing or clearing the second line of the address of an existing location needs the privilege to manage the general information of locations too. A location listed in Explorer needs the name of its page, also after a new title makes a new name of the page: the error `alias-empty` otherwise. A sent name of the page wins over a sent title. The links to the social networks are taken only while {@link \Wl\Location\LocationApi::$is_social} is on: a link that is not empty gives the error `social-off` otherwise. {@link \Wl\Location\LocationApi::$is_social} sent as `false` clears all the links. A link that is sent replaces the stored one, and the other links are kept.  When {@link \Wl\Location\LocationApi::$k_timezone} of an existing location changes, the dates of its visits, appointments and staff and resource busy times are converted to the new time zone, so that their local time stays the same. This can take long for a big business. If the dates cannot be converted, the error `timezone-change-fail` is returned and nothing is changed.
  */
 class LocationModel extends WlModelAbstract
 {
+  /**
+   * The contract of the location, in HTML.
+   *
+   * It is HTML because the page of the location edit takes it from an HTML editor and stores it compressed, and a
+   * GET request returns it in the same form as a POST request takes it.
+   *
+   * In a POST request: an empty string clears the contract. `null` if the field is not sent: an edit keeps the
+   * stored contract, and a new location gets none.
+   *
+   * In a GET result: the stored contract. An empty string if the location has none.
+   *
+   * @get result
+   * @post post
+   * @var string|null
+   */
+  public $html_contract = null;
+
   /**
    * The description of the location, in HTML.
    *
@@ -74,12 +90,10 @@ class LocationModel extends WlModelAbstract
   /**
    * `true` to show the phone number of the location on its page, `false` to hide it.
    *
-   * In a POST request: only a user with the privilege of `WellnessLiving` staff to edit locations may send it,
-   * whatever its value; for any other user a sent value is refused with the error `access`. `null` if the field is
-   * not sent: an edit keeps the stored value, and a new location does not show the phone number.
+   * In a POST request: `null` if the field is not sent: an edit keeps the stored value, and a new location does not
+   * show the phone number.
    *
-   * In a GET result: the stored value. `null` if the current user does not have that privilege, so that the answer
-   * posted back does not send it.
+   * In a GET result: the stored value.
    *
    * @get result
    * @post post
@@ -221,7 +235,7 @@ class LocationModel extends WlModelAbstract
   /**
    * The first name of the contact person of the location.
    *
-   * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an edit
+   * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null` if the field is not sent: an edit
    * keeps the stored value, and a new location gets none.
    *
    * In a GET result: the stored value. An empty string if the location has none.
@@ -250,7 +264,7 @@ class LocationModel extends WlModelAbstract
   /**
    * The job title of the contact person of the location.
    *
-   * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an edit
+   * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null` if the field is not sent: an edit
    * keeps the stored value, and a new location gets none.
    *
    * In a GET result: the stored value. An empty string if the location has none.
@@ -264,7 +278,7 @@ class LocationModel extends WlModelAbstract
   /**
    * The last name of the contact person of the location.
    *
-   * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an edit
+   * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null` if the field is not sent: an edit
    * keeps the stored value, and a new location gets none.
    *
    * In a GET result: the stored value. An empty string if the location has none.

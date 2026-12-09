@@ -23,6 +23,13 @@ class ListModel extends WlModelAbstract
    *  `true` means that resource will not be displayed, `false` otherwise.
    *   </dd>
    * 
+   *   <dt>int `i_quantity`</dt>
+   *   <dd>
+   *     The number of units of the asset.
+   * Returned only to the staff of the business in `k_business`, and only for the assets of that business:
+   * the assets of franchisees listed with `is_franchise` have no value.
+   *   </dd>
+   * 
    *   <dt>bool `is_active`</dt>
    *   <dd>Whether resource is active.</dd>
    * 

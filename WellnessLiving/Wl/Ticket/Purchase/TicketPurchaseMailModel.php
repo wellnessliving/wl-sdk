@@ -21,25 +21,35 @@ use WellnessLiving\Wl\RsMailSid;
  *   <dt>`access`</dt>
  *   <dd>The user is not authorized. For a guest: the session of the guest knows nothing of the purchase (it was made
  *     in another session, or more than an hour ago).</dd>
+ *
  *   <dt>`access-purchase`</dt>
  *   <dd>No access to the purchase, or it was made by an anonymous user. For a guest: the guest gave no email.</dd>
+ *
  *   <dt>`access-sales-report`</dt>
  *   <dd>The user acts as staff on the purchase (the user is neither the buyer nor a relative of the buyer who is not
  *     staff of the business) and has no access to the sales report of the business of the purchase.</dd>
+ *
  *   <dt>`mail-disable`</dt>
  *   <dd>The email pattern is turned off in the business.</dd>
+ *
  *   <dt>`mail-error`</dt>
  *   <dd>The email cannot be sent.</dd>
+ *
  *   <dt>`mail-guest`</dt>
  *   <dd>A guest sent `text_mail`: a guest can not choose the address.</dd>
+ *
  *   <dt>`mail-invalid`</dt>
  *   <dd>`text_mail` is not a valid email address.</dd>
+ *
  *   <dt>`mail-limit`</dt>
  *   <dd>The three emails of the purchase of a guest are sent already.</dd>
+ *
  *   <dt>`mail-unsubscribed`</dt>
  *   <dd>No address is given, and the buyer has turned the email off in the notification settings.</dd>
+ *
  *   <dt>`purchase-invalid`, `purchase-nx`</dt>
  *   <dd>The purchase key is not valid, or the purchase does not exist.</dd>
+ *
  *   <dt>`ticket-order-nx`</dt>
  *   <dd>The purchase is not a purchase of tickets.</dd>
  * </dl>
