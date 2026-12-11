@@ -50,7 +50,7 @@ class ReservationListModel extends WlModelAbstract
    *   <dd>Visit key. </dd>
    * 
    *   <dt>string|null `text_business`</dt>
-   *   <dd>Name of the business.</dd>
+   *   <dd>Name of the business. `null` if the business has no title.</dd>
    * 
    *   <dt>string|null `text_title`</dt>
    *   <dd>Title of the class or of the service. `null` if it is not known.</dd>

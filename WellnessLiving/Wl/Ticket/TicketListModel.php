@@ -131,7 +131,8 @@ class TicketListModel extends WlModelAbstract
    *   <dt>string `m_total`</dt>
    *   <dd>
    *     Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the currency
-   * {@link TicketListModel::$k_currency}. Decimal string.
+   * {@link TicketListModel::$k_currency}. The surcharge of the purchase is not included, see `m_surcharge`.
+   * Decimal string.
    *   </dd>
    * 
    *   <dt>string|null `text_contract_skip_staff`</dt>

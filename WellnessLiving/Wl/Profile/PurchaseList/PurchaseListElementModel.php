@@ -2,12 +2,15 @@
 
 namespace WellnessLiving\Wl\Profile\PurchaseList;
 
+use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Login\Promotion\Attendance\RestrictionCalculateSid;
 use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
 use WellnessLiving\Wl\WlActivationSid;
 use WellnessLiving\Wl\WlCommissionTypeSid;
 use WellnessLiving\Wl\WlDurationTypeSid;
+use WellnessLiving\Wl\WlPrivilegeSid;
 use WellnessLiving\Wl\WlProgramTypeSid;
 use WellnessLiving\Wl\WlSaleSid;
 
@@ -17,7 +20,7 @@ use WellnessLiving\Wl\WlSaleSid;
  * This endpoint may require different IDs to be specified for different types of purchases. The IDs required for a
  * specific item will be the same IDs returned from the {@link PurchaseListModel} endpoint.
  *
- * @method WlModelRequest get() Retrieves information about 1 purchase item.  Loads the full details of a single purchase item for display on the client profile, including  pricing, discounts, taxes, refunds, and current status. The item can be identified by  purchase item key, redemption code, or login promotion key.
+ * @method WlModelRequest get() Retrieves information about 1 purchase item.  Loads the full details of a single purchase item for display on the client profile, including pricing, discounts, taxes, refunds, and current status. The item can be identified by purchase item key, redemption code, or login promotion key.
  */
 class PurchaseListElementModel extends WlModelAbstract
 {
@@ -93,6 +96,93 @@ class PurchaseListElementModel extends WlModelAbstract
    * @var array[]
    */
   public $a_restrict;
+
+  /**
+   * The detailed calculation log of the visit limits of the purchase option: the same numbers as the "Detailed
+   * calculation log" of the passes and memberships of the client profile. The log is computed as of today's date in
+   * the time zone of the purchase option. There is one element for every visit limit of the purchase option, and
+   * every element has the following keys: 
+   *
+   * This is an empty array if the item is not a purchase option, if the purchase option has no visit limit, or if
+   * the current user is not a staff member of {@link PurchaseListElementModel::$k_business} with the privilege to view
+   * the purchases of the clients ({@link WlPrivilegeSid::PURCHASE_VIEW}) and access to the profile of the client there.
+   * So it is empty as well if {@link PurchaseListElementModel::$k_business} is not given or is not the business of the
+   * purchase.
+   *
+   * <dl>
+   *   <dt>array[] `a_list`</dt>
+   *   <dd>
+   *     The periods of the visit limit. Every element has the following keys:
+   *     <dl>
+   *       <dt>string `dl_end`</dt>
+   *       <dd>The last day of the period, a local date in MySQL format, for example `2026-12-31`.</dd>
+   * 
+   *       <dt>string `dl_start`</dt>
+   *       <dd>The first day of the period, a local date in MySQL format, for example `2026-12-01`.</dd>
+   * 
+   *       <dt>int `i_add`</dt>
+   *       <dd>The number of visits added for the period according to the number of its active days.</dd>
+   * 
+   *       <dt>int `i_day_active`</dt>
+   *       <dd>The number of active days of the period: the days of the period that are not on hold.</dd>
+   * 
+   *       <dt>int `i_day_total`</dt>
+   *       <dd>The total number of days of the period.</dd>
+   * 
+   *       <dt>int `i_rollup`</dt>
+   *       <dd>The number of visits of the period that can be rolled over to the next period.</dd>
+   * 
+   *       <dt>int `i_rollup_total`</dt>
+   *       <dd>The accumulated number of rolled-over visits at the start of the period.</dd>
+   * 
+   *       <dt>int `i_use`</dt>
+   *       <dd>The number of visits used in the period.</dd>
+   * 
+   *       <dt>bool `is_hold`</dt>
+   *       <dd>`true` if the period has days on hold: `i_day_total` is greater than `i_day_active`. `false` otherwise.</dd>
+   * 
+   *       <dt>bool `is_today`</dt>
+   *       <dd>`true` if today's date is within the period. `false` otherwise.</dd>
+   *     </dl>
+   *   </dd>
+   * 
+   *   <dt>int `i_limit`</dt>
+   *   <dd>The number of visits that the client can use in a period.</dd>
+   * 
+   *   <dt>int `i_period`</dt>
+   *   <dd>The length of a period in the units of `id_duration`: "every n" units.</dd>
+   * 
+   *   <dt>int `id_calculate`</dt>
+   *   <dd>
+   *     How the periods are calculated: by the calendar, or by the payment cycles of the membership.
+   * One of {@link RestrictionCalculateSid} constants.
+   *   </dd>
+   * 
+   *   <dt>int `id_duration`</dt>
+   *   <dd>The unit of a period. One of {@link ADurationSid} constants.</dd>
+   * 
+   *   <dt>bool `is_reconcile_visit`</dt>
+   *   <dd>`true` if unpaid visits are paid off when the visit limit resets. `false` otherwise.</dd>
+   * 
+   *   <dt>bool `is_roll_over_expire`</dt>
+   *   <dd>`true` if rolled-over visits expire. `false` otherwise.</dd>
+   * 
+   *   <dt>bool `is_roll_over_hold`</dt>
+   *   <dd>`true` if the client can use rolled-over visits during a hold. `false` otherwise.</dd>
+   * 
+   *   <dt>bool `is_visit_conversion`</dt>
+   *   <dd>`true` if the visits can be used after the purchase option expires. `false` otherwise.</dd>
+   * 
+   *   <dt>string `text_calculate`</dt>
+   *   <dd>The title of `id_calculate`.</dd>
+   * 
+   *   <dt>string `text_duration`</dt>
+   *   <dd>The title of `id_duration`.</dd>
+   * </dl>
+   * @get result
+   * @var array[]
+   */
+  public $a_restrict_log = [];
 
   /**
    * The list of taxes paid for the purchased item. Every element has the following fields:
@@ -227,6 +317,20 @@ class PurchaseListElementModel extends WlModelAbstract
    * @var string
    */
   public $dt_redeem;
+
+  /**
+   * The date and time of the last edit of the edited copy of the purchase option, in UTC in MySQL format, for example
+   * `2026-12-09 20:28:07`.
+   *
+   * `null` if the purchase option is not an edited copy ({@link PurchaseListElementModel::$is_edited} is not `true`),
+   * or if the time of the edit is not known. Also `null` if the item is not a purchase option, or if the current user
+   * is not a staff member of {@link PurchaseListElementModel::$k_business} with the privilege
+   * {@link WlPrivilegeSid::PURCHASE_VIEW} (see {@link PurchaseListElementModel::$is_edited}).
+   *
+   * @get result
+   * @var string|null
+   */
+  public $dtu_edit = null;
 
   /**
    * The percentage value of the discount for the client type. This will be empty if a discount wasn't applied.
@@ -483,6 +587,24 @@ class PurchaseListElementModel extends WlModelAbstract
   public $is_convert;
 
   /**
+   * `true` if the purchase option of the client is an edited copy: its settings were changed for this client alone,
+   * and {@link PurchaseListElementModel::$k_promotion_base} is the purchase option of the business it was copied from.
+   * `false` if the client holds the purchase option of the business as it is, also after an edited copy was reset to
+   * it.
+   *
+   * `null` if the item is not a purchase option (a pass, a membership, a package or a purchase option inside a
+   * package), if {@link PurchaseListElementModel::$k_business} is not given or is not the business of the purchase, or
+   * if the current user is not a staff member of that business with the privilege {@link WlPrivilegeSid::PURCHASE_VIEW}
+   * and access to the profile of the client there. In these cases {@link PurchaseListElementModel::$dtu_edit},
+   * {@link PurchaseListElementModel::$k_promotion}, {@link PurchaseListElementModel::$k_promotion_base} and
+   * {@link PurchaseListElementModel::$uid_edit} are `null` too.
+   *
+   * @get result
+   * @var bool|null
+   */
+  public $is_edited = null;
+
+  /**
    * `true` if the purchase item is an event; `false` otherwise.
    *
    * @get result
@@ -577,6 +699,12 @@ class PurchaseListElementModel extends WlModelAbstract
    * The business key. Used with {@link PurchaseListElementModel::$k_session_pass} variable and
    * also with gift card components.
    *
+   * The fields of the edited copy of the purchase option ({@link PurchaseListElementModel::$is_edited} and the fields
+   * it names) are given only when this is the business of the purchase.
+   *
+   * It is also required to get {@link PurchaseListElementModel::$a_restrict_log}: the log is given only if this is the
+   * business of the purchase.
+   *
    * @get get
    * @var string|null
    */
@@ -650,6 +778,33 @@ class PurchaseListElementModel extends WlModelAbstract
    * @var string
    */
   public $k_login_promotion_result;
+
+  /**
+   * The key of the purchase option that the client holds in this purchase. If the purchase option was edited for
+   * this client alone, this is the key of the edited copy.
+   *
+   * `null` if the item is not a purchase option, or if the current user is not a staff member of
+   * {@link PurchaseListElementModel::$k_business} with the privilege {@link WlPrivilegeSid::PURCHASE_VIEW}
+   * (see {@link PurchaseListElementModel::$is_edited}).
+   *
+   * @get result
+   * @var string|null
+   */
+  public $k_promotion = null;
+
+  /**
+   * The key of the purchase option of the business that the edited copy
+   * {@link PurchaseListElementModel::$k_promotion} was made from.
+   *
+   * `null` if the purchase option is not an edited copy ({@link PurchaseListElementModel::$is_edited} is not `true`).
+   * Also `null` if the item is not a purchase option, or if the current user is not a staff member of
+   * {@link PurchaseListElementModel::$k_business} with the privilege {@link WlPrivilegeSid::PURCHASE_VIEW}
+   * (see {@link PurchaseListElementModel::$is_edited}).
+   *
+   * @get result
+   * @var string|null
+   */
+  public $k_promotion_base = null;
 
   /**
    * The key of the purchased item. This should be specified only for ordinary purchases
@@ -888,6 +1043,19 @@ class PurchaseListElementModel extends WlModelAbstract
    * @var string|null
    */
   public $text_promotion_payer = null;
+
+  /**
+   * The key of the user who made the last edit of the edited copy of the purchase option.
+   *
+   * `null` if the purchase option is not an edited copy ({@link PurchaseListElementModel::$is_edited} is not `true`),
+   * or if the user of the edit is not known. Also `null` if the item is not a purchase option, or if the current user
+   * is not a staff member of {@link PurchaseListElementModel::$k_business} with the privilege
+   * {@link WlPrivilegeSid::PURCHASE_VIEW} (see {@link PurchaseListElementModel::$is_edited}).
+   *
+   * @get result
+   * @var string|null
+   */
+  public $uid_edit = null;
 
   /**
    * The key of the user who paid for this purchase.

@@ -19,7 +19,7 @@ use WellnessLiving\Wl\RsPayActorSid;
  * ({@link PaymentIntentUpdateModel::$s_payment_method}, SAL-1411).
  * To use for other cases, please consider extending code of this API.
  *
- * @method WlModelRequest post() Updates a `Stripe` Payment Intent.  Adjusts the amount and surcharge of the Payment Intent created for the Stripe Payment Element  form when the cart contents change, keeping the underlying payment transaction in sync.
+ * @method WlModelRequest post() Updates a `Stripe` Payment Intent.  Adjusts the amount and surcharge of the Payment Intent created for the Stripe Payment Element form when the cart contents change, keeping the underlying payment transaction in sync.
  */
 class PaymentIntentUpdateModel extends WlModelAbstract
 {

@@ -162,31 +162,13 @@ class ListModel extends WlModelAbstract
    *   <dd>
    *     With the column {@link ListColumnEnum::LOCATION}. The titles of the locations where the Purchase Option is
    * sold, in alphabetical order. Empty if it is sold in every location. A package is sold where its components
-   * are.
+   * and the product options in it are.
    *   </dd>
    * 
    *   <dt>string[] `a_shop_category`</dt>
    *   <dd>
    *     With the column {@link ListColumnEnum::SHOP_CATEGORY}. The titles of the store categories of the Purchase
    * Option, in alphabetical order. Empty if it is in none.
-   *   </dd>
-   * 
-   *   <dt>string|null `dl_terminate`</dt>
-   *   <dd>
-   *     With the column {@link ListColumnEnum::STATUS}. The date when the Purchase Option is planned to be switched
-   * off. `null` if none is planned.
-   *   </dd>
-   * 
-   *   <dt>string|null `dtl_publish`</dt>
-   *   <dd>
-   *     With the column {@link ListColumnEnum::PUBLISH}. The date and time when the Purchase Option is published,
-   * local to the business. `null` if it is published at once.
-   *   </dd>
-   * 
-   *   <dt>string|null `dtl_unpublish`</dt>
-   *   <dd>
-   *     With the column {@link ListColumnEnum::UNPUBLISH}. The date and time when the Purchase Option is
-   * unpublished, local to the business. `null` if it is published until it is removed.
    *   </dd>
    * 
    *   <dt>int `i_client`</dt>
@@ -282,11 +264,29 @@ class ListModel extends WlModelAbstract
    *   <dt>string `text_program_type`</dt>
    *   <dd>The title of the type of the Purchase Option.</dd>
    * 
+   *   <dt>string `text_publish`</dt>
+   *   <dd>
+   *     With the column {@link ListColumnEnum::PUBLISH}. The date when the Purchase Option is published, in the
+   * format of the business. Empty if it is published at once.
+   *   </dd>
+   * 
    *   <dt>string `text_service_category`</dt>
    *   <dd>The titles of the service categories of the Purchase Option, those of its components for a package.</dd>
    * 
+   *   <dt>string `text_terminate`</dt>
+   *   <dd>
+   *     With the column {@link ListColumnEnum::STATUS}. The date when the Purchase Option is planned to be switched
+   * off, in the format of the business. Empty if none is planned.
+   *   </dd>
+   * 
    *   <dt>string `text_title`</dt>
    *   <dd>The title of the Purchase Option in the language of the business.</dd>
+   * 
+   *   <dt>string `text_unpublish`</dt>
+   *   <dd>
+   *     With the column {@link ListColumnEnum::UNPUBLISH}. The date when the Purchase Option is unpublished, in the
+   * format of the business. Empty if it is published until it is removed.
+   *   </dd>
    * 
    *   <dt>string `text_visit`</dt>
    *   <dd>The visits that the Purchase Option includes, with the attending restriction, or the word for no limit.</dd>
@@ -305,9 +305,9 @@ class ListModel extends WlModelAbstract
   /**
    * The keys of the store categories to show. `null` to show every store category.
    *
-   * Each item is the key of a store category of the business. A key of a category that is not active, or that belongs to
-   * another business, is ignored. The Purchase Options that are in no store category are added by
-   * {@link ListModel::$is_shop_category_none}.
+   * Each item is the key of a store category of the business. A key of a category that is not active is ignored, a key
+   * of a category of another business is refused with the error `category-business-invalid`. The Purchase Options that
+   * are in no store category are added by {@link ListModel::$is_shop_category_none}.
    *
    * @get get
    * @var array<string>|null
@@ -371,6 +371,15 @@ class ListModel extends WlModelAbstract
    * @var bool
    */
   public $is_sort_desc = false;
+
+  /**
+   * Whether the user may change the status of the Purchase Options (Make active, Make inactive): the privilege of the
+   * admin of WellnessLiving, and the setting of the business that may not let its staff do it. The page hides the
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_status_edit = false;
 
   /**
    * The key of the business whose Purchase Options are listed.

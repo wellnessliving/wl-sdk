@@ -37,7 +37,7 @@ use WellnessLiving\Wl\Business\Account\Subscription\Zoom\ZoomSubscriptionSid;
 /**
  * Entry point to retrieve information about business subscription.
  *
- * @method WlModelRequest get() Gets information about subscription.  Used in the backend settings UI to read the current state of a business subscription (e.g., Achieve or another product). Returns whether the subscription is active, the current plan tier, and the business locale. Requires backend access to the business.
+ * @method WlModelRequest get() Gets information about subscription.  Used in the backend settings UI to read the current state of a business subscription (e.g., Achieve or another product). Returns whether the subscription is active, the current plan tier, the date since which the current plan is active, and the business locale. Requires backend access to the business.
  */
 class SubscriptionInfoModel extends WlModelAbstract
 {
@@ -48,6 +48,16 @@ class SubscriptionInfoModel extends WlModelAbstract
    * @var int
    */
   public $cid_subscription = 0;
+
+  /**
+   * Date since which the currently active plan of the subscription is active.
+   *
+   * A local date of the business in MySQL format (`Y-m-d`). `null` if the subscription is not active.
+   *
+   * @get result
+   * @var string|null
+   */
+  public $dl_activate = null;
 
   /**
    * Locale ID of the business which subscription information is requested for.

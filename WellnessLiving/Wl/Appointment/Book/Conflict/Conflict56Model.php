@@ -7,12 +7,13 @@ use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
 use WellnessLiving\Wl\Appointment\Book\Finish\FinishModel;
+use WellnessLiving\Wl\Appointment\Book\Finish\FinishMultipleModel;
 use WellnessLiving\Wl\Appointment\Edit\EditRangeSid;
 
 /**
  * Appointment booking conflicts data for multiple users.
  *
- * @method WlModelRequest get() Gets booking conflicts.  Validates the requested date, duration, location, staff member, and either the selected  asset or service, then checks for scheduling conflicts (staff working hours, holidays,  asset availability) and, for services with an age restriction, for client age conflicts.  The result is written to {@link \Wl\Appointment\Book\Conflict\Conflict56Api::$a_conflict}.
+ * @method WlModelRequest get() Gets booking conflicts.  Validates the requested date, duration, location, staff member, and either the selected asset or service, then checks for scheduling conflicts (staff working hours, holidays, asset availability) and, for services with an age restriction, for client age conflicts. The result is written to {@link \Wl\Appointment\Book\Conflict\Conflict56Api::$a_conflict}.
  */
 class Conflict56Model extends WlModelAbstract
 {
@@ -22,6 +23,62 @@ class Conflict56Model extends WlModelAbstract
    * <dl>
    *   <dt>string[] `a_resource`</dt>
    *   <dd>Titles of assets that cause the conflict. Not empty only if the conflict is caused by assets.</dd>
+   * 
+   *   <dt>array `a_session`</dt>
+   *   <dd>
+   *     The appointment session that makes the staff member busy: an appointment of the same service, staff
+   * member, location and start time that other clients already hold, and that has no room for the clients of
+   * the request. Given only for a conflict of the staff member of a service booking, and only to a user who
+   * may book appointments for other clients in the business. Absent for every other conflict and for the other
+   * users. 
+   *     <dl>
+   *       <dt>array[] `a_client`</dt>
+   *       <dd>
+   *         The clients who hold the session, one for each booked, attended or pending visit, in the order of the
+   *   visits:
+   *         <dl>
+   *           <dt>string `text_name`</dt>
+   *           <dd>Full name of the client, or the word "Walk-in" for a walk-in.</dd>
+   * 
+   *           <dt>string|null `uid`</dt>
+   *           <dd>Key of the client. `null` for a walk-in.
+   * </dd>
+   *         </dl>
+   *       </dd>
+   * 
+   *       <dt>string[] `a_uid_wait`</dt>
+   *       <dd>
+   *         The clients of the request who are already on the wait list of the session, in the order of the request.
+   *   
+   *       </dd>
+   * 
+   *       <dt>int `i_wait`</dt>
+   *       <dd>Number of the clients on the wait list of the session, including the clients awaiting
+   *   confirmation.</dd>
+   * 
+   *       <dt>int `i_wait_confirm`</dt>
+   *       <dd>Number of the clients on the wait list of the session who are awaiting confirmation, and only
+   *   them.</dd>
+   * 
+   *       <dt>bool `is_wait_enabled`</dt>
+   *       <dd>
+   *         `true` if the wait list of the service is on, so clients may be added to the wait list of the session;
+   *   `false` otherwise. 
+   *       </dd>
+   * 
+   *       <dt>bool `is_wait_full`</dt>
+   *       <dd>
+   *         `true` if no client may join the session, also not by the wait list: the wait list is full, or the wait
+   *   lists are off and the session is full. `false` otherwise.
+   *       </dd>
+   * 
+   *       <dt>string `k_appointment`</dt>
+   *       <dd>
+   *         Key of the appointment of the session, the lowest key among its appointments with a booked, attended
+   *   or pending visit. 
+   *       </dd>
+   *     </dl>
+   *   </dd>
    * 
    *   <dt>string `dt_date_global`</dt>
    *   <dd>Date and time of the conflict in UTC, in MySQL format.</dd>
@@ -205,6 +262,22 @@ class Conflict56Model extends WlModelAbstract
    * @var string
    */
   public $k_appointment = '0';
+
+  /**
+   * A session of a recurring series to extend. Empty for a booking that does not extend a series.
+   *
+   * Given, the request checks the new sessions of the series as {@link FinishMultipleModel::$a_book_data} books them
+   * (key `k_appointment_extend` of a provider): `dt_date` is the first new session, `a_repeat` has only the new end
+   * of the series (`id_end` with `i_occurrence`, the new total of the sessions, or with `dl_end`, the new last day),
+   * and the pattern, the staff member and the time of the sessions are the ones of the series. The conflicts are
+   * the ones of the new sessions alone. Requires exactly one client, who is the client of the series, a staff
+   * member with access to the back office, no `k_appointment` and no `id_edit_range` other than
+   * {@link EditRangeSid::ONCE}.
+   *
+   * @get get
+   * @var string
+   */
+  public $k_appointment_extend = '0';
 
   /**
    * Location to show available appointment booking schedule.

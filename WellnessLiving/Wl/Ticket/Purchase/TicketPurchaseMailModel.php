@@ -30,7 +30,8 @@ use WellnessLiving\Wl\RsMailSid;
  *     staff of the business) and has no access to the sales report of the business of the purchase.</dd>
  *
  *   <dt>`mail-disable`</dt>
- *   <dd>The email pattern is turned off in the business.</dd>
+ *   <dd>The email pattern that is sent is turned off for every instance of an event of the order: the custom pattern of
+ *     the instance, if it has one, or the pattern of the business otherwise.</dd>
  *
  *   <dt>`mail-error`</dt>
  *   <dd>The email cannot be sent.</dd>

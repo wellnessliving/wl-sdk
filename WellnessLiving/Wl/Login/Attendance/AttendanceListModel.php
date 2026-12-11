@@ -330,6 +330,19 @@ class AttendanceListModel extends WlModelAbstract
    *   <dt>string `dt_register`</dt>
    *   <dd>The date the client checked in for the visit, in UTC.</dd>
    * 
+   *   <dt>string `dtu_wait_confirm`</dt>
+   *   <dd>
+   *     The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent
+   * for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait
+   * list and a session that becomes full clear it.
+   *   </dd>
+   * 
+   *   <dt>string `dtu_wait_promote`</dt>
+   *   <dd>
+   *     The date and time in UTC when the visit moved from the wait list to the active list, for example
+   * `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
+   *   </dd>
+   * 
    *   <dt>string `html_age`</dt>
    *   <dd>The client age.</dd>
    * 
@@ -443,6 +456,12 @@ class AttendanceListModel extends WlModelAbstract
    * 
    *   <dt>bool `is_wait_confirm`</dt>
    *   <dd>This will be `true` if the visit is awaiting confirmation.</dd>
+   * 
+   *   <dt>bool `is_wait_confirm_expire`</dt>
+   *   <dd>
+   *     `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false`
+   * otherwise.
+   *   </dd>
    * 
    *   <dt>bool `is_wait_priority`</dt>
    *   <dd>This will be `true` if the visit has priority on the wait list.</dd>
@@ -901,6 +920,19 @@ class AttendanceListModel extends WlModelAbstract
    *   <dt>string `dt_register`</dt>
    *   <dd>The date the client checked in for the visit, in UTC.</dd>
    * 
+   *   <dt>string `dtu_wait_confirm`</dt>
+   *   <dd>
+   *     The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent
+   * for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait
+   * list and a session that becomes full clear it.
+   *   </dd>
+   * 
+   *   <dt>string `dtu_wait_promote`</dt>
+   *   <dd>
+   *     The date and time in UTC when the visit moved from the wait list to the active list, for example
+   * `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
+   *   </dd>
+   * 
    *   <dt>string `html_age`</dt>
    *   <dd>The client age.</dd>
    * 
@@ -1014,6 +1046,12 @@ class AttendanceListModel extends WlModelAbstract
    * 
    *   <dt>bool `is_wait_confirm`</dt>
    *   <dd>This will be `true` if the visit is awaiting confirmation.</dd>
+   * 
+   *   <dt>bool `is_wait_confirm_expire`</dt>
+   *   <dd>
+   *     `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false`
+   * otherwise.
+   *   </dd>
    * 
    *   <dt>bool `is_wait_priority`</dt>
    *   <dd>This will be `true` if the visit has priority on the wait list.</dd>
@@ -1472,6 +1510,19 @@ class AttendanceListModel extends WlModelAbstract
    *   <dt>string `dt_register`</dt>
    *   <dd>The date the client checked in for the visit, in UTC.</dd>
    * 
+   *   <dt>string `dtu_wait_confirm`</dt>
+   *   <dd>
+   *     The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent
+   * for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait
+   * list and a session that becomes full clear it.
+   *   </dd>
+   * 
+   *   <dt>string `dtu_wait_promote`</dt>
+   *   <dd>
+   *     The date and time in UTC when the visit moved from the wait list to the active list, for example
+   * `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
+   *   </dd>
+   * 
    *   <dt>string `html_age`</dt>
    *   <dd>The client age.</dd>
    * 
@@ -1585,6 +1636,12 @@ class AttendanceListModel extends WlModelAbstract
    * 
    *   <dt>bool `is_wait_confirm`</dt>
    *   <dd>This will be `true` if the visit is awaiting confirmation.</dd>
+   * 
+   *   <dt>bool `is_wait_confirm_expire`</dt>
+   *   <dd>
+   *     `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false`
+   * otherwise.
+   *   </dd>
    * 
    *   <dt>bool `is_wait_priority`</dt>
    *   <dd>This will be `true` if the visit has priority on the wait list.</dd>

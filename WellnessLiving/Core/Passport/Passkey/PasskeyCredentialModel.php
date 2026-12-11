@@ -54,6 +54,25 @@ class PasskeyCredentialModel extends WlModelAbstract
    *   <dd>
    *
    *   </dd>
+   * 
+   *   <dt>string `text_provider`</dt>
+   *   <dd>
+   *     Name of the provider of the authenticator (for example the password manager) in the current language, or an
+   *  empty string if the provider is not known, which includes the passkeys registered before the provider was
+   *  recorded. Unlike `text_device` it is not changed by the user.
+   *   </dd>
+   * 
+   *   <dt>string `url_icon_dark`</dt>
+   *   <dd>
+   *     URL of the icon of the provider for a dark theme, or an empty string if the provider is not known or has no
+   *  such icon.
+   *   </dd>
+   * 
+   *   <dt>string `url_icon_light`</dt>
+   *   <dd>
+   *     URL of the icon of the provider for a light theme, or an empty string if the provider is not known or has no
+   *  such icon.
+   *   </dd>
    * </dl>
    * @get result
    * @var array[]

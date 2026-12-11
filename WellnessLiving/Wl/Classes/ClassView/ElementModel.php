@@ -52,6 +52,22 @@ class ElementModel extends WlModelAbstract
    *       <dt>string `dl_start`</dt>
    *       <dd>The start date of the schedule in location's time zone.</dd>
    * 
+   *       <dt>string|null `dtl_publish`</dt>
+   *       <dd>
+   *         The date and time from which clients see the schedule, in the local time of the location, in the MySQL
+   * format (for example, `2026-05-25 09:00:00`).
+   * `null` if the schedule has no publish date.
+   * Returned only to staff members with backend access to the business, absent for other users.
+   *       </dd>
+   * 
+   *       <dt>string|null `dtl_unpublish`</dt>
+   *       <dd>
+   *         The date and time from which clients no longer see the schedule, in the local time of the location, in
+   * the MySQL format (for example, `2026-05-25 09:00:00`).
+   * `null` if the schedule has no unpublish date.
+   * Returned only to staff members with backend access to the business, absent for other users.
+   *       </dd>
+   * 
    *       <dt>int `i_day`</dt>
    *       <dd>
    *         The day of the week, where the class schedule exists, starting with 1 for Monday and ending with 7 for Sunday.
@@ -62,6 +78,14 @@ class ElementModel extends WlModelAbstract
    * 
    *       <dt>bool `is_cancel`</dt>
    *       <dd>Defines whether the schedule canceled or not.</dd>
+   * 
+   *       <dt>bool `is_published`</dt>
+   *       <dd>
+   *         `true` if clients see the schedule now by its publish and unpublish dates, `false` otherwise.
+   * The cancellation and the end date of the schedule are not taken into account here: see `is_cancel` and
+   * `dl_end`.
+   * Returned only to staff members with backend access to the business, absent for other users.
+   *       </dd>
    * 
    *       <dt>string `k_location`</dt>
    *       <dd>The location key of the schedule.</dd>

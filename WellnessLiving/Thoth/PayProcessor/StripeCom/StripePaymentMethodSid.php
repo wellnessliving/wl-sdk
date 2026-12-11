@@ -31,6 +31,16 @@ class StripePaymentMethodSid
   const CARD_PRESENT = 2;
 
   /**
+   * An Interac card of Canada at a terminal: {@link StripePaymentMethodSid::CARD_PRESENT} for the cards of Interac.
+   *
+   * WL asks for it at a terminal in the currency CAD ({@link StripeComPayInitModel},
+   * {@link StripePaymentMethodTypeSid::INTERAC_PRESENT}); without it every charge of such a payment was refused by
+   *
+   * @link https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-interac_present
+   */
+  const INTERAC_PRESENT = 6;
+
+  /**
    * Payment to connected account.
    */
   const STRIPE_ACCOUNT = 5;

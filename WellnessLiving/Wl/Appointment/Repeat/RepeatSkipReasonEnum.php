@@ -5,9 +5,11 @@ namespace WellnessLiving\Wl\Appointment\Repeat;
 /**
  * The reason why a date of an endless recurring series was not booked by the monthly task.
  *
- * The
- * three reasons of the second group are kept for support only and are never shown: a closed day, a removed client and
- * a date whose time has passed.
+ * Two
+ * of them, {@link RepeatSkipReasonEnum::SERVICE_DELETED} and {@link RepeatSkipReasonEnum::STAFF_REMOVED}, are not the
+ * The three reasons of
+ * the second group are kept for support only and are never shown: a closed day, a removed client and a date whose time
+ * has passed.
  *
  * @method static RepeatSkipReasonEnum idEid(int $id)
  */
@@ -64,9 +66,19 @@ class RepeatSkipReasonEnum
   const OTHER = 12;
 
   /**
+   * A series stopped booking: its service was deleted. It is the reason of a series, not of a date.
+   */
+  const SERVICE_DELETED = 16;
+
+  /**
    * The session is full.
    */
   const SESSION_FULL = 10;
+
+  /**
+   * A series stopped booking: its staff member was removed. It is the reason of a series, not of a date.
+   */
+  const STAFF_REMOVED = 17;
 
   /**
    * The required staff member can not be assigned.

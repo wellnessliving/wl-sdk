@@ -143,6 +143,26 @@ class PromotionModel extends WlModelAbstract
    *   <dt>string `dl_terminate`</dt>
    *   <dd>Date when promotion should be terminated. `null` if there is no terminate date.</dd>
    * 
+   *   <dt>string|null `dtl_publish`</dt>
+   *   <dd>
+   *     The local date and time from which clients can buy the Purchase Option online.
+   * `null` if the Purchase Option is published at once.
+   * The value has no time zone: the store reads it in the time zone of the location of the sale (of the only
+   * location of the business when no location is selected), or of the business when there is no location.
+   * Present only for a user with access to the backend of the business. Not saved by the POST method.
+   * 
+   *   </dd>
+   * 
+   *   <dt>string|null `dtl_unpublish`</dt>
+   *   <dd>
+   *     The local date and time from which clients can no longer buy the Purchase Option online.
+   * `null` if the Purchase Option stays published until it is removed.
+   * The value has no time zone: the store reads it in the time zone of the location of the sale (of the only
+   * location of the business when no location is selected), or of the business when there is no location.
+   * Present only for a user with access to the backend of the business. Not saved by the POST method.
+   * 
+   *   </dd>
+   * 
    *   <dt>string `f_revenue_single`</dt>
    *   <dd>Approximate revenue per session value. </dd>
    * 

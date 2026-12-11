@@ -12,7 +12,7 @@ use WellnessLiving\Wl\WlPayMethodSid;
 /**
  * Creates not captured Payment Intent, returns its status and secret key to use on frontend.
  *
- * @method WlModelRequest post() Initializes a `Stripe` payment.  Starts a payment transaction and creates a not-captured Payment Intent at `stripe.com`, returning  its status and client secret to continue the payment flow on the frontend.
+ * @method WlModelRequest post() Initializes a `Stripe` payment.  Starts a payment transaction and creates a not-captured Payment Intent at `stripe.com`, returning its status and client secret to continue the payment flow on the frontend.
  */
 class StripeComPayInitModel extends WlModelAbstract
 {

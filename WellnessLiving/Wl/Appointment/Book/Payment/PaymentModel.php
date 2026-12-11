@@ -22,8 +22,8 @@ use WellnessLiving\Wl\WlProgramTypeSid;
  *
  * @deprecated Use {@link PaymentPostModel} instead.
  *
- * @method WlModelRequest get() Calculates pricing information for an appointment booking, including taxes, discounts, surcharges, and totals.  Returns the full breakdown of amounts owed for the booking, including available Purchase Options,  applicable discount codes, surcharge amounts, and the final total. Intended to be called before  submitting payment so the client side can display a pricing summary to the user.
- * @method WlModelRequest post() Allows to pay an appointment or appointment purchase option for the client.  Accepts payment method and booking data, charges the client for the appointment or the selected  Purchase Option, and records the transaction. Requires the client to be authenticated and the  booking data to include a valid service or asset key.
+ * @method WlModelRequest get() Calculates pricing information for an appointment booking, including taxes, discounts, surcharges, and totals.  Returns the full breakdown of amounts owed for the booking, including available Purchase Options, applicable discount codes, surcharge amounts, and the final total. Intended to be called before submitting payment so the client side can display a pricing summary to the user.
+ * @method WlModelRequest post() Allows to pay an appointment or appointment purchase option for the client.  Accepts payment method and booking data, charges the client for the appointment or the selected Purchase Option, and records the transaction. Requires the client to be authenticated and the booking data to include a valid service or asset key.
  */
 class PaymentModel extends WlModelAbstract
 {
@@ -423,7 +423,7 @@ class PaymentModel extends WlModelAbstract
 
   /**
    * Variable price. Is set only during booking an appointment with variable type of the price
-   *   {@link ServicePriceSid::VARIES} from spa backend {@link ModeSid::SPA_BACKEND}.
+   * {@link ServicePriceSid::VARIES} from spa backend {@link ModeSid::SPA_BACKEND}.
    *
    * @get get
    * @var string

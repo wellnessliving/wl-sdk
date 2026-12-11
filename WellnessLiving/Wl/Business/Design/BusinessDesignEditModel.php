@@ -26,8 +26,9 @@ class BusinessDesignEditModel extends WlModelAbstract
    * Website domains of the business, for example `example.com`.
    *
    * Each domain becomes an allowed origin over `http` and over `https` of the React applications, for example
-   * `https://example.com`. A domain that is removed from the list stays an allowed origin. A leading `*.` is removed
-   * from a domain, and a domain that comes twice is saved once. An empty list removes all the domains.
+   * `https://example.com`. A domain that is removed from the list stays an allowed origin. A leading `*.` is kept
+   * (`*.example.com` covers all the subdomains), and a domain that comes twice is saved once. An empty list removes
+   * all the domains.
    *
    * `null` in a request keeps the value that the business has. The result always has a value.
    *

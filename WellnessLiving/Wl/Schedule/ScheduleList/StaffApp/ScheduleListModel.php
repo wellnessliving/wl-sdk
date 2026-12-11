@@ -3,8 +3,11 @@
 namespace WellnessLiving\Wl\Schedule\ScheduleList\StaffApp;
 
 use WellnessLiving\Core\Quiz\ResponseStatusSid;
+use WellnessLiving\Core\a\ADateWeekSid;
+use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\RsRepeatEndSid;
 use WellnessLiving\Wl\Schedule\Design\OptionSid;
 use WellnessLiving\Wl\Visit\WlVisitSid;
 use WellnessLiving\Wl\WlServiceSid;
@@ -283,6 +286,69 @@ class ScheduleListModel extends WlModelAbstract
    *     This is the key of the appointment type, while `k_appointment` is the specific instance.
    * 
    * For other cases, this will be `0`.
+   *   </dd>
+   * 
+   *   <dt>array `o_series`</dt>
+   *   <dd>
+   *     The series of a recurring appointment. Present only when `is_repeat` is `true`:
+   *     <dl>
+   *       <dt>int[] `a_week`</dt>
+   *       <dd>
+   *         The days of the week, sorted, one of {@link ADateWeekSid} each.
+   * For a weekly series, the days of the series.
+   * For a monthly series by the day of the week, the day of the week of the first session.
+   * Empty for the others.
+   *       </dd>
+   * 
+   *       <dt>string `dl_booked_end`</dt>
+   *       <dd>
+   *         The local date of the last session of the series that is booked and not cancelled.
+   * A session of a denied request is not counted. Empty if there is no such session.
+   *       </dd>
+   * 
+   *       <dt>string `dl_end`</dt>
+   *       <dd>
+   *         The local date when the series ends.
+   * For a series with an end date, this date.
+   * For a series of a number of sessions, the date of the last of these sessions.
+   * Empty for an ongoing series, and when the date can not be found.
+   *       </dd>
+   * 
+   *       <dt>int `i_day_month`</dt>
+   *       <dd>The day of the month of a monthly series by the date. `0` for the others.</dd>
+   * 
+   *       <dt>int `i_period`</dt>
+   *       <dd>How many `id_period` units are between two repeats.</dd>
+   * 
+   *       <dt>int `i_week_month`</dt>
+   *       <dd>
+   *         The number of the week in the month of a monthly series by the day of the week:
+   * from `1` to `4`, or `-1` for the last week. `0` for the others.
+   *       </dd>
+   * 
+   *       <dt>int `id_end`</dt>
+   *       <dd>How the series ends. One of {@link RsRepeatEndSid}.</dd>
+   * 
+   *       <dt>int `id_period`</dt>
+   *       <dd>The unit of the repeat. One of {@link ADurationSid}: day, week, month or year.</dd>
+   * 
+   *       <dt>bool `is_month`</dt>
+   *       <dd>`true` for a monthly series by the date, `false` otherwise.</dd>
+   * 
+   *       <dt>bool `is_partial`</dt>
+   *       <dd>
+   *         `true` if the series is not booked to its end: it is stopped, nothing is booked,
+   * an ongoing series is booked less than 30 days ahead, a series of a number of sessions is booked
+   * before `dl_end`, or a series with an end date is booked before its last planned session.
+   * `false` otherwise.
+   *       </dd>
+   * 
+   *       <dt>bool `is_stopped`</dt>
+   *       <dd>
+   *         `true` if an ongoing series that is not cancelled can not be continued: its appointment type is
+   * deleted, or its staff member is removed. `false` otherwise.
+   *       </dd>
+   *     </dl>
    *   </dd>
    * 
    *   <dt>string `s_title`</dt>

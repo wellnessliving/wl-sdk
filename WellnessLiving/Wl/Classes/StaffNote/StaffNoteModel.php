@@ -39,8 +39,7 @@ class StaffNoteModel extends WlModelAbstract
    *
    * On POST it is the note to save, as the editor produced it. On return it is the clean saved note.
    *
-   * A longer HTML is refused before the sanitizer reads it, because the limit of the text, 600 characters, is checked
-   * only after the cleaning. 16383 characters of 4 bytes of UTF-8 each fill the `blob` column of the note.
+   * A note of more than 600 visible characters is refused.
    *
    * @delete result
    * @get result

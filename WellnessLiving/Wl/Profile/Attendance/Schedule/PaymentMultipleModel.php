@@ -9,10 +9,10 @@ use WellnessLiving\Wl\Visit\Pay\PayChangeModel;
 
 /**
  * Manages multiple payments for unpaid appointments on the same calendar date, or for a specific
- *  list of appointments.
+ * list of appointments.
  *
- * @method WlModelRequest get() Loads unpaid appointments data for the multiple payment panel.  Loads unpaid appointments together with their addons, applicable purchase options, and  purchase options already owned by the client. Appointments are loaded either for a client  and their relatives on a specific day, or for an explicit list of appointments specified in  {@link \Wl\Profile\Attendance\Schedule\PaymentMultipleApi::$a_appointment}.
- * @method WlModelRequest post() Applies existing purchase options for appointments pay and generates a link for payment in the store.  Applies purchase options and session passes already owned by the client to the selected  visits. Redirects to the store cart or checkout page so the client can complete payment for  any remaining unpaid addons or newly purchased purchase options.
+ * @method WlModelRequest get() Loads unpaid appointments data for the multiple payment panel.  Loads unpaid appointments together with their addons, applicable purchase options, and purchase options already owned by the client. Appointments are loaded either for a client and their relatives on a specific day, or for an explicit list of appointments specified in {@link \Wl\Profile\Attendance\Schedule\PaymentMultipleApi::$a_appointment}.
+ * @method WlModelRequest post() Applies existing purchase options for appointments pay and generates a link for payment in the store.  Applies purchase options and session passes already owned by the client to the selected visits. Redirects to the store cart or checkout page so the client can complete payment for any remaining unpaid addons or newly purchased purchase options.
  */
 class PaymentMultipleModel extends WlModelAbstract
 {
@@ -20,8 +20,8 @@ class PaymentMultipleModel extends WlModelAbstract
    * List of appointment keys for which to load unpaid data.
    *
    * When specified, appointments are looked up directly by these keys, instead of by all unpaid
-   *  appointments booked for {@link PaymentMultipleModel::$uid} on the day specified in
-   *  {@link PaymentMultipleModel::$dtl_date}.
+   * appointments booked for {@link PaymentMultipleModel::$uid} on the day specified in
+   * {@link PaymentMultipleModel::$dtl_date}.
    *
    * @get get
    * @var string[]
@@ -170,14 +170,8 @@ class PaymentMultipleModel extends WlModelAbstract
   /**
    * List of available staff members for tips.
    *
-   * <dl>
-   *   <dt>string `k_staff`</dt>
-   *   <dd>Staff key. </dd>
-   * 
-   *   <dt>string `text_name`</dt>
-   *   <dd>Name of the staff.</dd>
-   * </dl>
-   * 
+   * Each element: 
+   *
    * <dl>
    *   <dt>string `text_name`</dt>
    *   <dd>Staff full name.</dd>
@@ -272,9 +266,9 @@ class PaymentMultipleModel extends WlModelAbstract
 
   /**
    * When set to `true` it's mean that need load full information about unpaid visits:
-   *  * List of available/existing POs.
-   *  * List of unpaid addons.
-   *  When set to `false` loaded only general information about visits on passed day.
+   * * List of available/existing POs.
+   * * List of unpaid addons.
+   * When set to `false` loaded only general information about visits on passed day.
    *
    * @get get
    * @var bool
@@ -328,7 +322,7 @@ class PaymentMultipleModel extends WlModelAbstract
    * The user's key.
    *
    * Can be empty when the payment is for one or more walk-in visits, in which case
-   *    {@link PaymentMultipleModel::$a_appointment} must be passed instead.
+   * {@link PaymentMultipleModel::$a_appointment} must be passed instead.
    *
    * @get get
    * @post get

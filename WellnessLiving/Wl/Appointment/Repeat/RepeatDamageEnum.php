@@ -49,7 +49,7 @@ class RepeatDamageEnum
   const STAFF_REMOVED = 6;
 
   /**
-   * The business books six months ahead, and this series is booked less than 30 days ahead.
+   * The booking horizon of the business is longer than two months, and this series is booked less than 30 days ahead.
    */
   const UNDER_30_DAYS = 5;
 }

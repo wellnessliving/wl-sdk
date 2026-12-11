@@ -5,7 +5,7 @@ namespace WellnessLiving\Wl\Marketing\Automation\Recipient;
 /**
  * List of recipient exclude reasons.
  *
- * Last used ID: 22.
+ * Last used ID: 25.
  */
 class RecipientExcludeReasonSid
 {
@@ -104,6 +104,21 @@ class RecipientExcludeReasonSid
    * Excluded as a result of trigger data validation.
    */
   const TRIGGER_NOT_VALID = 17;
+
+  /**
+   * Excluded by the UTM campaign of the first-touch record (audience filter).
+   */
+  const UTM_CAMPAIGN = 23;
+
+  /**
+   * Excluded by the UTM medium of the first-touch record (audience filter).
+   */
+  const UTM_MEDIUM = 25;
+
+  /**
+   * Excluded by the UTM source of the first-touch record (audience filter).
+   */
+  const UTM_SOURCE = 24;
 
   /**
    * Excluded after attending a visit (exit criteria).

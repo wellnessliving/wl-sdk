@@ -336,7 +336,7 @@ class StaffElementModel extends WlModelAbstract
 
   /**
    * Whether password set is disabled. `true` - if the email is associated to a client profile which has a password set,
-   *   `false` - otherwise.
+   * `false` - otherwise.
    *
    * @post post
    * @var bool

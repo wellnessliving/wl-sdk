@@ -49,8 +49,10 @@ class DataModel extends \WellnessLiving\Custom\Wl\Report\DataModel
    *     <li>{@link WlReportSid::LOGIN_LIST_ALL} - All Clients Report (Clients tab) Batch Report</li>
    *     <li>{@link WlReportSid::PAY_TRANSACTION_BATCH} - Batch Report</li>
    *     <li>{@link WlReportSid::PAY_TRANSACTION_CASH} - Cash Closeout Report</li>
+   *     <li>{@link WlReportSid::PAY_TRANSACTION_LIST} - Transactions Report, payments with their payment method</li>
    *     <li>{@link WlReportSid::PURCHASE_ITEM_LIST_USER} - Sales per Client Report</li>
    *     <li>{@link WlReportSid::PURCHASE_ITEM_ACCRUAL_CASH} - All Sales Report</li>
+   *     <li>{@link WlReportSid::PURCHASE_ITEM_LIST_PRODUCT} - All Sales Report (amounts of each sale line)</li>
    *     <li>{@link WlReportSid::LOG} - Edit Log (staff activity log)</li>
    * </ul>
    *

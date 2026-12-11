@@ -15,7 +15,7 @@ use WellnessLiving\Wl\Virtual\VirtualProviderSid;
 /**
  * Appointment information.
  *
- * @method WlModelRequest get() Gets information about appointment.  Returns detailed information about the specified appointment, including service details, staff member,  date and time in the location's timezone, booking status, client information, and any associated  assets or add-ons. Access is validated against the current user's permissions.
+ * @method WlModelRequest get() Gets information about appointment.  Returns detailed information about the specified appointment, including service details, staff member, date and time in the location's timezone, booking status, client information, and any associated assets or add-ons. Access is validated against the current user's permissions.
  */
 class InfoModel extends WlModelAbstract
 {
@@ -293,6 +293,28 @@ class InfoModel extends WlModelAbstract
   public $dt_date_local;
 
   /**
+   * Date and time when the booking was made, in UTC, in MySQL format.
+   *
+   * Returned only to staff with the privilege to view the appointment.
+   * `null` for every other user, or when the date of the booking is not known.
+   *
+   * @get result
+   * @var string|null
+   */
+  public $dtu_book = null;
+
+  /**
+   * The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-03-06 09:00:00`.
+   *
+   * An empty string if the appointment is not cancelled (also if it is marked as a no-show and was not cancelled),
+   * and if the current user has no staff access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @var string
+   */
+  public $dtu_cancel = '';
+
+  /**
    * Background color of the appointment on the schedule (RGB).
    *
    * Uses the service color, or the asset color for a booking with no service.
@@ -351,8 +373,10 @@ class InfoModel extends WlModelAbstract
    * Whether a user marked the appointment as cancelled or as a no-show.
    *
    * `true` if a user marked it: a staff member, or a user who is not an active staff member of the business (then
-   * `text_cancel_name` is `Admin`). `false` if no user marked it, and the automatic attendance tracking did. The
-   * schedule shows the first case as "Marked as ... by ..." and the second one as "Marked as ... via ...".
+   * `text_cancel_name` is `Admin`). `false` if no user marked it: the automatic attendance tracking did, or the
+   * system removed a request of the appointment that was neither approved nor denied (then `text_cancel_name` says
+   * that the request was not paid or approved in time). The schedule shows the first case as "Marked as ... by ..."
+   * and the second one as "Marked as ... via ...".
    *
    * Also `false` if the appointment is not marked as cancelled (early or late) or as a no-show, and if the current
    * user has no staff access to the appointment (a client who reads their own appointment).
@@ -459,10 +483,26 @@ class InfoModel extends WlModelAbstract
   public $k_staff = null;
 
   /**
+   * Who made the booking, as plain text, the same as the class roster shows it.
+   *
+   * The full name of the staff member, the client or the relative who booked, or a label such as `AI`, `GymPass`,
+   * `System` or `Admin`. The labels are translated into the language of the user.
+   *
+   * Returned only to staff with the privilege to view the appointment.
+   * `null` for every other user.
+   *
+   * @get result
+   * @var string|null
+   */
+  public $text_book_by = null;
+
+  /**
    * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
    *
    * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff member
-   * of the business. `automatic attendance tracking` if no user marked it (see `is_cancel_staff`).
+   * of the business. If no user marked it (see `is_cancel_staff`): `automatic removal of a request that was not paid
+   * or approved in time` if the system removed a request of the appointment that was neither approved nor denied,
+   * and `automatic attendance tracking` otherwise.
    *
    * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
    * current user has no staff access to the appointment (a client who reads their own appointment).
@@ -511,6 +551,17 @@ class InfoModel extends WlModelAbstract
    * @var string
    */
   public $uid_appointment;
+
+  /**
+   * User who made the booking.
+   *
+   * Returned only to staff with the privilege to view the appointment.
+   * `null` for every other user, or when the booking has no author (a booking of the system or an import).
+   *
+   * @get result
+   * @var string|null
+   */
+  public $uid_book = null;
 
   /**
    * Staff member who conducts this appointment.

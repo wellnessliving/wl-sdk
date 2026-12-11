@@ -23,6 +23,9 @@ class ClassList68Model extends WlModelAbstract
    * Each key is a date string in `YYYY-MM-DD` format (local date in the business time zone).
    * Each value is an empty array reserved for future use.
    *
+   * {@link ClassList68Model::$hide_past} does not change this list: the days of the sessions that have ended stay
+   * listed.
+   *
    * @post result
    * @var array<string,array>
    */
@@ -98,6 +101,9 @@ class ClassList68Model extends WlModelAbstract
    * - {@link ClassList68Model::$a_event};
    * - {@link ClassList68Model::$show_class};
    * - {@link ClassList68Model::$show_event}.
+   *
+   * If {@link ClassList68Model::$hide_past} is `true`, the sessions that have ended are not counted, and a class or an
+   * event that has no other sessions is not listed, whatever the selection of the classes and the events is.
    *
    * <dl>
    *   <dt>string `text_type`</dt>
@@ -369,6 +375,9 @@ class ClassList68Model extends WlModelAbstract
    * these events is used, or today if none of them has a start date.
    * Otherwise, it is required.
    *
+   * If {@link ClassList68Model::$show_cancel} is `true`, the dates of an event are the dates of all its sessions that
+   * are not removed, the canceled ones included. Otherwise, they are the dates of its sessions that are not canceled.
+   *
    * @post post
    * @var string
    */
@@ -379,11 +388,27 @@ class ClassList68Model extends WlModelAbstract
    *
    * If left empty and {@link ClassList68Model::$a_event} is not empty, the day after the latest end date of these
    * events is used.
+   * If {@link ClassList68Model::$show_cancel} is `true`, the dates of an event are the dates of all its sessions that
+   * are not removed, the canceled ones included. Otherwise, they are the dates of its sessions that are not canceled.
    *
    * @post post
    * @var string
    */
   public $dt_end = '';
+
+  /**
+   * If `true`, the sessions that have ended are not returned in {@link ClassList68Model::$a_session} and are not
+   * counted in {@link ClassList68Model::$a_quick}, while {@link ClassList68Model::$a_calendar} still lists their days.
+   * A session has ended when its end, the start `dt_date` in UTC plus `i_duration` minutes, is before the current
+   * time. A session that has started and has not ended yet is returned.
+   * This holds for the canceled sessions of {@link ClassList68Model::$show_cancel} as well.
+   *
+   * If `false`, the sessions that have ended are returned and counted as all the other sessions.
+   *
+   * @post post
+   * @var bool
+   */
+  public $hide_past = false;
 
   /**
    * ID of tab. One of {@link TabSid} constants.

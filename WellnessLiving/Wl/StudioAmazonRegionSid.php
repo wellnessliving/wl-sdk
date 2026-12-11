@@ -8,9 +8,24 @@ namespace WellnessLiving\Wl;
 class StudioAmazonRegionSid
 {
   /**
+   * Tokyo, Japan.
+   */
+  const AP_NORTHEAST_1 = 9;
+
+  /**
    * Sydney, Australia.
    */
   const AP_SOUTHEAST_2 = 6;
+
+  /**
+   * Canada (Central).
+   */
+  const CA_CENTRAL_1 = 7;
+
+  /**
+   * Frankfurt, Germany.
+   */
+  const EU_CENTRAL_1 = 8;
 
   /**
    * Ireland.

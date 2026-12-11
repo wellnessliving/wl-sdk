@@ -7,6 +7,7 @@ use WellnessLiving\Core\a\ADurationSid;
 use WellnessLiving\Core\a\AGenderSid;
 use WellnessLiving\WlModelAbstract;
 use WellnessLiving\WlModelRequest;
+use WellnessLiving\Wl\Appointment\Book\Conflict\Conflict56Model;
 use WellnessLiving\Wl\Appointment\Book\Payment\PaymentModel;
 use WellnessLiving\Wl\Appointment\Book\Payment\PaymentMultipleModel;
 use WellnessLiving\Wl\Appointment\Book\Payment\PaymentPostModel;
@@ -22,7 +23,7 @@ use WellnessLiving\Wl\Visit\WlVisitSid;
 /**
  * Pays for an appointment or appointment Purchase Option for a client.
  *
- * @method WlModelRequest post() Completes the appointment booking for one or more providers, optionally creating a new client.  Accepts booking details for one or more providers in {@link \Wl\Appointment\Book\Finish\FinishMultipleApi::$a_book_data},  processes payment using the selected Purchase Option, creates appointment records, and sends  booking confirmation notifications. A new client account can be created by supplying user  details in {@link \Wl\Appointment\Book\Finish\FinishMultipleApi::$a_user} when no UID is provided.
+ * @method WlModelRequest post() Completes the appointment booking for one or more providers, optionally creating a new client.  Accepts booking details for one or more providers in {@link \Wl\Appointment\Book\Finish\FinishMultipleApi::$a_book_data}, processes payment using the selected Purchase Option, creates appointment records, and sends booking confirmation notifications. A new client account can be created by supplying user details in {@link \Wl\Appointment\Book\Finish\FinishMultipleApi::$a_user} when no UID is provided.
  */
 class FinishMultipleModel extends WlModelAbstract
 {
@@ -319,6 +320,32 @@ class FinishMultipleModel extends WlModelAbstract
    * number of the POST variables of one request is limited.
    *       </dd>
    * 
+   *       <dt>string `k_appointment_extend`</dt>
+   *       <dd>
+   *         The extend of a recurring series: a session of the series, whose end is moved to later. 
+   * The new sessions join the same series. `dt_date` is the first new session, in the time zone of the
+   * location, and `a_repeat` has only the new end: `id_end` with `i_occurrence`, the new total of the sessions
+   * of the series, for a series of a number of sessions (at most 255), or with `dl_end`, the new last day,
+   * for a series of a date. Only the end is sent: the day, the time and the staff member of the new sessions
+   * are the ones of the series, and `i_period`, `id_period`, `a_week` and `is_month`, if sent, must be the
+   * ones of the series. The series must end by a number of sessions or by a date, and must not be cancelled.
+   * Payment, Pay with and notifications are the ones of any recurring booking. A series of 25 new sessions
+   * or more is finished by a task, as a new series is.
+   * Works only in the staff modes, for a new booking of one client who is the client of the series, with
+   * exactly one provider: not together with the top-level `k_appointment` or `id_edit_range`. Such a request
+   * is refused with the error `extend-access`.
+   * The request is refused with the error `extend-series-invalid` (the series is not found, is cancelled or
+   * never ends), `extend-client` (the client is not the client of the series), `extend-pattern-changed`
+   * (the pattern, the day or the time is not the one of the series), `extend-count-small` (the new total is
+   * not more than the series has), `extend-count-limit` (the total is more than 255), `extend-date-invalid`
+   * (the date is not after the end of the series, leaves a gap, or the new last day is before the first new
+   * session), `extend-date-past` (the first new session is in the past) or `end-invalid` (both
+   * `i_occurrence` and `dl_end` are sent, or the end is not the one the series has).
+   * The same key, with the same values, is the input of the conflict check
+   * {@link Conflict56Model::$k_appointment_extend}.
+   * Omitted or empty if the booking does not extend a series.
+   *       </dd>
+   * 
    *       <dt>string `k_appointment_over`</dt>
    *       <dd>
    *         The answer "Book anyway" to a session that another client has already booked: the appointment of that
@@ -385,6 +412,8 @@ class FinishMultipleModel extends WlModelAbstract
    *       <dd>
    *         The user's pass (for example, a membership or a package).
    * Specify this if you want to set the pass to use to pay for the booking.
+   * On a recurring booking (`a_repeat`), the pass pays only the first session of the series, and the other
+   * sessions are booked unpaid.
    * 
    *       </dd>
    * 

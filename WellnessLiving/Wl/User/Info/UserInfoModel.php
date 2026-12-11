@@ -122,6 +122,14 @@ class UserInfoModel extends WlModelAbstract
    * Otherwise, this will be `false`.
    *   </dd>
    * 
+   *   <dt>bool `is_reward`</dt>
+   *   <dd>
+   *     This will be `true` if the user takes part in the rewards program (earns points and appears on the
+   * leaderboard). This will be `false` if the switch of the rewards program on the client profile of the user is
+   * turned off. The switch belongs to the user, not to a business, so the value is the same for every
+   * `k_business`. It is not combined with the rewards settings of the business.
+   *   </dd>
+   * 
    *   <dt>bool `is_traveller`</dt>
    *   <dd>
    *     This will be `true` if the user is a traveler. A traveler is someone whose home location isn't the current location
@@ -258,6 +266,18 @@ class UserInfoModel extends WlModelAbstract
    * @var bool
    */
   public $is_customer_new;
+
+  /**
+   * This will be `true` if the user takes part in the rewards program (earns points and appears on the leaderboard).
+   * This will be `false` if the switch of the rewards program on the client profile of the user is turned off.
+   *
+   * The switch belongs to the user, not to a business, so the value is the same for every `k_business`. It is not
+   * combined with the rewards settings of the business.
+   *
+   * @get result
+   * @var bool
+   */
+  public $is_reward;
 
   /**
    * This will be `true` if the user is a traveler. A traveler is someone whose home location isn't the current location

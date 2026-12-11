@@ -20,8 +20,8 @@ use WellnessLiving\Wl\Purchase\Item\WlPurchaseItemSid;
  * To pass the CAPTCHA, you'll need to study the documentation of the CAPTCHA base class. In the documentation, you'll
  * find that you need to send a CAPTCHA for a specific action. For this API, the action is {@link BusinessPaymentCaptcha::CID}.
  *
- * @method WlModelRequest get() Calculates pricing information for a batch of appointment bookings, including taxes, discounts, surcharges, and per-provider totals.  Returns the full pricing breakdown for all providers specified in the booking data, including  available Purchase Options, applicable discount codes, surcharge amounts, and the final total  for each provider. Intended to be called before submitting payment so the client side can  display a pricing summary.
- * @method WlModelRequest post() Allows to pay an appointment or appointment purchase option for the client.  Accepts payment method and multi-provider booking data, charges the client for all appointments  or selected Purchase Options in the batch, and records the transactions. Requires the client  to be authenticated and each provider entry to include a valid service or asset key with date.
+ * @method WlModelRequest get() Calculates pricing information for a batch of appointment bookings, including taxes, discounts, surcharges, and per-provider totals.  Returns the full pricing breakdown for all providers specified in the booking data, including available Purchase Options, applicable discount codes, surcharge amounts, and the final total for each provider. Intended to be called before submitting payment so the client side can display a pricing summary.
+ * @method WlModelRequest post() Allows to pay an appointment or appointment purchase option for the client.  Accepts payment method and multi-provider booking data, charges the client for all appointments or selected Purchase Options in the batch, and records the transactions. Requires the client to be authenticated and each provider entry to include a valid service or asset key with date.
  */
 class PaymentMultipleModel extends WlModelAbstract
 {
@@ -273,7 +273,7 @@ class PaymentMultipleModel extends WlModelAbstract
    *
    * * Keys are provider indexes from {@link PaymentMultipleModel::$a_book_data}.
    * * Values are the tax in the amount of {@link PaymentMultipleModel::$a_due_visit}, or `0.00` if nothing is due at
-   *   the appointment.
+   * the appointment.
    *
    * @get result
    * @var string[]
@@ -285,8 +285,8 @@ class PaymentMultipleModel extends WlModelAbstract
    *
    * * Keys are provider indexes from {@link PaymentMultipleModel::$a_book_data}.
    * * Values are `true` if the price of the service is hidden or varies, so
-   *   {@link PaymentMultipleModel::$a_due_visit} has only the add-ons, and the client pays the service at the visit
-   *   as well. Otherwise, `false`.
+   * {@link PaymentMultipleModel::$a_due_visit} has only the add-ons, and the client pays the service at the visit
+   * as well. Otherwise, `false`.
    *
    * @get result
    * @var bool[]
@@ -545,7 +545,7 @@ class PaymentMultipleModel extends WlModelAbstract
    *
    * * Keys are provider indexes from {@link PaymentMultipleModel::$a_book_data}.
    * * Values are the total amount for the corresponding provider, or `0.00` if the provider has nothing to pay.
-   *   The amount due at the appointment is in {@link PaymentMultipleModel::$a_due_visit}.
+   * The amount due at the appointment is in {@link PaymentMultipleModel::$a_due_visit}.
    *
    * @get result
    * @var string[]

@@ -23,10 +23,10 @@ use WellnessLiving\Wl\Profile\RegisterSourceSid;
  * given business:
  *
  * * If the GET method is used with a valid UID greater than 0, the method will return a list of fields with the
- *   values of the specified user.
+ * values of the specified user.
  * * If the GET method is used with a UID set to 0, a list of profile fields will be returned for the specified
- *   business. A user in WellnessLiving can be in multiple businesses. There are some fields common among all business
- *   and others specific to one business.
+ * business. A user in WellnessLiving can be in multiple businesses. There are some fields common among all business
+ * and others specific to one business.
  *
  * The type of field is described in `id_field_type`, which will be one of the {@link WlFieldTypeSid} constants.
  * Some fields have a general type, which can have a specific format:
@@ -40,15 +40,17 @@ use WellnessLiving\Wl\Profile\RegisterSourceSid;
  *   <dd>Determines whether the user shares the email address with another user.
  *   This is typically done for children who use their parent’s email (`is_inherit=1`).
  *   In general, most other cases use (`is_inherit=0`).</dd>
+ *
  *   <dt>bool `s_mail`</dt>
  *   <dd>The new email address.</dd>
+ *
  *   <dt>string `uid_mail`</dt>
  *   <dd>User key of another user when adding an email inheritance.</dd>
  * </dl>
  *
- * @method WlModelRequest get() Returns current user profile information.  Returns the profile field definitions and current values for the specified user, or an empty  structure when creating a new account. Used to populate the profile edit form with the  correct fields, validation rules, and inheritance options for the business.
- * @method WlModelRequest post() Creates a new user.  Registers a new user in the business using the submitted profile field values, enforces  IP-based registration rate limiting, and handles family relations and phone or address  inheritance. Returns the identifier of the newly created account.
- * @method WlModelRequest put() Updates values of profile fields.  Saves the updated profile field values for the existing user, propagates phone and address  inheritance changes, triggers relevant notifications, and re-indexes the user for search.
+ * @method WlModelRequest get() Returns current user profile information.  Returns the profile field definitions and current values for the specified user, or an empty structure when creating a new account. Used to populate the profile edit form with the correct fields, validation rules, and inheritance options for the business.
+ * @method WlModelRequest post() Creates a new user.  Registers a new user in the business using the submitted profile field values, enforces IP-based registration rate limiting, and handles family relations and phone or address inheritance. Returns the identifier of the newly created account.
+ * @method WlModelRequest put() Updates values of profile fields.  Saves the updated profile field values for the existing user, propagates phone and address inheritance changes, triggers relevant notifications, and re-indexes the user for search.
  */
 class EditModel extends WlModelAbstract
 {
@@ -370,7 +372,7 @@ class EditModel extends WlModelAbstract
 
   /**
    * `true` - user was shown checkboxes to subscribe to marketing and transactional sms messages.
-   *   This means we need to modify his subscription based on the values in these fields.
+   * This means we need to modify his subscription based on the values in these fields.
    * `false` - otherwise. This means we should not change subscription settings.
    *
    * @post post

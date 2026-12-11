@@ -17,9 +17,11 @@ use WellnessLiving\Wl\Service\ServiceSid;
  * These are the settings of the page "Business Policies" of the setup of a business: how long before a session the
  * clients may book, the custom booking windows of the client groups, booking a session in progress, the late
  * cancellation period and its grace period, the low attendance cancellation, the wait list with its promotion mode,
- * and the penalties.
+ * and the penalties. The method GET also gives the return-visit policy of the section "Cancellation" of the page:
+ * whether a visit is returned to the purchase option of the client on a late cancellation and on a no-show, and for
+ * which purchase options.
  *
- * @method WlModelRequest get() Gets the booking, cancellation and wait list policies of a business, and its penalties.  The result holds the values of the page "Business Policies" of the setup of the business, the same values that the method POST takes. The current user needs the privilege to edit the business policies in the business.
+ * @method WlModelRequest get() Gets the booking, cancellation and wait list policies of a business, and its penalties.  The result holds the values of the page "Business Policies" of the setup of the business, the same values that the method POST takes. The result also holds the return-visit policy of the section "Cancellation" of the page, which the method POST does not take: `can_return_penalty`, `can_return_truancy`, `a_return_penalty` and `a_return_truancy`. The current user needs the privilege to edit the business policies in the business.
  * @method WlModelRequest post() Saves the booking, cancellation and wait list policies of a business, and its penalties.  Only the fields that are sent are changed: a field that is not sent, or is `null`, keeps the value that the business has. The other settings of the business stay as they are. The checks and the values kept while a switch is off are the ones of the page "Business Policies" of the setup of the business. The result holds all the policies and the penalties after the change. The current user needs the privilege to edit the business policies in the business.
  */
 class BusinessPolicyModel extends WlModelAbstract
@@ -133,6 +135,30 @@ class BusinessPolicyModel extends WlModelAbstract
   public $a_penalty = null;
 
   /**
+   * The purchase options to which a visit is returned on a late cancellation, while `can_return_penalty` is `true`.
+   *
+   * The keys of the purchase options as the business policy stores them, so a purchase option removed since may be
+   * listed. A purchase of a client that is based on another purchase option is matched by the key of that base
+   * purchase option.
+   *
+   * @get result
+   * @var string[]
+   */
+  public $a_return_penalty = [];
+
+  /**
+   * The purchase options to which a visit is returned on a no-show, while `can_return_truancy` is `true`.
+   *
+   * The keys of the purchase options as the business policy stores them, so a purchase option removed since may be
+   * listed. A purchase of a client that is based on another purchase option is matched by the key of that base
+   * purchase option.
+   *
+   * @get result
+   * @var string[]
+   */
+  public $a_return_truancy = [];
+
+  /**
    * The services that have a wait list.
    *
    * The keys are the IDs of the services, of {@link ServiceSid} constants: classes, events, appointments and assets.
@@ -146,6 +172,28 @@ class BusinessPolicyModel extends WlModelAbstract
    * @var array<int, int>|null
    */
   public $a_wait_service = null;
+
+  /**
+   * Whether a visit is returned to the purchase option of the client on a late cancellation, the setting "Return
+   * visit on late cancel". `false` if the visit stays used.
+   *
+   * The visit is returned only for the purchase options of `a_return_penalty`.
+   *
+   * @get result
+   * @var bool
+   */
+  public $can_return_penalty = false;
+
+  /**
+   * Whether a visit is returned to the purchase option of the client on a no-show, the setting "Return visit on
+   * no-show". `false` if the visit stays used.
+   *
+   * The visit is returned only for the purchase options of `a_return_truancy`.
+   *
+   * @get result
+   * @var bool
+   */
+  public $can_return_truancy = false;
 
   /**
    * How long before the start of a session the clients may book it at the latest, in the unit of `id_book_before`.

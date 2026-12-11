@@ -15,7 +15,7 @@ use WellnessLiving\Wl\Service\Bundle\BundleStaffEnum;
  *
  * @deprecated Use {@link Calendar73Model}
  *
- * @method WlModelRequest get() Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule.  Returns each day in the requested month marked as available or unavailable for booking the given  service at the given location. Availability is determined by the business schedule, holidays,  and staff availability for the selected date range.  On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's  own confirmed bookings of the same service are excluded.
+ * @method WlModelRequest get() Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule.  Returns each day in the requested month marked as available or unavailable for booking the given  service at the given location. Availability is determined by the business schedule, holidays,  and staff availability for the selected date range.  On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's own confirmed bookings of the same service are excluded.
  */
 class CalendarModel extends WlModelAbstract
 {

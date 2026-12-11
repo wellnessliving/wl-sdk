@@ -99,14 +99,14 @@ class PrizeWriteModel extends WlModelAbstract
    * 
    *   </dd>
    * 
-   *   <dt>string `s_prize`</dt>
-   *   <dd>The text of a custom prize. An empty string if it is not set.</dd>
-   * 
    *   <dt>string `text_description`</dt>
    *   <dd>
    *     The description of the prize as plain text, the one that the clients see. An empty string for a membership
    * without a duration.
    *   </dd>
+   * 
+   *   <dt>string `text_prize`</dt>
+   *   <dd>The text of a custom prize. An empty string if it is not set.</dd>
    * </dl>
    * @get result
    * @post result
@@ -312,7 +312,7 @@ class PrizeWriteModel extends WlModelAbstract
    * @post post
    * @var string|null
    */
-  public $s_prize = null;
+  public $text_prize = null;
 }
 
 ?>
